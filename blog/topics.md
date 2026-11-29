@@ -41,13 +41,13 @@ Lines under "Parked" use a plain `- ` so the job skips them; change one to `- [ 
 - [x] CFS throttling deep dive — cpu.cfs_quota_us / cfs_period_us (cpu.max in cgroup v2), how multi-threaded runtimes burn the quota early, nr_throttled and container_cpu_cfs_throttled_periods_total
 - [x] Workload modelling from production data — arrival rates vs concurrency, transaction mix, peak-hour factor, Poisson vs bursty arrivals, think-time distributions
 - [x] Safepoint bias: why some JVM profilers lie — safepoint-biased sampling vs AsyncGetCallTrace (async-profiler) and JFR; reading a flame graph correctly
-- [ ] Backpressure and adaptive concurrency limits — bounded queues, load shedding, AIMD and gradient-based limiters, CoDel-style queue management
-- [ ] Container memory: RSS, working set, page cache and the OOM killer — why container_memory_usage_bytes misleads, working_set_bytes, native vs heap memory in the JVM
-- [ ] Latency SLOs and burn-rate alerting — latency SLIs as a ratio of good events, error budgets, multi-window multi-burn-rate alerts
-- [ ] Event-loop and async runtime saturation — Node.js event-loop lag, blocking calls on async runtimes, Java virtual threads and pinning (JDK 21)
-- [ ] On-premises to cloud migration: the performance plan — baseline first, equivalent workload after, new network hops, managed-service limits, right-sizing
-- [ ] Statistically sound performance comparisons — run-to-run noise, confidence intervals, Mann-Whitney U, A/A tests; when "5% faster" is just noise
-- [ ] Distributed tracing for bottleneck analysis — critical path vs span duration, self time, head vs tail sampling trade-offs for performance work
+- [x] Backpressure and adaptive concurrency limits — bounded queues, load shedding, AIMD and gradient-based limiters, CoDel-style queue management
+- [x] Container memory: RSS, working set, page cache and the OOM killer — why container_memory_usage_bytes misleads, working_set_bytes, native vs heap memory in the JVM
+- [x] Latency SLOs and burn-rate alerting — latency SLIs as a ratio of good events, error budgets, multi-window multi-burn-rate alerts
+- [x] Event-loop and async runtime saturation — Node.js event-loop lag, blocking calls on async runtimes, Java virtual threads and pinning (JDK 21)
+- [x] On-premises to cloud migration: the performance plan — baseline first, equivalent workload after, new network hops, managed-service limits, right-sizing
+- [x] Statistically sound performance comparisons — run-to-run noise, confidence intervals, Mann-Whitney U, A/A tests; when "5% faster" is just noise
+- [x] Distributed tracing for bottleneck analysis — critical path vs span duration, self time, head vs tail sampling trade-offs for performance work
 - [ ] PostgreSQL under load: reading wait events — pg_stat_activity wait_event_type, lock vs LWLock vs IO waits, pg_stat_statements for top SQL by total time
 - [ ] The Linux 60-second performance checklist under load — uptime, vmstat, mpstat, pidstat, iostat, free, sar -n DEV/TCP; what each column tells you mid-test
 - [ ] Kafka consumer lag as a queue — offset lag vs time lag, Little's Law on lag, partition skew, rebalances and max.poll.interval.ms under load
