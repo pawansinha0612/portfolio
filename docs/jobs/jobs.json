@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T02:58:48+00:00",
+ "updated": "2026-11-29T01:43:11+00:00",
  "count": 150,
  "sources": {
   "himalayas": "ok",
@@ -297,6 +297,19 @@
    "first_seen": "2026-11-13T01:32:07+00:00"
   },
   {
+   "title": "ChatGPT Performance Engineer",
+   "company": "OpenAI",
+   "location": "USA",
+   "url": "https://jobicy.com/jobs/151770-chatgpt-performance-engineer",
+   "source": "Jobicy",
+   "id": "Jobicy:151770",
+   "posted": "2026-11-28T03:26:00+00:00",
+   "group": "perf",
+   "region": "remote",
+   "score": 37,
+   "first_seen": "2026-11-29T01:43:11+00:00"
+  },
+  {
    "title": "Quality Engineer - Automation",
    "company": "InfoTrust",
    "location": "India",
@@ -334,6 +347,19 @@
    "region": "remote",
    "score": 36,
    "first_seen": "2026-11-13T01:32:07+00:00"
+  },
+  {
+   "title": "Junior Software Development Engineer in Test (SDET)",
+   "company": "OrderMesh",
+   "location": "Colombia",
+   "url": "https://himalayas.app/companies/ordermesh/jobs/junior-software-development-engineer-in-test-sdet?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/ordermesh/jobs/junior-software-development-engineer-in-test-sdet",
+   "posted": "2026-11-28T05:25:33+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 35,
+   "first_seen": "2026-11-29T01:43:11+00:00"
   },
   {
    "title": "Software Development Engineer in Test",
@@ -425,19 +451,6 @@
    "region": "remote",
    "score": 35,
    "first_seen": "2026-11-11T00:56:00+00:00"
-  },
-  {
-   "title": "Principal Database Performance Engineer - Core Engineering (C++)",
-   "company": "Clickhouse",
-   "location": "Germany",
-   "url": "https://www.arbeitnow.com/jobs/companies/clickhouse/principal-database-performance-engineer-core-engineering-c-germany-186130",
-   "source": "Arbeitnow",
-   "id": "Arbeitnow:principal-database-performance-engineer-core-engineering-c-germany-186130",
-   "posted": "2026-11-07T09:40:16+00:00",
-   "group": "perf",
-   "region": "onsite",
-   "score": 35,
-   "first_seen": "2026-11-08T00:02:04+00:00"
   },
   {
    "title": "Senior QA Automation Engineer (Platform)",
@@ -843,6 +856,19 @@
    "first_seen": "2026-11-09T00:09:03+00:00"
   },
   {
+   "title": "Quantitative Ex-ante & Ex-post Risk and Performance Analyst Asset Management",
+   "company": "coni+partner AG",
+   "location": "Zürich",
+   "url": "https://www.arbeitnow.ch/jobs/companies/conipartner-ag/quantitative-ex-ante-ex-post-risk-and-performance-analyst-asset-management-zurich-464311",
+   "source": "Arbeitnow",
+   "id": "Arbeitnow:quantitative-ex-ante-ex-post-risk-and-performance-analyst-asset-management-zurich-464311",
+   "posted": "2026-11-28T08:00:45+00:00",
+   "group": "perf",
+   "region": "onsite",
+   "score": 30,
+   "first_seen": "2026-11-29T01:43:11+00:00"
+  },
+  {
    "title": "(Senior) Business Performance Analyst (all genders)",
    "company": "Foodji GmbH",
    "location": "München, Bayern, Deutschland",
@@ -854,19 +880,6 @@
    "region": "onsite",
    "score": 30,
    "first_seen": "2026-11-27T03:19:16+00:00"
-  },
-  {
-   "title": "Quantitative Ex-ante & Ex-post Risk and Performance Analyst Asset Management",
-   "company": "coni+partner AG",
-   "location": "Zürich",
-   "url": "https://www.arbeitnow.ch/jobs/companies/conipartner-ag/quantitative-ex-ante-ex-post-risk-and-performance-analyst-asset-management-zurich-40030",
-   "source": "Arbeitnow",
-   "id": "Arbeitnow:quantitative-ex-ante-ex-post-risk-and-performance-analyst-asset-management-zurich-40030",
-   "posted": "2026-11-26T09:02:42+00:00",
-   "group": "perf",
-   "region": "onsite",
-   "score": 30,
-   "first_seen": "2026-11-26T03:14:27+00:00"
   },
   {
    "title": "Sr. Test Engineer (Demo)",
@@ -947,19 +960,6 @@
    "first_seen": "2026-11-12T02:01:59+00:00"
   },
   {
-   "title": "System Performance Analyst",
-   "company": "e-STORAGE",
-   "location": "United States",
-   "url": "https://himalayas.app/companies/e-storage/jobs/system-performance-analyst?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/e-storage/jobs/system-performance-analyst",
-   "posted": "2026-11-07T16:26:43+00:00",
-   "group": "perf",
-   "region": "remote",
-   "score": 30,
-   "first_seen": "2026-11-08T00:02:04+00:00"
-  },
-  {
    "title": "QA Engineer (Mashreq Global Network, Pakistan) - Retail Banking Group",
    "company": "Mashreq",
    "location": "Pakistan",
@@ -1023,6 +1023,45 @@
    "region": "remote",
    "score": 29,
    "first_seen": "2026-11-06T11:46:26+00:00"
+  },
+  {
+   "title": "IT Applications Test Engineer",
+   "company": "California FAIR Plan Association",
+   "location": "United States",
+   "url": "https://himalayas.app/companies/california-fair-plan-association/jobs/it-applications-test-engineer?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/california-fair-plan-association/jobs/it-applications-test-engineer",
+   "posted": "2026-11-28T07:13:31+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 28,
+   "first_seen": "2026-11-29T01:43:11+00:00"
+  },
+  {
+   "title": "QA Engineer (Testare)",
+   "company": "Trekki AB",
+   "location": "Sweden",
+   "url": "https://himalayas.app/companies/trekki-ab/jobs/qa-engineer-testare?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/trekki-ab/jobs/qa-engineer-testare",
+   "posted": "2026-11-28T05:44:36+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 28,
+   "first_seen": "2026-11-29T01:43:11+00:00"
+  },
+  {
+   "title": "Quality Assurance Engineer",
+   "company": "Pavago",
+   "location": "Portugal",
+   "url": "https://himalayas.app/companies/pavago/jobs/quality-assurance-engineer?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/pavago/jobs/quality-assurance-engineer",
+   "posted": "2026-11-28T05:28:31+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 28,
+   "first_seen": "2026-11-29T01:43:11+00:00"
   },
   {
    "title": "[Job - 32255] Specialist SDET, Brazil",
@@ -1127,6 +1166,19 @@
    "region": "remote",
    "score": 28,
    "first_seen": "2026-11-16T00:26:07+00:00"
+  },
+  {
+   "title": "QA Automation Test Analyst",
+   "company": "McGraw Hill",
+   "location": "India",
+   "url": "https://himalayas.app/companies/mcgraw-hill/jobs/qa-automation-test-analyst?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/mcgraw-hill/jobs/qa-automation-test-analyst",
+   "posted": "2026-11-28T21:35:01+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 27,
+   "first_seen": "2026-11-29T01:43:11+00:00"
   },
   {
    "title": "1207 - QA Automation",
@@ -1376,19 +1428,6 @@
    "first_seen": "2026-11-09T00:09:03+00:00"
   },
   {
-   "title": "Staff Quality Engineer - India",
-   "company": "JumpCloud",
-   "location": "India",
-   "url": "https://himalayas.app/companies/jumpcloud/jobs/staff-quality-engineer-india?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/jumpcloud/jobs/staff-quality-engineer-india",
-   "posted": "2026-11-07T15:28:20+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 25,
-   "first_seen": "2026-11-08T00:02:04+00:00"
-  },
-  {
    "title": "Implementation QA Specialist",
    "company": "Clariti",
    "location": "Canada",
@@ -1504,19 +1543,6 @@
    "region": "remote",
    "score": 24,
    "first_seen": "2026-11-19T02:05:00+00:00"
-  },
-  {
-   "title": "Software Development Engineer in Test - AI",
-   "company": "Newfold Digital",
-   "location": "India",
-   "url": "https://himalayas.app/companies/newfold-digital/jobs/software-development-engineer-in-test-ai?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/newfold-digital/jobs/software-development-engineer-in-test-ai",
-   "posted": "2026-11-07T11:11:58+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 24,
-   "first_seen": "2026-11-08T00:02:04+00:00"
   },
   {
    "title": "Software Development Engineer in Test - Poland remote",
@@ -1712,6 +1738,19 @@
    "region": "remote",
    "score": 22,
    "first_seen": "2026-11-10T02:59:38+00:00"
+  },
+  {
+   "title": "Senior Test Automation Engineer",
+   "company": "Swivel Transactions LLC",
+   "location": "United States",
+   "url": "https://himalayas.app/companies/swivel-transactions-llc/jobs/senior-test-automation-engineer?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/swivel-transactions-llc/jobs/senior-test-automation-engineer",
+   "posted": "2026-11-28T12:15:13+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 21,
+   "first_seen": "2026-11-29T01:43:11+00:00"
   },
   {
    "title": "Senior Test Automation Engineer",
@@ -1920,45 +1959,6 @@
    "region": "onsite",
    "score": 20,
    "first_seen": "2026-11-24T05:01:38+00:00"
-  },
-  {
-   "title": "QA Engineer",
-   "company": "Syd Life AI",
-   "location": "Remote (worldwide)",
-   "url": "https://himalayas.app/companies/syd-life-ai/jobs/qa-engineer?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/syd-life-ai/jobs/qa-engineer",
-   "posted": "2026-11-23T00:20:28+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 20,
-   "first_seen": "2026-11-23T01:10:46+00:00"
-  },
-  {
-   "title": "QA Engineer",
-   "company": "allego",
-   "location": "United Kingdom",
-   "url": "https://himalayas.app/companies/allego/jobs/qa-engineer?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/allego/jobs/qa-engineer",
-   "posted": "2026-11-21T21:37:46+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 20,
-   "first_seen": "2026-11-22T00:43:37+00:00"
-  },
-  {
-   "title": "Lead QA Engineer [ATM]",
-   "company": "Banco Plata, S.A., Institución de Banca Múltiple",
-   "location": "Remote (worldwide)",
-   "url": "https://himalayas.app/companies/banco-plata-s-a-institucion-de-banca-multiple/jobs/lead-qa-engineer-atm?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/banco-plata-s-a-institucion-de-banca-multiple/jobs/lead-qa-engineer-atm",
-   "posted": "2026-11-19T16:56:02+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 20,
-   "first_seen": "2026-11-28T02:58:48+00:00"
   }
  ]
 }
