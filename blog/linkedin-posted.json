@@ -114,5 +114,9 @@
   "your-apm-agent-eats-30-cpu-and-you-don-t-know-why": {
     "date": "2026-11-28",
     "id": "urn:li:share:7532271343245983744"
+  },
+  "your-llm-load-test-is-lying-about-latency": {
+    "date": "2026-11-29",
+    "id": "urn:li:share:7532612446105284608"
   }
 }
