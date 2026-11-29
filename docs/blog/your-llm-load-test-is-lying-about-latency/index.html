@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your LLM load test is lying about latency — Pawan Sinha</title>
+  <meta name="description" content="Why repetitive LLM load tests overstate performance and how to test with realistic prompt variety.">
+  <meta property="og:title" content="Your LLM load test is lying about latency — Pawan Sinha">
+  <meta property="og:description" content="Why repetitive LLM load tests overstate performance and how to test with realistic prompt variety.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://pawansinha.com.au/blog/your-llm-load-test-is-lying-about-latency/">
+  <meta property="og:image" content="https://pawansinha.com.au/blog/your-llm-load-test-is-lying-about-latency/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://pawansinha.com.au/blog/your-llm-load-test-is-lying-about-latency/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://pawansinha.com.au/blog/your-llm-load-test-is-lying-about-latency/">
+  <link rel="alternate" type="application/rss+xml" title="Pawan Sinha's blog" href="https://pawansinha.com.au/blog/feed.xml">
+  <meta name="theme-color" content="#2557d6">
+  <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/chat.css">
+  <style>
+    .blog-hero { padding: 64px 16px 24px; }
+    .blog-hero h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.12; margin: 0 0 14px; }
+    .post-meta { color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+    .post-list { display: flex; flex-direction: column; gap: 14px; padding: 8px 16px 64px; max-width: 800px; }
+    .post-card { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; text-decoration: none; color: var(--text); box-shadow: var(--shadow); }
+    .post-card:hover { border-color: var(--accent); }
+    .post-card h2 { font-size: 20px; margin: 6px 0 8px; line-height: 1.3; }
+    .post-card p { margin: 0 0 10px; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .article { max-width: 720px; padding: 0 16px 48px; font-size: 17px; line-height: 1.75; }
+    .article h2 { font-size: 24px; margin: 36px 0 10px; line-height: 1.3; }
+    .article h3 { font-size: 19px; margin: 28px 0 8px; }
+    .article p, .article ul, .article ol { margin: 0 0 16px; }
+    .article pre { background: var(--alt); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; overflow-x: auto; font: 500 13.5px/1.6 "JetBrains Mono", monospace; }
+    .article code { font: 500 14px "JetBrains Mono", monospace; background: var(--alt); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+    .article pre code { background: none; padding: 0; font-size: inherit; overflow-wrap: normal; }
+    .article blockquote { margin: 0 0 16px; padding: 10px 16px; border-left: 3px solid var(--accent-2); background: var(--alt); border-radius: 0 10px 10px 0; }
+    .article table { border-collapse: collapse; width: 100%; margin: 0 0 16px; font-size: 15px; display: block; overflow-x: auto; }
+    .article th, .article td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    .article th { background: var(--alt); }
+    .post-cta { max-width: 720px; margin: 0 16px 64px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+    .post-cta h2 { margin: 0 0 6px; font-size: 20px; }
+    .post-cta p { margin: 0 0 14px; color: var(--muted); }
+    .empty { color: var(--muted); }
+    .post-sub { max-width: 720px; margin: 0 16px; }
+    .post-sub .subscribe { margin: 0 0 64px; }
+    .blog-index-sub { max-width: 800px; padding: 0 16px; }
+    .blog-index-sub .subscribe { margin: 0 0 64px; }
+    @media (max-width: 600px) { .blog-hero { padding-top: 40px; } .article { font-size: 16px; } }
+  </style>
+  <!-- AdSense (content pages only) -->
+  <meta name="google-adsense-account" content="ca-pub-8128510632378263">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8128510632378263" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/"><span class="logo" aria-hidden="true"></span>Pawan Sinha</a>
+      <nav id="site-menu" aria-label="Main">
+        <a href="/#services">Services</a>
+        <a href="/#work">Work</a>
+        <a href="/tools/">Tools</a>
+        <a href="/learn/">Learn</a>
+        <a href="/blog/" aria-current="page">Blog</a>
+        <a href="/#contact" class="btn btn-small">Hire me</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><span></span></button>
+    </div>
+  </header>
+  <main class="wrap" style="padding: 0;">
+    <article>
+      <header class="blog-hero">
+        <p class="eyebrow"><a href="/blog/" style="text-decoration:none">← Blog</a></p>
+        <h1>Your LLM load test is lying about latency</h1>
+        <div class="post-meta"><span>29 November 2026</span><span>6 min read</span><div class="tags"><span class="tag">Performance</span><span class="tag">LLM</span><span class="tag">AI Testing</span></div></div>
+      </header>
+      <div class="article">
+<p>Your load test reports p50 latency of 200 ms and p99 of 400 ms. You ship to production. Users see p50 of 800 ms and p99 over 3 seconds. The test used fifty virtual users cycling through five prompt templates. The production traffic has ten thousand unique prompts per hour. The difference is prompt caching.</p>
+<p>Most LLM providers now cache the key-value (KV) cache for common prompt prefixes. When the same system prompt and few-shot examples repeat, the model skips recomputing attention for those tokens. The first request pays the full prefill cost. Subsequent requests with the same prefix pay only for the new suffix tokens. A test that cycles five prompts will show 80 to 100 percent cache hit rates. Production rarely exceeds 20 percent.</p>
+<h2>How prompt caching actually works</h2>
+<p>Prefix caching stores the KV cache for a prompt prefix up to a provider-defined limit. OpenAI caches prefixes of at least 1024 tokens. Anthropic caches prefixes of at least 1024 tokens for Claude 3.5 Sonnet and 2048 for Opus. Google Vertex AI caches prefixes of at least 1024 tokens. The cache key is the exact token sequence. A single character change in the system prompt or a different few-shot example breaks the cache.</p>
+<p>The cache lives on the inference server. It is not shared across regions or projects. It expires after a provider-defined TTL, typically five to ten minutes of inactivity. Some providers evict least-recently-used entries under memory pressure.</p>
+<p>When a request hits the cache, the response includes a <code>cached_tokens</code> field (OpenAI) or <code>cache_read_input_tokens</code> (Anthropic). The latency drops because prefill computes only the uncached suffix. Decode cost is unchanged.</p>
+<h2>Why five prompts is a lie</h2>
+<p>Imagine a test with five prompt templates. Each template has a 1500-token system prompt and a 200-token user question. The first run of each template misses the cache. The next forty-nine runs hit the cache. That is a 98 percent cache hit rate. The measured latency reflects only the 200-token prefill plus decode.</p>
+<p>Production traffic might have a 1500-token system prompt but ten thousand unique user questions per hour. Each question is a cache miss on the user portion. The cache hit rate on the system prompt prefix is high, but the marginal prefill cost per request is still the full user question length. The test understates prefill latency by a factor of seven.</p>
+<p>The maths is simple. Prefill latency scales roughly linearly with token count. A 1700-token prefill takes 850 ms at 0.5 ms per token. A 200-token prefill takes 100 ms. The test reports 100 ms. Reality is 850 ms. The gap widens with longer contexts.</p>
+<h2>Generating realistic prompt variety</h2>
+<p>You need a prompt generator that mirrors production diversity. Start with your actual prompt templates. Identify every variable slot: system prompt version, few-shot examples, user question, retrieved context chunks, conversation history length.</p>
+<p>Build a generator that samples from realistic distributions:</p>
+<ul>
+<li>System prompt version: 80 percent v3, 15 percent v2, 5 percent v1</li>
+<li>Few-shot examples: pick 3 to 5 from a pool of 20, weighted by production frequency</li>
+<li>User question: sample from a corpus of 5000 real questions or use a language model to generate semantically diverse variants</li>
+<li>Retrieved context: vary the number of chunks (1 to 10) and their token lengths (50 to 500 each)</li>
+<li>Conversation history: 0 to 10 turns, with turn lengths following a log-normal distribution</li>
+</ul>
+<p>A Python sketch using <code>tiktoken</code> to enforce token budgets:</p>
+<pre><code class="language-python">import random
+import tiktoken
+
+enc = tiktoken.get_encoding(&quot;cl100k_base&quot;)
+
+def build_prompt() -&gt; str:
+    sys_version = random.choices([&quot;v1&quot;, &quot;v2&quot;, &quot;v3&quot;], weights=[0.05, 0.15, 0.80])[0]
+    system = SYSTEM_PROMPTS[sys_version]
+
+    few_shot = random.sample(FEW_SHOT_POOL, k=random.randint(3, 5))
+    few_shot_text = &quot;\n&quot;.join(few_shot)
+
+    question = random.choice(QUESTION_CORPUS)
+
+    num_chunks = random.randint(1, 10)
+    chunks = random.sample(CONTEXT_CHUNKS, k=num_chunks)
+    context = &quot;\n&quot;.join(chunks)
+
+    history_turns = random.randint(0, 10)
+    history = &quot;\n&quot;.join(random.choices(HISTORY_TURNS, k=history_turns))
+
+    return f&quot;{system}\n{few_shot_text}\n{context}\n{history}\nUser: {question}&quot;
+
+def token_len(text: str) -&gt; int:
+    return len(enc.encode(text))
+
+# Generate 10000 prompts, verify token distribution
+prompts = [build_prompt() for _ in range(10000)]
+lengths = [token_len(p) for p in prompts]
+print(f&quot;p50: {sorted(lengths)[5000]} tokens&quot;)
+print(f&quot;p99: {sorted(lengths)[9900]} tokens&quot;)
+</code></pre>
+<p>Run this generator in your load test. Each virtual user pulls a unique prompt from a pre-generated pool of at least 10000 entries. Rotate the pool every test run.</p>
+<h2>Measuring cached tokens in your test</h2>
+<p>Do not guess. Extract the cache metrics from every response. OpenAI returns <code>usage.prompt_tokens_details.cached_tokens</code>. Anthropic returns <code>usage.cache_read_input_tokens</code> and <code>usage.cache_creation_input_tokens</code>. Vertex AI returns <code>cached_content_token_count</code>.</p>
+<p>Log these fields alongside latency. Compute the cache hit rate per request:</p>
+<pre><code>cache_hit_rate = cached_tokens / (cached_tokens + uncached_prompt_tokens)
+</code></pre>
+<p>Plot latency versus cache hit rate. You will see a step function. Requests with 0 percent hit rate cluster at the full prefill latency. Requests with 100 percent hit rate cluster at the suffix-only latency. The production distribution will sit between.</p>
+<p>A k6 threshold that catches the lie:</p>
+<pre><code class="language-javascript">export const options = {
+  thresholds: {
+    'http_req_duration{expected_response:true}': ['p(99)&lt;2000'],
+    'llm_cache_hit_rate': ['p(90)&gt;0.15'], // expect at least 15% hit rate at p90
+  },
+};
+
+function handleSummary(data) {
+  const cacheRates = data.metrics.llm_cache_hit_rate.values;
+  const p90 = cacheRates.sort((a,b)=&gt;a-b)[Math.floor(cacheRates.length*0.9)];
+  if (p90 &gt; 0.5) {
+    console.warn(`Cache hit rate p90 is ${p90}. Test may not reflect production.`);
+  }
+  return { stdout: JSON.stringify(data) };
+}
+</code></pre>
+<h2>Testing with production-like context</h2>
+<p>Cache behaviour changes with context length. A 4000-token prefix caches. A 8000-token prefix may not if the provider caps cache entry size. Test at your production context percentiles.</p>
+<p>Run three test profiles:</p>
+<ol>
+<li><strong>Cold start</strong>: Clear cache between iterations. Measure full prefill latency at p50, p95, p99 context lengths.</li>
+<li><strong>Warm steady state</strong>: Pre-populate cache with the top 100 system prompt variants. Run 10000 unique prompts. Measure latency and cache hit rate.</li>
+<li><strong>Cache churn</strong>: Simulate a deploy that changes the system prompt. Measure the latency spike as the new prefix populates.</li>
+</ol>
+<p>Profile 2 is your production baseline. Profile 1 is your worst case. Profile 3 is your deploy risk.</p>
+<h2>Checklist before you trust an LLM load test</h2>
+<ul>
+<li>[ ] Prompt pool size exceeds 10000 unique entries</li>
+<li>[ ] Prompt token length distribution matches production p50, p95, p99</li>
+<li>[ ] System prompt versions match production rollout percentages</li>
+<li>[ ] Few-shot example selection matches production diversity</li>
+<li>[ ] Retrieved context chunk count and size distribution matches production</li>
+<li>[ ] Conversation history length distribution matches production</li>
+<li>[ ] Cache hit rate logged per request and asserted below 30 percent at p90</li>
+<li>[ ] Cold-start latency measured and alerted on</li>
+<li>[ ] Deploy-time cache churn tested</li>
+<li>[ ] Test runs in the same region and project as production</li>
+</ul>
+<h2>The trap of synthetic benchmarks</h2>
+<p>Public benchmarks like MMLU or GSM8K use fixed prompts. They report cached latency. They do not represent your workload. A model that scores 90 percent on MMLU with 100 ms cached latency may take 2 seconds on your 5000-token unique prompts. Always benchmark with your prompt generator.</p>
+<p>Providers change caching behaviour without notice. OpenAI reduced the minimum cacheable prefix from 1024 to 512 tokens in late 2024. Anthropic added cache control headers. Vertex AI introduced explicit cache management. Re-run your cache characterization test monthly.</p>
+<h2>What to tell stakeholders</h2>
+<p>"The load test shows 200 ms p99 because it reused five prompts. Production will see 800 ms p99 because every prompt is unique. We need to size for the cold path. The warm path is a bonus."</p>
+<p>Then show the latency versus cache hit rate plot. The conversation ends there.</p>
+      </div>
+    </article>
+    <aside class="post-cta">
+      <h2>Need this done on your project?</h2>
+      <p>I help teams with testing, automation and performance engineering. Tell me what you're working on.</p>
+      <a class="btn btn-small" href="/#contact">Get in touch</a>
+      <a class="btn btn-ghost btn-small" href="/tools/">Performance calculators</a>
+    </aside>
+    <aside class="post-sub">
+      <form class="subscribe" data-endpoint="https://script.google.com/macros/s/AKfycbzvFENGzJ59oV9fx3Vc6CFzkjVpv5uFCx3Ob4zp_gfw0tNCXCI8TQYwJ9zQfkHQrARF/exec" hidden novalidate>
+        <div class="sub-text">
+          <h2>One performance deep dive a week</h2>
+          <p>Every Sunday: the week's posts and new calculators in one short email. Unsubscribe any time.</p>
+        </div>
+        <div class="sub-row">
+          <input type="email" name="email" required maxlength="200" placeholder="you@company.com" aria-label="Email address" autocomplete="email">
+          <button class="btn" type="submit">Subscribe</button>
+        </div>
+        <label class="hp" aria-hidden="true">Leave this empty<input name="company_site" tabindex="-1" autocomplete="off"></label>
+        <p class="sub-status" role="status" aria-live="polite"></p>
+      </form>
+    </aside>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Your LLM load test is lying about latency", "description": "Why repetitive LLM load tests overstate performance and how to test with realistic prompt variety.", "datePublished": "2026-11-29", "url": "https://pawansinha.com.au/blog/your-llm-load-test-is-lying-about-latency/", "author": {"@type": "Person", "name": "Pawan Sinha", "url": "https://pawansinha.com.au/"}}</script>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="/"><span class="logo" aria-hidden="true"></span>Pawan Sinha</a>
+        <p>Software testing and performance engineering for teams that can't afford to ship bugs. Melbourne, Australia. Remote, hybrid or on-site.</p>
+        <p><a href="mailto:hello@pawansinha.com.au">hello@pawansinha.com.au</a> · <a href="https://www.linkedin.com/in/pawan-sinha-b5a356b6/" target="_blank" rel="noopener">LinkedIn</a></p>
+      </div>
+      <div>
+        <h2>Work with me</h2>
+        <a href="/#services">Services</a>
+        <a href="/#engage">Engagements</a>
+        <a href="/#work">Case studies</a>
+        <a href="/peak-readiness/">Peak-readiness load test</a>
+        <a href="/performance-testing-australia/">Performance testing in Australia</a>
+        <a href="/#contact">Book a free call</a>
+        <a href="/hire/">For recruiters</a>
+      </div>
+      <div>
+        <h2>Free resources</h2>
+        <a href="/interview-prep/">Interview prep</a>
+        <a href="/guides/">Guides</a>
+        <a href="/tools/">Calculators</a>
+        <a href="/interview-prep/practice/">Interview practice</a>
+        <a href="/course/k6/">k6 email course</a>
+        <a href="/peak-readiness/quiz/">Peak-readiness quiz</a>
+        <a href="/jobs/">Testing jobs</a>
+        <a href="/blog/">Blog</a>
+        <a href="/blog/feed.xml">RSS feed</a>
+      </div>
+      <div>
+        <h2>Built by me</h2>
+        <a href="/#projects">Projects</a>
+        <a href="/projects/deal-finder/">Melbourne Deal Finder</a>
+        <a href="/portfolio-template/">Portfolio Website Template</a>
+        <a href="/perf-advisor/">Perf Advisor</a>
+        <a href="/interview-prep/guide/">Interview Guide</a>
+        <a href="/templates/">Test templates</a>
+        <a href="/shop/">Shop</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© 2026 Pawan Sinha · Performance Testing Consultant</p>
+      <p><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · ABN 43 627 514 346</p>
+    </div>
+  </footer>
+  <script src="/chat.js" data-mode="services" data-endpoint="https://script.google.com/macros/s/AKfycbzvFENGzJ59oV9fx3Vc6CFzkjVpv5uFCx3Ob4zp_gfw0tNCXCI8TQYwJ9zQfkHQrARF/exec" data-booking-url="https://calendly.com/pawansinha4u/30min" defer></script>
+  <script src="/subscribe.js" defer></script>
+  <script src="/glow.js" defer></script>
+  <script src="/menu.js" defer></script>
+</body>
+</html>
