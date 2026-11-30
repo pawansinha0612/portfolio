@@ -118,5 +118,9 @@
   "your-llm-load-test-is-lying-about-latency": {
     "date": "2026-11-29",
     "id": "urn:li:share:7532612446105284608"
+  },
+  "your-cpu-profile-shows-nothing-but-the-app-is-slow": {
+    "date": "2026-11-30",
+    "id": "urn:li:share:7532985389113061376"
   }
 }
