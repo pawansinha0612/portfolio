@@ -8,6 +8,13 @@
     <description>Deep dives on performance engineering, load testing and capacity planning.</description>
     <language>en-au</language>
     <item>
+      <title>Your CPU profile shows nothing but the app is slow</title>
+      <link>https://pawansinha.com.au/blog/your-cpu-profile-shows-nothing-but-the-app-is-slow/</link>
+      <guid>https://pawansinha.com.au/blog/your-cpu-profile-shows-nothing-but-the-app-is-slow/</guid>
+      <pubDate>Mon, 30 Nov 2026 08:00:00 +1100</pubDate>
+      <description>CPU profiles only show on-CPU time. Off-CPU analysis with async-profiler wall mode and eBPF offcputime reveals lock contention, I/O waits and scheduler delays that dominate wall-clock latency.</description>
+    </item>
+    <item>
       <title>Your LLM load test is lying about latency</title>
       <link>https://pawansinha.com.au/blog/your-llm-load-test-is-lying-about-latency/</link>
       <guid>https://pawansinha.com.au/blog/your-llm-load-test-is-lying-about-latency/</guid>
@@ -209,13 +216,6 @@
       <guid>https://pawansinha.com.au/blog/cdn-performance-is-more-than-caching-static-files/</guid>
       <pubDate>Sun, 01 Nov 2026 08:00:00 +1100</pubDate>
       <description>Origin load scales with (1 − hit ratio), cache keys quietly fragment, and synchronised expiry is a load test you never planned. How to engineer and test a CDN properly.</description>
-    </item>
-    <item>
-      <title>Your bottleneck isn&#x27;t where you think it is</title>
-      <link>https://pawansinha.com.au/blog/bottleneck-analysis-is-a-method-not-a-guess/</link>
-      <guid>https://pawansinha.com.au/blog/bottleneck-analysis-is-a-method-not-a-guess/</guid>
-      <pubDate>Sat, 31 Oct 2026 08:00:00 +1100</pubDate>
-      <description>Most slow-system investigations start with a fix. Start instead with service demand, the USE method and a stepped open-model test, and prove the bottleneck before touching anything.</description>
     </item>
   </channel>
 </rss>

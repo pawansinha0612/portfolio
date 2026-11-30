@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your CPU profile shows nothing but the app is slow — Pawan Sinha</title>
+  <meta name="description" content="Off-CPU analysis with async-profiler and eBPF to find lock contention, I/O waits and scheduler delays invisible to CPU profilers.">
+  <meta property="og:title" content="Your CPU profile shows nothing but the app is slow — Pawan Sinha">
+  <meta property="og:description" content="Off-CPU analysis with async-profiler and eBPF to find lock contention, I/O waits and scheduler delays invisible to CPU profilers.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://pawansinha.com.au/blog/your-cpu-profile-shows-nothing-but-the-app-is-slow/">
+  <meta property="og:image" content="https://pawansinha.com.au/blog/your-cpu-profile-shows-nothing-but-the-app-is-slow/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://pawansinha.com.au/blog/your-cpu-profile-shows-nothing-but-the-app-is-slow/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://pawansinha.com.au/blog/your-cpu-profile-shows-nothing-but-the-app-is-slow/">
+  <link rel="alternate" type="application/rss+xml" title="Pawan Sinha's blog" href="https://pawansinha.com.au/blog/feed.xml">
+  <meta name="theme-color" content="#2557d6">
+  <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/chat.css">
+  <style>
+    .blog-hero { padding: 64px 16px 24px; }
+    .blog-hero h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.12; margin: 0 0 14px; }
+    .post-meta { color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+    .post-list { display: flex; flex-direction: column; gap: 14px; padding: 8px 16px 64px; max-width: 800px; }
+    .post-card { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; text-decoration: none; color: var(--text); box-shadow: var(--shadow); }
+    .post-card:hover { border-color: var(--accent); }
+    .post-card h2 { font-size: 20px; margin: 6px 0 8px; line-height: 1.3; }
+    .post-card p { margin: 0 0 10px; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .article { max-width: 720px; padding: 0 16px 48px; font-size: 17px; line-height: 1.75; }
+    .article h2 { font-size: 24px; margin: 36px 0 10px; line-height: 1.3; }
+    .article h3 { font-size: 19px; margin: 28px 0 8px; }
+    .article p, .article ul, .article ol { margin: 0 0 16px; }
+    .article pre { background: var(--alt); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; overflow-x: auto; font: 500 13.5px/1.6 "JetBrains Mono", monospace; }
+    .article code { font: 500 14px "JetBrains Mono", monospace; background: var(--alt); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+    .article pre code { background: none; padding: 0; font-size: inherit; overflow-wrap: normal; }
+    .article blockquote { margin: 0 0 16px; padding: 10px 16px; border-left: 3px solid var(--accent-2); background: var(--alt); border-radius: 0 10px 10px 0; }
+    .article table { border-collapse: collapse; width: 100%; margin: 0 0 16px; font-size: 15px; display: block; overflow-x: auto; }
+    .article th, .article td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    .article th { background: var(--alt); }
+    .post-cta { max-width: 720px; margin: 0 16px 64px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+    .post-cta h2 { margin: 0 0 6px; font-size: 20px; }
+    .post-cta p { margin: 0 0 14px; color: var(--muted); }
+    .empty { color: var(--muted); }
+    .post-sub { max-width: 720px; margin: 0 16px; }
+    .post-sub .subscribe { margin: 0 0 64px; }
+    .blog-index-sub { max-width: 800px; padding: 0 16px; }
+    .blog-index-sub .subscribe { margin: 0 0 64px; }
+    @media (max-width: 600px) { .blog-hero { padding-top: 40px; } .article { font-size: 16px; } }
+  </style>
+  <!-- AdSense (content pages only) -->
+  <meta name="google-adsense-account" content="ca-pub-8128510632378263">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8128510632378263" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/"><span class="logo" aria-hidden="true"></span>Pawan Sinha</a>
+      <nav id="site-menu" aria-label="Main">
+        <a href="/#services">Services</a>
+        <a href="/#work">Work</a>
+        <a href="/tools/">Tools</a>
+        <a href="/learn/">Learn</a>
+        <a href="/blog/" aria-current="page">Blog</a>
+        <a href="/#contact" class="btn btn-small">Hire me</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><span></span></button>
+    </div>
+  </header>
+  <main class="wrap" style="padding: 0;">
+    <article>
+      <header class="blog-hero">
+        <p class="eyebrow"><a href="/blog/" style="text-decoration:none">← Blog</a></p>
+        <h1>Your CPU profile shows nothing but the app is slow</h1>
+        <div class="post-meta"><span>30 November 2026</span><span>7 min read</span><div class="tags"><span class="tag">Performance</span><span class="tag">Profiling</span><span class="tag">eBPF</span><span class="tag">Java</span></div></div>
+      </header>
+      <div class="article">
+<p>Your load test reports p99 latency of 800 ms. The CPU flame graph shows 95 percent of samples in <code>java.util.concurrent.ThreadPoolExecutor.runWorker</code> and a few percent in JSON serialisation. Nothing looks hot. You add more threads. Latency gets worse. The CPU profile still shows nothing useful because the threads are not on CPU — they are parked, blocked or waiting for I/O.</p>
+<p>CPU profiling samples the program counter at a fixed interval, typically 100 to 1000 Hz, but only when the thread is actually running on a logical processor. Time spent in <code>park</code>, <code>sleep</code>, <code>wait</code>, synchronous I/O system calls or the kernel scheduler run queue is invisible. This is off-CPU time. In latency-sensitive services off-CPU time often exceeds on-CPU time by an order of magnitude. A thread that burns 2 ms of CPU but waits 200 ms for a database connection looks idle to a CPU profiler. The fix is not algorithmic optimisation. It is reducing the wait.</p>
+<h2>On-CPU vs off-CPU flame graphs</h2>
+<p>An on-CPU flame graph aggregates stack traces sampled while the thread is executing instructions. The x-axis is population not time. Wide frames mean the code was on-CPU often. An off-CPU flame graph aggregates stack traces captured when the thread transitions off the CPU. The x-axis is still population but the y-axis shows the kernel stack that put the thread to sleep. The two graphs answer different questions. On-CPU asks "what code burns cycles?" Off-CPU asks "what code causes the thread to wait?"</p>
+<p>A common pattern: the on-CPU graph shows a thin tower in <code>SocketInputStream.read</code>. The off-CPU graph shows a wide tower in <code>epoll_wait</code> -&gt; <code>tcp_recvmsg</code> -&gt; <code>inet_wait_for_connect</code>. The application is not slow because <code>read</code> is expensive. It is slow because the network round trip or the connection pool exhaustion keeps the thread in <code>epoll_wait</code> for hundreds of milliseconds. You would never see that in the on-CPU graph.</p>
+<h2>async-profiler wall mode</h2>
+<p>async-profiler 2.9 and later supports <code>--event wall</code> which samples wall-clock time instead of CPU cycles. It uses the Linux <code>perf_event_open</code> <code>PERF_TYPE_SOFTWARE</code> <code>PERF_COUNT_SW_CPU_CLOCK</code> event. This timer fires regardless of whether the thread is on-CPU or off-CPU. The resulting flame graph merges on-CPU and off-CPU stacks into a single view. Frames that appear only in wall mode but not in CPU mode are your off-CPU suspects.</p>
+<p>Run it like this:</p>
+<pre><code class="language-bash">./profiler.sh -e wall -f wall.html -d 60 &lt;pid&gt;
+</code></pre>
+<p>The <code>-d 60</code> samples for 60 seconds. Open <code>wall.html</code> and compare with a CPU profile of the same workload. Look for frames that are wide in wall but narrow or absent in CPU. Typical candidates:</p>
+<ul>
+<li><code>java.lang.Thread.sleep</code> or <code>parkNanos</code> — deliberate backoff or rate limiting</li>
+<li><code>java.net.SocketInputStream.socketRead0</code> — synchronous socket read</li>
+<li><code>java.io.FileInputStream.readBytes</code> — blocking file I/O</li>
+<li><code>sun.misc.Unsafe.park</code> — <code>LockSupport.park</code> from <code>ReentrantLock</code>, <code>CountDownLatch</code>, <code>CompletableFuture.join</code></li>
+</ul>
+<p>Wall mode has a blind spot. It still samples at a fixed frequency. If a thread sleeps for 500 ms and the sample interval is 10 ms you get roughly 50 samples in that sleep. That is fine. But if the thread wakes, does 50 µs of work, and sleeps again, the sampler may miss the on-CPU burst entirely. This is coordinated omission in profiling form. The wall-clock profile over-represents the sleep and under-represents the work. For latency distributions you still need a dedicated latency recorder.</p>
+<h2>eBPF offcputime</h2>
+<p>When you need kernel-level visibility without modifying the JVM, eBPF <code>offcputime</code> is the tool. It traces the <code>sched:sched_switch</code> tracepoint. Every context switch records the previous thread's stack (user and kernel), the next thread's pid, and the time the previous thread spent off-CPU. The result is a histogram of off-CPU time grouped by kernel stack.</p>
+<p>The BCC version:</p>
+<pre><code class="language-bash">/usr/share/bcc/tools/offcputime.py -p &lt;pid&gt; -f 60 &gt; offcpu.txt
+</code></pre>
+<p>The <code>-f</code> flag folds kernel stacks. The output is a folded stack format compatible with <code>flamegraph.pl</code>. Each line ends with the off-CPU time in microseconds. A typical line:</p>
+<pre><code>java_thread;pthread_cond_wait;futex_wait_queue_me;futex_wait;schedule;__schedule;do_schedule;pick_next_task;pick_next_task_fair;entity_tick;update_curr 125000
+</code></pre>
+<p>This thread spent 125 ms off-CPU in a futex wait. The kernel stack shows <code>futex_wait_queue_me</code> -&gt; <code>schedule</code> -&gt; CFS pick next task. The user stack (if you add <code>-k</code> and <code>-u</code>) will show the Java frame that called <code>park</code>.</p>
+<p><code>offcputime</code> captures every off-CPU event, not a sample. It does not suffer from coordinated omission. The cost is overhead. On a busy 64-core box tracing every context switch for a high-throughput service can add 5 to 15 percent CPU overhead. Use <code>-m</code> to set a minimum off-CPU threshold in microseconds. <code>-m 1000</code> ignores waits shorter than 1 ms. This reduces overhead and filters noise.</p>
+<h2>Lock contention that CPU profiles hide</h2>
+<p><code>ReentrantLock.lock</code> calls <code>LockSupport.park</code> which ends up in <code>pthread_cond_wait</code> -&gt; <code>futex_wait</code>. The thread is descheduled. A CPU profiler sees zero samples in <code>lock</code>. The off-CPU flame graph shows a wide tower in <code>park</code> -&gt; <code>futex_wait</code>. The fix is not a faster lock. It is reducing the critical section, sharding the lock, or replacing it with a lock-free structure.</p>
+<p>A worked example. Say a service processes 10,000 requests per second. Each request acquires a global <code>ReentrantLock</code> for a cache update. The critical section takes 5 µs on-CPU. With 200 threads the lock acquisition rate is 10,000 per second. The average queue length for an M/M/1 queue is <code>ρ / (1 - ρ)</code> where <code>ρ = λ * S</code>. Here <code>λ = 10,000/s</code> and <code>S = 5 µs</code> so <code>ρ = 0.05</code>. Average queue length is <code>0.05 / 0.95 ≈ 0.053</code>. Average wait is <code>ρ * S / (1 - ρ) ≈ 0.26 µs</code>. Negligible.</p>
+<p>Now add a slow downstream call inside the critical section. <code>S</code> becomes 500 µs. <code>ρ = 5</code>. The system is unstable. The queue grows without bound. Threads park for seconds. The CPU profile still shows 5 µs in the lock method. The off-CPU profile shows seconds in <code>futex_wait</code>. The fix: move the downstream call out of the critical section.</p>
+<h2>I/O waits and the page cache</h2>
+<p>Synchronous <code>FileChannel.read</code> or <code>SocketInputStream.read</code> blocks in the kernel. The thread enters <code>vfs_read</code> -&gt; <code>generic_file_read_iter</code> -&gt; <code>filemap_fault</code> -&gt; <code>handle_mm_fault</code> if the page is not in the page cache. A major fault can take 10 to 50 ms on NVMe, 100+ ms on network storage. The CPU profile shows nothing. The off-CPU graph shows <code>page_fault</code> -&gt; <code>blk_mq_start_request</code> -&gt; <code>scsi_queue_rq</code>.</p>
+<p>Async I/O with <code>io_uring</code> or <code>CompletableFuture</code> backed by <code>AsynchronousFileChannel</code> keeps the thread on-CPU while the kernel processes the request. The off-CPU time shifts from the application thread to the kernel I/O completion path. You still see the latency in wall-clock profiles but the application thread is not parked. This is why async I/O improves throughput under load even when single-request latency is unchanged.</p>
+<h2>Scheduler latency and CFS quota</h2>
+<p>In Kubernetes, CPU limits map to CFS quota. A container with <code>cpu: 500m</code> gets 50 ms of runtime per 100 ms period. When the quota is exhausted the kernel throttles the cgroup. Threads are forced off-CPU even if cores are idle. The off-CPU stack shows <code>throttle_cfs_rq</code> -&gt; <code>distribute_cfs_runtime</code> -&gt; <code>schedule</code>. The thread can sit in the throttled state for the remainder of the period.</p>
+<p><code>offcputime</code> with <code>-m 1000</code> will show these throttling events as multi-millisecond off-CPU waits. The fix is either raise the limit, remove the limit, or tune <code>cpu.cfs_period_us</code> (default 100 ms) to a smaller value so throttling intervals are shorter. Note that smaller periods increase scheduler overhead.</p>
+<h2>Correlating the views</h2>
+<p>No single view tells the whole story. The workflow:</p>
+<ol>
+<li>Run async-profiler CPU mode for 60 seconds. Identify hot on-CPU paths.</li>
+<li>Run async-profiler wall mode for the same workload. Diff the two. Wide frames only in wall are off-CPU candidates.</li>
+<li>For the top candidates, run <code>offcputime -p &lt;pid&gt; -m 1000 -f 30</code> to get exact off-CPU time distributions and kernel stacks.</li>
+<li>Match kernel stacks to user stacks. <code>offcputime -k -u</code> does this but increases overhead. Alternatively, note the thread IDs from <code>offcputime</code> output and grep the async-profiler wall output for those threads.</li>
+<li>Classify each off-CPU bucket: lock contention, synchronous I/O, page fault, scheduler throttle, explicit sleep, condition wait.</li>
+<li>Apply the fix for the largest bucket. Re-measure.</li>
+</ol>
+<h2>Checklist for your next investigation</h2>
+<ul>
+<li>[ ] Capture CPU and wall profiles for the same steady-state load</li>
+<li>[ ] Diff the flame graphs — flag frames present in wall but not CPU</li>
+<li>[ ] Run <code>offcputime</code> with a 1 ms threshold on the top 3 flagged frames</li>
+<li>[ ] Classify each off-CPU bucket by kernel stack</li>
+<li>[ ] For lock buckets: measure critical section time, calculate ρ, decide shard or remove</li>
+<li>[ ] For I/O buckets: check page cache hit rate, consider async I/O or larger read-ahead</li>
+<li>[ ] For throttle buckets: review CFS quota, period, and whether limit is necessary</li>
+<li>[ ] For sleep buckets: verify backoff strategy, replace with async completion where possible</li>
+<li>[ ] After each fix, re-run wall profile to confirm off-CPU time decreased</li>
+</ul>
+<p>The CPU profile is a map of where the program burns cycles. The off-CPU profile is a map of where the program loses time. In latency-critical systems the second map is usually the one that matters.</p>
+      </div>
+    </article>
+    <aside class="post-cta">
+      <h2>Need this done on your project?</h2>
+      <p>I help teams with testing, automation and performance engineering. Tell me what you're working on.</p>
+      <a class="btn btn-small" href="/#contact">Get in touch</a>
+      <a class="btn btn-ghost btn-small" href="/tools/">Performance calculators</a>
+    </aside>
+    <aside class="post-sub">
+      <form class="subscribe" data-endpoint="https://script.google.com/macros/s/AKfycbzvFENGzJ59oV9fx3Vc6CFzkjVpv5uFCx3Ob4zp_gfw0tNCXCI8TQYwJ9zQfkHQrARF/exec" hidden novalidate>
+        <div class="sub-text">
+          <h2>One performance deep dive a week</h2>
+          <p>Every Sunday: the week's posts and new calculators in one short email. Unsubscribe any time.</p>
+        </div>
+        <div class="sub-row">
+          <input type="email" name="email" required maxlength="200" placeholder="you@company.com" aria-label="Email address" autocomplete="email">
+          <button class="btn" type="submit">Subscribe</button>
+        </div>
+        <label class="hp" aria-hidden="true">Leave this empty<input name="company_site" tabindex="-1" autocomplete="off"></label>
+        <p class="sub-status" role="status" aria-live="polite"></p>
+      </form>
+    </aside>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Your CPU profile shows nothing but the app is slow", "description": "Off-CPU analysis with async-profiler and eBPF to find lock contention, I/O waits and scheduler delays invisible to CPU profilers.", "datePublished": "2026-11-30", "url": "https://pawansinha.com.au/blog/your-cpu-profile-shows-nothing-but-the-app-is-slow/", "author": {"@type": "Person", "name": "Pawan Sinha", "url": "https://pawansinha.com.au/"}}</script>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="/"><span class="logo" aria-hidden="true"></span>Pawan Sinha</a>
+        <p>Software testing and performance engineering for teams that can't afford to ship bugs. Melbourne, Australia. Remote, hybrid or on-site.</p>
+        <p><a href="mailto:hello@pawansinha.com.au">hello@pawansinha.com.au</a> · <a href="https://www.linkedin.com/in/pawan-sinha-b5a356b6/" target="_blank" rel="noopener">LinkedIn</a></p>
+      </div>
+      <div>
+        <h2>Work with me</h2>
+        <a href="/#services">Services</a>
+        <a href="/#engage">Engagements</a>
+        <a href="/#work">Case studies</a>
+        <a href="/peak-readiness/">Peak-readiness load test</a>
+        <a href="/performance-testing-australia/">Performance testing in Australia</a>
+        <a href="/#contact">Book a free call</a>
+        <a href="/hire/">For recruiters</a>
+      </div>
+      <div>
+        <h2>Free resources</h2>
+        <a href="/interview-prep/">Interview prep</a>
+        <a href="/guides/">Guides</a>
+        <a href="/tools/">Calculators</a>
+        <a href="/interview-prep/practice/">Interview practice</a>
+        <a href="/course/k6/">k6 email course</a>
+        <a href="/peak-readiness/quiz/">Peak-readiness quiz</a>
+        <a href="/jobs/">Testing jobs</a>
+        <a href="/blog/">Blog</a>
+        <a href="/blog/feed.xml">RSS feed</a>
+      </div>
+      <div>
+        <h2>Built by me</h2>
+        <a href="/#projects">Projects</a>
+        <a href="/projects/deal-finder/">Melbourne Deal Finder</a>
+        <a href="/portfolio-template/">Portfolio Website Template</a>
+        <a href="/perf-advisor/">Perf Advisor</a>
+        <a href="/interview-prep/guide/">Interview Guide</a>
+        <a href="/templates/">Test templates</a>
+        <a href="/shop/">Shop</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© 2026 Pawan Sinha · Performance Testing Consultant</p>
+      <p><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · ABN 43 627 514 346</p>
+    </div>
+  </footer>
+  <script src="/chat.js" data-mode="services" data-endpoint="https://script.google.com/macros/s/AKfycbzvFENGzJ59oV9fx3Vc6CFzkjVpv5uFCx3Ob4zp_gfw0tNCXCI8TQYwJ9zQfkHQrARF/exec" data-booking-url="https://calendly.com/pawansinha4u/30min" defer></script>
+  <script src="/subscribe.js" defer></script>
+  <script src="/glow.js" defer></script>
+  <script src="/menu.js" defer></script>
+</body>
+</html>
