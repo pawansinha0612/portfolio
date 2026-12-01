@@ -8,6 +8,13 @@
     <description>Deep dives on performance engineering, load testing and capacity planning.</description>
     <language>en-au</language>
     <item>
+      <title>Your retry logic is keeping the outage alive</title>
+      <link>https://pawansinha.com.au/blog/your-retry-logic-is-keeping-the-outage-alive/</link>
+      <guid>https://pawansinha.com.au/blog/your-retry-logic-is-keeping-the-outage-alive/</guid>
+      <pubDate>Tue, 01 Dec 2026 08:00:00 +1100</pubDate>
+      <description>Metastable failures persist after the trigger vanishes. Retry storms are the usual suspect. Here is how backoff, budgets and breakers actually work.</description>
+    </item>
+    <item>
       <title>Your CPU profile shows nothing but the app is slow</title>
       <link>https://pawansinha.com.au/blog/your-cpu-profile-shows-nothing-but-the-app-is-slow/</link>
       <guid>https://pawansinha.com.au/blog/your-cpu-profile-shows-nothing-but-the-app-is-slow/</guid>
@@ -209,13 +216,6 @@
       <guid>https://pawansinha.com.au/blog/coordinated-omission-why-your-load-tool-under-reports-tail-latency/</guid>
       <pubDate>Mon, 02 Nov 2026 08:00:00 +1100</pubDate>
       <description>A closed-loop load generator politely waits whenever the system stalls, so the worst moments never get measured. A worked example, how to spot it in results you already have, and how to fix it.</description>
-    </item>
-    <item>
-      <title>One CDN purge can take down your origin</title>
-      <link>https://pawansinha.com.au/blog/cdn-performance-is-more-than-caching-static-files/</link>
-      <guid>https://pawansinha.com.au/blog/cdn-performance-is-more-than-caching-static-files/</guid>
-      <pubDate>Sun, 01 Nov 2026 08:00:00 +1100</pubDate>
-      <description>Origin load scales with (1 − hit ratio), cache keys quietly fragment, and synchronised expiry is a load test you never planned. How to engineer and test a CDN properly.</description>
     </item>
   </channel>
 </rss>
