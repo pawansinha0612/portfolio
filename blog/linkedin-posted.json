@@ -122,5 +122,9 @@
   "your-cpu-profile-shows-nothing-but-the-app-is-slow": {
     "date": "2026-11-30",
     "id": "urn:li:share:7532985389113061376"
+  },
+  "your-retry-logic-is-keeping-the-outage-alive": {
+    "date": "2026-12-01",
+    "id": "urn:li:share:7533460513494818816"
   }
 }
