@@ -130,5 +130,9 @@
   "your-load-test-traffic-looks-nothing-like-production": {
     "date": "2026-12-03",
     "id": "urn:li:share:7533923789265481728"
+  },
+  "your-container-cpu-limit-is-a-lie-cfs-throttling-explained": {
+    "date": "2026-12-03",
+    "id": "urn:li:share:7533938055431364608"
   }
 }
