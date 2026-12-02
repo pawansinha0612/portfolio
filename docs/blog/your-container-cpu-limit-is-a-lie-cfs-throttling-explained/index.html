@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your container CPU limit is a lie — CFS throttling explained — Pawan Sinha</title>
+  <meta name="description" content="Deep dive on CFS throttling: cpu.max, quota burn rate, nr_throttled metrics, and fixes for Java, Go, Node.js.">
+  <meta property="og:title" content="Your container CPU limit is a lie — CFS throttling explained — Pawan Sinha">
+  <meta property="og:description" content="Deep dive on CFS throttling: cpu.max, quota burn rate, nr_throttled metrics, and fixes for Java, Go, Node.js.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://pawansinha.com.au/blog/your-container-cpu-limit-is-a-lie-cfs-throttling-explained/">
+  <meta property="og:image" content="https://pawansinha.com.au/blog/your-container-cpu-limit-is-a-lie-cfs-throttling-explained/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://pawansinha.com.au/blog/your-container-cpu-limit-is-a-lie-cfs-throttling-explained/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://pawansinha.com.au/blog/your-container-cpu-limit-is-a-lie-cfs-throttling-explained/">
+  <link rel="alternate" type="application/rss+xml" title="Pawan Sinha's blog" href="https://pawansinha.com.au/blog/feed.xml">
+  <meta name="theme-color" content="#2557d6">
+  <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/chat.css">
+  <style>
+    .blog-hero { padding: 64px 16px 24px; }
+    .blog-hero h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.12; margin: 0 0 14px; }
+    .post-meta { color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+    .post-list { display: flex; flex-direction: column; gap: 14px; padding: 8px 16px 64px; max-width: 800px; }
+    .post-card { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; text-decoration: none; color: var(--text); box-shadow: var(--shadow); }
+    .post-card:hover { border-color: var(--accent); }
+    .post-card h2 { font-size: 20px; margin: 6px 0 8px; line-height: 1.3; }
+    .post-card p { margin: 0 0 10px; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .article { max-width: 720px; padding: 0 16px 48px; font-size: 17px; line-height: 1.75; }
+    .article h2 { font-size: 24px; margin: 36px 0 10px; line-height: 1.3; }
+    .article h3 { font-size: 19px; margin: 28px 0 8px; }
+    .article p, .article ul, .article ol { margin: 0 0 16px; }
+    .article pre { background: var(--alt); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; overflow-x: auto; font: 500 13.5px/1.6 "JetBrains Mono", monospace; }
+    .article code { font: 500 14px "JetBrains Mono", monospace; background: var(--alt); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+    .article pre code { background: none; padding: 0; font-size: inherit; overflow-wrap: normal; }
+    .article blockquote { margin: 0 0 16px; padding: 10px 16px; border-left: 3px solid var(--accent-2); background: var(--alt); border-radius: 0 10px 10px 0; }
+    .article table { border-collapse: collapse; width: 100%; margin: 0 0 16px; font-size: 15px; display: block; overflow-x: auto; }
+    .article th, .article td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    .article th { background: var(--alt); }
+    .post-cta { max-width: 720px; margin: 0 16px 64px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+    .post-cta h2 { margin: 0 0 6px; font-size: 20px; }
+    .post-cta p { margin: 0 0 14px; color: var(--muted); }
+    .empty { color: var(--muted); }
+    .post-sub { max-width: 720px; margin: 0 16px; }
+    .post-sub .subscribe { margin: 0 0 64px; }
+    .blog-index-sub { max-width: 800px; padding: 0 16px; }
+    .blog-index-sub .subscribe { margin: 0 0 64px; }
+    @media (max-width: 600px) { .blog-hero { padding-top: 40px; } .article { font-size: 16px; } }
+  </style>
+  <!-- AdSense (content pages only) -->
+  <meta name="google-adsense-account" content="ca-pub-8128510632378263">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8128510632378263" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/"><span class="logo" aria-hidden="true"></span>Pawan Sinha</a>
+      <nav id="site-menu" aria-label="Main">
+        <a href="/#services">Services</a>
+        <a href="/#work">Work</a>
+        <a href="/tools/">Tools</a>
+        <a href="/learn/">Learn</a>
+        <a href="/blog/" aria-current="page">Blog</a>
+        <a href="/#contact" class="btn btn-small">Hire me</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><span></span></button>
+    </div>
+  </header>
+  <main class="wrap" style="padding: 0;">
+    <article>
+      <header class="blog-hero">
+        <p class="eyebrow"><a href="/blog/" style="text-decoration:none">← Blog</a></p>
+        <h1>Your container CPU limit is a lie — CFS throttling explained</h1>
+        <div class="post-meta"><span>2 December 2026</span><span>4 min read</span><div class="tags"><span class="tag">Performance</span><span class="tag">Kubernetes</span><span class="tag">Linux</span><span class="tag">Observability</span></div></div>
+      </header>
+      <div class="article">
+<p>Your load test shows p99 latency of 120 ms. The same endpoint in production hits 2.3 seconds. CPU utilisation on the container sits at 45 percent. The limit is 2 cores. You are not CPU bound — you are quota bound.</p>
+<p>The Completely Fair Scheduler bandwidth controller enforces <code>cpu.cfs_quota_us</code> over <code>cfs_period_us</code> (cgroup v1) or <code>cpu.max</code> (cgroup v2). The default period is 100 ms. A 2-core limit means <code>quota = 200000</code> microseconds per period. That is a budget of 200 ms of on-CPU time every 100 ms of wall time. The kernel implements a token bucket: each period the bucket refills by <code>quota</code> microseconds. Every thread that runs consumes tokens. When the bucket empties the task is throttled — descheduled until the next refill.</p>
+<h2>The burst trap</h2>
+<p>Imagine a Java service with 50 threads handling a burst of requests. All 50 threads are runnable. On a 32-core node they can consume 50 × 100 ms = 5000 ms of CPU in a single 100 ms period. The quota is 200 ms. The bucket empties after 4 ms of wall time. The remaining 96 ms the threads sit in <code>THROTTLED</code> state. Requests that arrived at millisecond 5 wait 95 ms for the next refill. That is not contention. That is the scheduler doing exactly what you configured.</p>
+<p>The maths is simple. Let <code>P</code> be the period (100 ms), <code>Q</code> the quota (200 ms), <code>N</code> the number of simultaneously runnable threads. The maximum wall time before throttle is <code>P × Q / (N × P) = Q / N</code> milliseconds. With <code>N = 50</code> you get 4 ms. With <code>N = 8</code> you get 25 ms. The more parallelism your runtime creates the faster you hit the wall.</p>
+<h2>Why runtimes burn quota early</h2>
+<p>The JVM, Go runtime, and Node.js worker pools all create more threads than the quota allows. The JVM defaults to a thread pool sized to the host CPU count, not the cgroup limit. Go's <code>GOMAXPROCS</code> reads <code>/proc/cpuinfo</code> unless you set it explicitly. Node's <code>worker_threads</code> default to the host core count. Each thread that enters a runnable state during the period draws from the same bucket. Context switches, GC safepoints, JIT compilation, and lock contention all consume quota without advancing user work.</p>
+<p>A common pattern: a request arrives, the framework spawns a CompletableFuture, the thread pool executes a DB call, the callback runs on another thread. That single logical request may touch 3-4 threads sequentially. Each transition burns quota. The effective quota per request is lower than you think.</p>
+<h2>Detecting throttle with metrics</h2>
+<p>In cgroup v1 read <code>/sys/fs/cgroup/cpu/cpu.stat</code>. The field <code>nr_throttled</code> increments each time a task is throttled. <code>throttled_time</code> accumulates nanoseconds spent throttled. In cgroup v2 the file is <code>cpu.stat</code> with the same fields. cAdvisor exposes <code>container_cpu_cfs_throttled_periods_total</code> (counter of periods with any throttle) and <code>container_cpu_cfs_throttled_time_total</code> (nanoseconds). Prometheus queries:</p>
+<pre><code class="language-promql"># Periods with throttle per minute
+rate(container_cpu_cfs_throttled_periods_total[1m])
+
+# Throttled time ratio
+rate(container_cpu_cfs_throttled_time_total[1m]) / 1e9
+</code></pre>
+<p>A healthy system shows zero throttled periods. Any non-zero value means requests queued for the next period. Correlate with latency percentiles: if p99 spikes align with throttle spikes you have found the cause.</p>
+<h2>Coordinated omission in your metrics</h2>
+<p>Most application metrics libraries record latency only for completed requests. A request that spends 95 ms throttled then 5 ms processing appears as 5 ms. The 95 ms wait is invisible. This is coordinated omission — the measurement system coordinates with the scheduler to hide the worst cases. Fix it by recording queue time separately or by using a latency histogram that captures the full wall time from request entry to response exit including scheduler delay.</p>
+<h2>Fixes and trade-offs</h2>
+<p><strong>Increase quota.</strong> Raise <code>cpu.max</code> to <code>400000 100000</code> (4 cores). Cost: more cluster capacity consumed. Risk: noisy neighbour effect on shared nodes.</p>
+<p><strong>Reduce parallelism.</strong> Set <code>GOMAXPROCS=2</code>, <code>-XX:ActiveProcessorCount=2</code>, <code>NODE_OPTIONS=--max-old-space-size=...</code> (Node does not have a direct thread limit; use a worker pool sized to quota). Cost: lower throughput under burst. Benefit: predictable latency.</p>
+<p><strong>Lengthen the period.</strong> cgroup v2 allows <code>cpu.max "200000 200000"</code> (200 ms period). The bucket refills less often but in larger chunks. A 50-thread burst now gets 8 ms before throttle instead of 4 ms. Trade-off: longer worst-case latency for a single throttled task (up to one period).</p>
+<p><strong>Use CPU shares instead of quota.</strong> <code>cpu.weight</code> (v2) or <code>cpu.shares</code> (v1) gives proportional allocation without hard throttling. Under contention you get fair share; under no contention you can burst to all cores. Trade-off: no hard isolation. A noisy neighbour can still starve you.</p>
+<p><strong>Pin to dedicated cores.</strong> <code>cpuset.cpus</code> (v1) or <code>cpuset.cpus.effective</code> (v2) with a static allocation. The CFS bandwidth controller is bypassed entirely. Cost: requires node-level topology management and wastes idle cores.</p>
+<h2>A decision checklist</h2>
+<ul>
+<li>[ ] Alert on <code>rate(container_cpu_cfs_throttled_periods_total[5m]) &gt; 0</code></li>
+<li>[ ] Correlate throttle periods with p99 latency spikes</li>
+<li>[ ] Verify runtime thread count matches quota (<code>GOMAXPROCS</code>, <code>ActiveProcessorCount</code>)</li>
+<li>[ ] Measure queue time separately from service time</li>
+<li>[ ] Choose one: increase quota, reduce parallelism, lengthen period, switch to shares, or pin cores</li>
+<li>[ ] Re-run load test with the same burst profile and confirm throttle counter stays at zero</li>
+</ul>
+<h2>The kernel view</h2>
+<p>If you have node access, <code>perf sched record -a -- sleep 30</code> followed by <code>perf sched latency</code> shows per-task wait time. Look for <code>throttled</code> in the wait reason column. <code>trace-cmd record -e sched:sched_throttle -e sched:sched_unthrottle</code> captures every throttle event with PID and cgroup. This is how you prove the hypothesis before changing config.</p>
+<p>CFS quota is not a limit. It is a burst budget with a forced pause. Treat it like a rate limiter on CPU time — because that is exactly what it is.</p>
+      </div>
+    </article>
+    <aside class="post-cta">
+      <h2>Need this done on your project?</h2>
+      <p>I help teams with testing, automation and performance engineering. Tell me what you're working on.</p>
+      <a class="btn btn-small" href="/#contact">Get in touch</a>
+      <a class="btn btn-ghost btn-small" href="/tools/">Performance calculators</a>
+    </aside>
+    <aside class="post-sub">
+      <form class="subscribe" data-endpoint="https://script.google.com/macros/s/AKfycbzvFENGzJ59oV9fx3Vc6CFzkjVpv5uFCx3Ob4zp_gfw0tNCXCI8TQYwJ9zQfkHQrARF/exec" hidden novalidate>
+        <div class="sub-text">
+          <h2>One performance deep dive a week</h2>
+          <p>Every Sunday: the week's posts and new calculators in one short email. Unsubscribe any time.</p>
+        </div>
+        <div class="sub-row">
+          <input type="email" name="email" required maxlength="200" placeholder="you@company.com" aria-label="Email address" autocomplete="email">
+          <button class="btn" type="submit">Subscribe</button>
+        </div>
+        <label class="hp" aria-hidden="true">Leave this empty<input name="company_site" tabindex="-1" autocomplete="off"></label>
+        <p class="sub-status" role="status" aria-live="polite"></p>
+      </form>
+    </aside>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Your container CPU limit is a lie \u2014 CFS throttling explained", "description": "Deep dive on CFS throttling: cpu.max, quota burn rate, nr_throttled metrics, and fixes for Java, Go, Node.js.", "datePublished": "2026-12-02", "url": "https://pawansinha.com.au/blog/your-container-cpu-limit-is-a-lie-cfs-throttling-explained/", "author": {"@type": "Person", "name": "Pawan Sinha", "url": "https://pawansinha.com.au/"}}</script>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="/"><span class="logo" aria-hidden="true"></span>Pawan Sinha</a>
+        <p>Software testing and performance engineering for teams that can't afford to ship bugs. Melbourne, Australia. Remote, hybrid or on-site.</p>
+        <p><a href="mailto:hello@pawansinha.com.au">hello@pawansinha.com.au</a> · <a href="https://www.linkedin.com/in/pawan-sinha-b5a356b6/" target="_blank" rel="noopener">LinkedIn</a></p>
+      </div>
+      <div>
+        <h2>Work with me</h2>
+        <a href="/#services">Services</a>
+        <a href="/#engage">Engagements</a>
+        <a href="/#work">Case studies</a>
+        <a href="/peak-readiness/">Peak-readiness load test</a>
+        <a href="/performance-testing-australia/">Performance testing in Australia</a>
+        <a href="/#contact">Book a free call</a>
+        <a href="/hire/">For recruiters</a>
+      </div>
+      <div>
+        <h2>Free resources</h2>
+        <a href="/interview-prep/">Interview prep</a>
+        <a href="/guides/">Guides</a>
+        <a href="/tools/">Calculators</a>
+        <a href="/interview-prep/practice/">Interview practice</a>
+        <a href="/course/k6/">k6 email course</a>
+        <a href="/peak-readiness/quiz/">Peak-readiness quiz</a>
+        <a href="/jobs/">Testing jobs</a>
+        <a href="/blog/">Blog</a>
+        <a href="/blog/feed.xml">RSS feed</a>
+      </div>
+      <div>
+        <h2>Built by me</h2>
+        <a href="/#projects">Projects</a>
+        <a href="/projects/deal-finder/">Melbourne Deal Finder</a>
+        <a href="/portfolio-template/">Portfolio Website Template</a>
+        <a href="/perf-advisor/">Perf Advisor</a>
+        <a href="/interview-prep/guide/">Interview Guide</a>
+        <a href="/templates/">Test templates</a>
+        <a href="/shop/">Shop</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© 2026 Pawan Sinha · Performance Testing Consultant</p>
+      <p><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · ABN 43 627 514 346</p>
+    </div>
+  </footer>
+  <script src="/chat.js" data-mode="services" data-endpoint="https://script.google.com/macros/s/AKfycbzvFENGzJ59oV9fx3Vc6CFzkjVpv5uFCx3Ob4zp_gfw0tNCXCI8TQYwJ9zQfkHQrARF/exec" data-booking-url="https://calendly.com/pawansinha4u/30min" defer></script>
+  <script src="/subscribe.js" defer></script>
+  <script src="/glow.js" defer></script>
+  <script src="/menu.js" defer></script>
+</body>
+</html>

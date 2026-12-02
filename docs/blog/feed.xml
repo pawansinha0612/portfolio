@@ -8,6 +8,20 @@
     <description>Deep dives on performance engineering, load testing and capacity planning.</description>
     <language>en-au</language>
     <item>
+      <title>Your load test traffic looks nothing like production</title>
+      <link>https://pawansinha.com.au/blog/your-load-test-traffic-looks-nothing-like-production/</link>
+      <guid>https://pawansinha.com.au/blog/your-load-test-traffic-looks-nothing-like-production/</guid>
+      <pubDate>Thu, 03 Dec 2026 08:00:00 +1100</pubDate>
+      <description>Production traffic bursts, thinks, and mixes transactions in ways synthetic loads never capture. Here is how to model it from real data.</description>
+    </item>
+    <item>
+      <title>Your container CPU limit is a lie — CFS throttling explained</title>
+      <link>https://pawansinha.com.au/blog/your-container-cpu-limit-is-a-lie-cfs-throttling-explained/</link>
+      <guid>https://pawansinha.com.au/blog/your-container-cpu-limit-is-a-lie-cfs-throttling-explained/</guid>
+      <pubDate>Wed, 02 Dec 2026 08:00:00 +1100</pubDate>
+      <description>CFS quota looks like a hard limit but behaves like a bursty token bucket. Multi-threaded runtimes burn the budget in milliseconds and stall for the rest of the period. Here is how to detect and fix it.</description>
+    </item>
+    <item>
       <title>Your retry logic is keeping the outage alive</title>
       <link>https://pawansinha.com.au/blog/your-retry-logic-is-keeping-the-outage-alive/</link>
       <guid>https://pawansinha.com.au/blog/your-retry-logic-is-keeping-the-outage-alive/</guid>
@@ -202,20 +216,6 @@
       <guid>https://pawansinha.com.au/blog/load-balancer-algorithms-under-real-load/</guid>
       <pubDate>Wed, 04 Nov 2026 08:00:00 +1100</pubDate>
       <description>Round robin assumes every request costs the same. It doesn&#x27;t. Least outstanding requests, power of two choices, the connection-level imbalance that L4 hides, slow start, draining, and how to load test the balancer itself.</description>
-    </item>
-    <item>
-      <title>Why 500 threads made it slower</title>
-      <link>https://pawansinha.com.au/blog/thread-pool-sizing-from-first-principles/</link>
-      <guid>https://pawansinha.com.au/blog/thread-pool-sizing-from-first-principles/</guid>
-      <pubDate>Tue, 03 Nov 2026 08:00:00 +1100</pubDate>
-      <description>Size thread pools with Little&#x27;s Law and the wait-to-compute ratio, bound queues by your latency budget, and read thread dumps for what threads are waiting on. Plus what changes with virtual threads.</description>
-    </item>
-    <item>
-      <title>Your load test is lying about p99</title>
-      <link>https://pawansinha.com.au/blog/coordinated-omission-why-your-load-tool-under-reports-tail-latency/</link>
-      <guid>https://pawansinha.com.au/blog/coordinated-omission-why-your-load-tool-under-reports-tail-latency/</guid>
-      <pubDate>Mon, 02 Nov 2026 08:00:00 +1100</pubDate>
-      <description>A closed-loop load generator politely waits whenever the system stalls, so the worst moments never get measured. A worked example, how to spot it in results you already have, and how to fix it.</description>
     </item>
   </channel>
 </rss>
