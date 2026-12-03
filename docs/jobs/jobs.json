@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T16:27:39+00:00",
+ "updated": "2026-12-03T20:46:07+00:00",
  "count": 150,
  "sources": {
   "himalayas": "ok",
@@ -10,6 +10,19 @@
   "weworkremotely": "ok"
  },
  "jobs": [
+  {
+   "title": "Senior QA Engineer (Rust/Java), Margin",
+   "company": "Binance",
+   "location": "Australia, Hong Kong, Singapore, Taiwan, Thailand",
+   "url": "https://himalayas.app/companies/binance/jobs/senior-qa-engineer-rust-java-margin?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/binance/jobs/senior-qa-engineer-rust-java-margin",
+   "posted": "2026-12-02T16:54:22+00:00",
+   "group": "qa",
+   "region": "australia",
+   "score": 28,
+   "first_seen": "2026-12-03T20:46:07+00:00"
+  },
   {
    "title": "Software QA Lead (WFH) | ZR_1397_JOB",
    "company": "PeoplePartners Inc.",
@@ -271,19 +284,6 @@
    "first_seen": "2026-11-20T01:55:34+00:00"
   },
   {
-   "title": "Performance Engineer / Application Performance",
-   "company": "TECDATA ENGINEERING",
-   "location": "Spain",
-   "url": "https://himalayas.app/companies/tecdata-engineering/jobs/performance-engineer-application-performance?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/tecdata-engineering/jobs/performance-engineer-application-performance",
-   "posted": "2026-11-12T18:37:23+00:00",
-   "group": "perf",
-   "region": "remote",
-   "score": 38,
-   "first_seen": "2026-11-13T01:32:07+00:00"
-  },
-  {
    "title": "ChatGPT Performance Engineer",
    "company": "OpenAI",
    "location": "USA",
@@ -323,17 +323,17 @@
    "first_seen": "2026-11-05T11:35:17+00:00"
   },
   {
-   "title": "QA Team Lead - ING532",
-   "company": "INGOT Brokers",
-   "location": "Ukraine",
-   "url": "https://himalayas.app/companies/ingot-brokers/jobs/qa-team-lead-ing532?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/ingot-brokers/jobs/qa-team-lead-ing532",
-   "posted": "2026-11-12T04:48:21+00:00",
+   "title": "QA Analyst, Keeper App (Backend & Platform)",
+   "company": "Keeper Security",
+   "location": "Anywhere in the World",
+   "url": "https://weworkremotely.com/remote-jobs/keeper-security-qa-analyst-keeper-app-backend-platform",
+   "source": "We Work Remotely",
+   "id": "We Work Remotely:https://weworkremotely.com/remote-jobs/keeper-security-qa-analyst-keeper-app-backend-platform",
+   "posted": "2026-12-03T18:32:40+00:00",
    "group": "qa",
    "region": "remote",
-   "score": 36,
-   "first_seen": "2026-11-13T01:32:07+00:00"
+   "score": 35,
+   "first_seen": "2026-12-03T20:46:07+00:00"
   },
   {
    "title": "Junior Software Development Engineer in Test (SDET)",
@@ -921,19 +921,6 @@
    "first_seen": "2026-11-14T01:05:49+00:00"
   },
   {
-   "title": "Machine Learning Performance Engineer",
-   "company": "Janestreet",
-   "location": "London",
-   "url": "https://www.arbeitnow.co.uk/jobs/companies/janestreet/machine-learning-performance-engineer-london-379176",
-   "source": "Arbeitnow",
-   "id": "Arbeitnow:machine-learning-performance-engineer-london-379176",
-   "posted": "2026-11-11T21:55:30+00:00",
-   "group": "perf",
-   "region": "onsite",
-   "score": 30,
-   "first_seen": "2026-11-12T02:01:59+00:00"
-  },
-  {
    "title": "Ubuntu Linux Kernel Test Engineer",
    "company": "Canonical",
    "location": "American Samoa, Australia, Bangladesh, Bhutan, British Indian Ocean Territory, Brunei Darussalam, Cambodia, China, Christmas Island, Cocos (Keeling) Islands, Fiji, French Polynesia, Guam, Hong Kong, India, Indonesia, Japan, Kiribati, Lao People's Democratic Republic, Macao, Malaysia, Maldives, Marshall Islands, Micronesia, Federated States of, Mongolia, Myanmar, Nauru, Nepal, New Caledonia, New Zealand, Niue, Norfolk Island, Northern Mariana Islands, Pakistan, Palau, Papua New Guinea, Philippines, Pitcairn, Russian Federation, Samoa, Singapore, Solomon Islands, South Korea, Sri Lanka, Taiwan, Thailand, Timor-Leste, Tokelau, Tonga, Tuvalu, United States Minor Outlying Islands, Vanuatu, Vietnam, Wallis and Futuna",
@@ -1155,6 +1142,19 @@
    "first_seen": "2026-11-16T00:26:07+00:00"
   },
   {
+   "title": "1207 - QA Automation",
+   "company": "GoFasti",
+   "location": "LATAM",
+   "url": "https://jobicy.com/jobs/165497-1207-qa-automation",
+   "source": "Jobicy",
+   "id": "Jobicy:165497",
+   "posted": "2026-12-02T14:16:57+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 27,
+   "first_seen": "2026-12-03T20:46:07+00:00"
+  },
+  {
    "title": "Manager Software Test Automation",
    "company": "Veracyte",
    "location": "USA",
@@ -1179,19 +1179,6 @@
    "region": "remote",
    "score": 27,
    "first_seen": "2026-11-29T01:43:11+00:00"
-  },
-  {
-   "title": "1207 - QA Automation",
-   "company": "GoFasti",
-   "location": "Anguilla, Antigua and Barbuda, Argentina, Aruba, Bahamas, Barbados, Belize, Bermuda, Bolivia, Bonaire, Sint Eustatius and Saba, Brazil, Cayman Islands, Chile, Colombia, Costa Rica, Cuba, Dominica, Dominican Republic, Ecuador, El Salvador, Falkland Islands (Malvinas), Grenada, Guatemala, Guyana, Haiti, Honduras, Jamaica, Mexico, Montserrat, Nicaragua, Panama, Paraguay, Peru, Puerto Rico, Saint Kitts and Nevis, Saint Lucia, Saint Vincent and the Grenadines, South Georgia and the South Sandwich Islands, Suriname, Trinidad and Tobago, Turks and Caicos Islands, Uruguay, Venezuela, Virgin Islands, British, Virgin Islands, U.S.",
-   "url": "https://himalayas.app/companies/gofasti/jobs/1207-qa-automation?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/gofasti/jobs/1207-qa-automation",
-   "posted": "2026-11-25T19:47:07+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 27,
-   "first_seen": "2026-11-26T03:14:27+00:00"
   },
   {
    "title": "Infrastructure QA Engineer",
@@ -1311,19 +1298,6 @@
    "first_seen": "2026-11-13T01:32:07+00:00"
   },
   {
-   "title": "Quality Assurance Engineer",
-   "company": "Digital Skynet Corp",
-   "location": "Germany",
-   "url": "https://himalayas.app/companies/digital-skynet-corp/jobs/quality-assurance-engineer-3583287725?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/digital-skynet-corp/jobs/quality-assurance-engineer-3583287725",
-   "posted": "2026-11-12T02:40:17+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 26,
-   "first_seen": "2026-11-13T01:32:07+00:00"
-  },
-  {
    "title": "QA Engineer",
    "company": "Tendril",
    "location": "Mexico",
@@ -1426,19 +1400,6 @@
    "region": "remote",
    "score": 25,
    "first_seen": "2026-11-20T01:55:34+00:00"
-  },
-  {
-   "title": "Quality Analyst/ Tester (DISA)",
-   "company": "Horizon Industries",
-   "location": "United States",
-   "url": "https://himalayas.app/companies/horizon-industries/jobs/quality-analyst-tester-disa?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/horizon-industries/jobs/quality-analyst-tester-disa",
-   "posted": "2026-11-12T17:28:29+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 25,
-   "first_seen": "2026-11-17T03:15:20+00:00"
   },
   {
    "title": "EU - QA Manager (Hands-on Test Automation), Remote - EU Public Organisations",
@@ -1688,19 +1649,6 @@
    "first_seen": "2026-11-15T00:26:20+00:00"
   },
   {
-   "title": "QA Engineer – Test Automation & AI",
-   "company": "SoftwareONE Deutschland GmbH",
-   "location": "Ireland, Poland, Serbia, Spain, United Kingdom",
-   "url": "https://himalayas.app/companies/softwareone-deutschland-gmbh/jobs/qa-engineer-test-automation-ai?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/softwareone-deutschland-gmbh/jobs/qa-engineer-test-automation-ai",
-   "posted": "2026-11-12T13:01:53+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 23,
-   "first_seen": "2026-11-13T01:32:07+00:00"
-  },
-  {
    "title": "(Senior) Java Test Automation Engineer (m/f/d)",
    "company": "ecosio",
    "location": "Austria, Spain, UK, Italy, Hungary, Portugal, Croatia - Remote",
@@ -1740,13 +1688,26 @@
    "first_seen": "2026-11-17T03:15:20+00:00"
   },
   {
+   "title": "QA Analyst, Console",
+   "company": "Keeper Security",
+   "location": "Anywhere in the World",
+   "url": "https://weworkremotely.com/remote-jobs/keeper-security-qa-analyst-console",
+   "source": "We Work Remotely",
+   "id": "We Work Remotely:https://weworkremotely.com/remote-jobs/keeper-security-qa-analyst-console",
+   "posted": "2026-12-03T18:32:40+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 21,
+   "first_seen": "2026-12-03T20:46:07+00:00"
+  },
+  {
    "title": "Manual QA Engineer (Game Client)",
    "company": "Playson",
    "location": "Europe",
    "url": "https://jobicy.com/jobs/164887-manual-qa-engineer-game-client-3",
    "source": "Jobicy",
    "id": "Jobicy:164887",
-   "posted": "2026-11-29T11:27:56+00:00",
+   "posted": "2026-12-03T05:49:08+00:00",
    "group": "qa",
    "region": "remote",
    "score": 21,
@@ -1896,6 +1857,19 @@
    "first_seen": "2026-11-14T01:05:49+00:00"
   },
   {
+   "title": "Quality Assurance Engineer -- Junior Product Manager | AI / Trucking",
+   "company": "Spotter Labs",
+   "location": "Remote (worldwide)",
+   "url": "https://himalayas.app/companies/spotter-labs/jobs/quality-assurance-engineer-junior-product-manager-ai-trucking-289037658?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/spotter-labs/jobs/quality-assurance-engineer-junior-product-manager-ai-trucking-289037658",
+   "posted": "2026-12-03T01:23:26+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 20,
+   "first_seen": "2026-12-03T20:46:07+00:00"
+  },
+  {
    "title": "QA Automation Engineer (remote EU or Luxembourg) - financial sector",
    "company": "NRB Group",
    "location": "Austria, Belgium, Bulgaria, Croatia, Cyprus, Czechia, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Ireland, Italy, Latvia, Lithuania, Luxembourg, Malta, Netherlands, Poland, Portugal, Romania, Slovakia, Slovenia, Spain, Sweden",
@@ -1959,6 +1933,32 @@
    "region": "remote",
    "score": 20,
    "first_seen": "2026-11-28T02:58:48+00:00"
+  },
+  {
+   "title": "QA Engineer",
+   "company": "Syd Life AI",
+   "location": "Remote (worldwide)",
+   "url": "https://himalayas.app/companies/syd-life-ai/jobs/qa-engineer?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/syd-life-ai/jobs/qa-engineer",
+   "posted": "2026-11-23T00:20:28+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 20,
+   "first_seen": "2026-12-03T20:46:07+00:00"
+  },
+  {
+   "title": "Lead QA Engineer [ATM]",
+   "company": "Banco Plata, S.A., Institución de Banca Múltiple",
+   "location": "Remote (worldwide)",
+   "url": "https://himalayas.app/companies/banco-plata-s-a-institucion-de-banca-multiple/jobs/lead-qa-engineer-atm?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/banco-plata-s-a-institucion-de-banca-multiple/jobs/lead-qa-engineer-atm",
+   "posted": "2026-11-19T16:56:02+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 20,
+   "first_seen": "2026-12-03T20:46:07+00:00"
   }
  ]
 }
