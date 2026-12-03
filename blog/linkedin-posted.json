@@ -134,5 +134,9 @@
   "your-container-cpu-limit-is-a-lie-cfs-throttling-explained": {
     "date": "2026-12-03",
     "id": "urn:li:share:7533938055431364608"
+  },
+  "your-jvm-profiler-is-lying-about-where-time-goes": {
+    "date": "2026-12-04",
+    "id": "urn:li:share:7534353820252876801"
   }
 }
