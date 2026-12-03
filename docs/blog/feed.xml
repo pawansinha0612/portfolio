@@ -8,6 +8,13 @@
     <description>Deep dives on performance engineering, load testing and capacity planning.</description>
     <language>en-au</language>
     <item>
+      <title>Your JVM profiler is lying about where time goes</title>
+      <link>https://pawansinha.com.au/blog/your-jvm-profiler-is-lying-about-where-time-goes/</link>
+      <guid>https://pawansinha.com.au/blog/your-jvm-profiler-is-lying-about-where-time-goes/</guid>
+      <pubDate>Fri, 04 Dec 2026 08:00:00 +1100</pubDate>
+      <description>Safepoint bias makes sampling profilers miss the hottest code. Understand why async-profiler and JFR see what others miss, and how to read flame graphs without being misled.</description>
+    </item>
+    <item>
       <title>Your load test traffic looks nothing like production</title>
       <link>https://pawansinha.com.au/blog/your-load-test-traffic-looks-nothing-like-production/</link>
       <guid>https://pawansinha.com.au/blog/your-load-test-traffic-looks-nothing-like-production/</guid>
@@ -209,13 +216,6 @@
       <guid>https://pawansinha.com.au/blog/greenfield-performance-engineering-before-the-first-line-of-code/</guid>
       <pubDate>Thu, 05 Nov 2026 08:00:00 +1100</pubDate>
       <description>The cheapest performance work happens before anything is built. Measurable NFRs from business numbers, latency budgets per hop, a capacity model, an architecture risk review and a test strategy that grows with the system.</description>
-    </item>
-    <item>
-      <title>One GC pause, everyone&#x27;s p99</title>
-      <link>https://pawansinha.com.au/blog/load-balancer-algorithms-under-real-load/</link>
-      <guid>https://pawansinha.com.au/blog/load-balancer-algorithms-under-real-load/</guid>
-      <pubDate>Wed, 04 Nov 2026 08:00:00 +1100</pubDate>
-      <description>Round robin assumes every request costs the same. It doesn&#x27;t. Least outstanding requests, power of two choices, the connection-level imbalance that L4 hides, slow start, draining, and how to load test the balancer itself.</description>
     </item>
   </channel>
 </rss>

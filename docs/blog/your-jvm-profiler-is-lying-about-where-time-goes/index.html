@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your JVM profiler is lying about where time goes — Pawan Sinha</title>
+  <meta name="description" content="Safepoint bias in JVM profilers: why sampling at safepoints distorts hot spots and how async-profiler and JFR avoid it.">
+  <meta property="og:title" content="Your JVM profiler is lying about where time goes — Pawan Sinha">
+  <meta property="og:description" content="Safepoint bias in JVM profilers: why sampling at safepoints distorts hot spots and how async-profiler and JFR avoid it.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://pawansinha.com.au/blog/your-jvm-profiler-is-lying-about-where-time-goes/">
+  <meta property="og:image" content="https://pawansinha.com.au/blog/your-jvm-profiler-is-lying-about-where-time-goes/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://pawansinha.com.au/blog/your-jvm-profiler-is-lying-about-where-time-goes/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://pawansinha.com.au/blog/your-jvm-profiler-is-lying-about-where-time-goes/">
+  <link rel="alternate" type="application/rss+xml" title="Pawan Sinha's blog" href="https://pawansinha.com.au/blog/feed.xml">
+  <meta name="theme-color" content="#2557d6">
+  <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/chat.css">
+  <style>
+    .blog-hero { padding: 64px 16px 24px; }
+    .blog-hero h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.12; margin: 0 0 14px; }
+    .post-meta { color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+    .post-list { display: flex; flex-direction: column; gap: 14px; padding: 8px 16px 64px; max-width: 800px; }
+    .post-card { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; text-decoration: none; color: var(--text); box-shadow: var(--shadow); }
+    .post-card:hover { border-color: var(--accent); }
+    .post-card h2 { font-size: 20px; margin: 6px 0 8px; line-height: 1.3; }
+    .post-card p { margin: 0 0 10px; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .article { max-width: 720px; padding: 0 16px 48px; font-size: 17px; line-height: 1.75; }
+    .article h2 { font-size: 24px; margin: 36px 0 10px; line-height: 1.3; }
+    .article h3 { font-size: 19px; margin: 28px 0 8px; }
+    .article p, .article ul, .article ol { margin: 0 0 16px; }
+    .article pre { background: var(--alt); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; overflow-x: auto; font: 500 13.5px/1.6 "JetBrains Mono", monospace; }
+    .article code { font: 500 14px "JetBrains Mono", monospace; background: var(--alt); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+    .article pre code { background: none; padding: 0; font-size: inherit; overflow-wrap: normal; }
+    .article blockquote { margin: 0 0 16px; padding: 10px 16px; border-left: 3px solid var(--accent-2); background: var(--alt); border-radius: 0 10px 10px 0; }
+    .article table { border-collapse: collapse; width: 100%; margin: 0 0 16px; font-size: 15px; display: block; overflow-x: auto; }
+    .article th, .article td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    .article th { background: var(--alt); }
+    .post-cta { max-width: 720px; margin: 0 16px 64px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+    .post-cta h2 { margin: 0 0 6px; font-size: 20px; }
+    .post-cta p { margin: 0 0 14px; color: var(--muted); }
+    .empty { color: var(--muted); }
+    .post-sub { max-width: 720px; margin: 0 16px; }
+    .post-sub .subscribe { margin: 0 0 64px; }
+    .blog-index-sub { max-width: 800px; padding: 0 16px; }
+    .blog-index-sub .subscribe { margin: 0 0 64px; }
+    @media (max-width: 600px) { .blog-hero { padding-top: 40px; } .article { font-size: 16px; } }
+  </style>
+  <!-- AdSense (content pages only) -->
+  <meta name="google-adsense-account" content="ca-pub-8128510632378263">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8128510632378263" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/"><span class="logo" aria-hidden="true"></span>Pawan Sinha</a>
+      <nav id="site-menu" aria-label="Main">
+        <a href="/#services">Services</a>
+        <a href="/#work">Work</a>
+        <a href="/tools/">Tools</a>
+        <a href="/learn/">Learn</a>
+        <a href="/blog/" aria-current="page">Blog</a>
+        <a href="/#contact" class="btn btn-small">Hire me</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><span></span></button>
+    </div>
+  </header>
+  <main class="wrap" style="padding: 0;">
+    <article>
+      <header class="blog-hero">
+        <p class="eyebrow"><a href="/blog/" style="text-decoration:none">← Blog</a></p>
+        <h1>Your JVM profiler is lying about where time goes</h1>
+        <div class="post-meta"><span>4 December 2026</span><span>7 min read</span><div class="tags"><span class="tag">Performance</span><span class="tag">JVM</span><span class="tag">Profiling</span><span class="tag">Java</span></div></div>
+      </header>
+      <div class="article">
+<p>Your load test shows p99 latency at 800 ms. The profiler flame graph says 60 percent of samples are in <code>java.util.HashMap.get</code>. You optimise the map access. The p99 barely moves. The profiler was not wrong about the samples it collected. It was wrong about the samples it never took.</p>
+<p>Safepoint bias is the systematic distortion that occurs when a profiler only samples threads at JVM safepoints. A safepoint is a point in the execution where the JVM can safely pause all threads for garbage collection, deoptimisation or stack walking. Threads reach safepoints at method exits, loop backedges and explicit safepoint polls. Code that runs for a long time between safepoints — tight loops, native calls, heavy computation — is under-sampled. Code that hits safepoints frequently — allocation-heavy code, synchronized blocks, park calls — is over-sampled.</p>
+<p>The bias has a name in queueing theory: length-biased sampling. If a thread spends 100 ms in a tight loop and 1 ms at a safepoint, a safepoint sampler sees the 1 ms window 100 times more often per unit of real time than the loop. The profiler reports the safepoint-heavy code as hot. The loop disappears.</p>
+<h2>How the JVM reaches a safepoint</h2>
+<p>The JVM uses a cooperative mechanism. Each thread polls a global safepoint flag at designated locations. When a safepoint is requested (for GC, profiling, revocation), the VM sets the flag and waits for every thread to acknowledge. The time from request to last acknowledgement is Time To Safepoint (TTSP). Long TTSP pauses are a separate problem. For profiling, the key is that the sampler only sees stack traces when threads are at those polls.</p>
+<p>Typical safepoint poll locations:
+- Method exit (return bytecode)
+- Loop backedges (counted loops have a poll; uncounted may not)
+- Before <code>monitorenter</code> and after <code>monitorexit</code>
+- Explicit polls inserted by JIT for long-running compiled code
+- JNI entry and exit
+- <code>Thread.sleep</code>, <code>Object.wait</code>, <code>LockSupport.park</code></p>
+<p>Code that avoids these locations runs invisible to a safepoint sampler. A tight <code>while (true) { compute(); }</code> with no allocation and no method calls may never hit a poll if the JIT compiles it as an uncounted loop. The thread appears stuck in the last visible frame — often the caller or a runtime stub.</p>
+<h2>Safepoint-biased profilers vs async-profiler vs JFR</h2>
+<p>VisualVM, YourKit (default), JProfiler (default) and the built-in <code>jstack</code> sampler all use the JVM TI <code>GetStackTrace</code> function. That function requires the target thread to be at a safepoint. The profiler requests a safepoint, waits for all threads, walks stacks, resumes. The overhead is proportional to TTSP and the number of threads. The bias is inherent.</p>
+<p>async-profiler uses <code>AsyncGetCallTrace</code>, an internal HotSpot API that walks the stack of a running thread without stopping it. It installs a signal handler (SIGPROF on Linux, <code>CreateTimerQueueTimer</code> on Windows) that fires at a configurable interval. The handler calls <code>AsyncGetCallTrace</code> on the interrupted thread. No safepoint request. No TTSP. The sample reflects the actual program counter at that instant.</p>
+<p>JDK Flight Recorder (JFR) uses a similar mechanism. Since JDK 11, JFR's execution sample event is collected by the same async mechanism. Earlier versions used a mix of safepoint and async sampling depending on configuration. Modern JFR is effectively unbiased for CPU profiling.</p>
+<p>The practical difference appears in the flame graph. A safepoint-biased profile of a CPU-bound service shows wide frames for <code>Thread.sleep</code>, <code>LockSupport.park</code>, <code>java.util.concurrent.locks.AbstractQueuedSynchronizer.acquire</code> and allocation sites. The actual compute frames are thin or missing. An async-profiler or JFR profile of the same run shows the compute frames dominating.</p>
+<h2>Detecting safepoint bias in your data</h2>
+<p>Compare two profiles of the same workload: one from a safepoint sampler, one from async-profiler. If the top frames differ significantly, bias is present. A faster check: look for <code>Thread.sleep</code>, <code>park</code>, <code>wait</code> or <code>Safepoint</code> frames consuming large percentages in a CPU-bound workload. Those frames are over-represented.</p>
+<p>Another signal: the profiler reports high CPU usage in <code>java.lang.Thread.sleep</code> or <code>j.l.Object.wait</code>. Those methods do not consume CPU. The sampler caught the thread at the safepoint poll inside the sleep implementation. The real CPU work happened between polls and was missed.</p>
+<p>You can also measure TTSP directly with <code>-XX:+PrintSafepointStatistics -XX:PrintSafepointStatisticsCount=1</code>. Long TTSP correlates with bias severity because the profiler's own safepoint requests perturb the system and because threads that take long to reach a safepoint are the ones doing uninterruptible work.</p>
+<h2>Reading a flame graph correctly</h2>
+<p>A flame graph aggregates stack traces. Width represents sample count. In an unbiased profile, width is proportional to CPU time per frame. In a biased profile, width is proportional to (CPU time × safepoint frequency in that frame).</p>
+<p>Rules for reading any flame graph:
+1. The bottom frame is the thread entry point. The top frames are leaf functions. Follow the widest path from bottom to top to find the hottest code path.
+2. Frame width includes all descendants. A wide parent with narrow children means the parent itself does work. A wide parent with one wide child means the child is the hot spot.
+3. Grey or hashed frames often indicate kernel or native code. In async-profiler, use <code>--lib</code> to resolve native symbols.
+4. Missing frames: if a known hot function does not appear, the profiler likely could not sample it. This is common for inlined methods (use <code>--inline</code> in async-profiler) and for code compiled without safepoint polls.
+5. Compare profiles at the same load level. A profile at 10 percent utilisation has different safepoint dynamics than one at 90 percent.</p>
+<h2>Worked example</h2>
+<p>Imagine a service that processes messages in a loop:</p>
+<pre><code class="language-java">while (running) {
+    Message msg = queue.poll();
+    if (msg != null) {
+        process(msg); // heavy CPU, no allocation
+    } else {
+        LockSupport.parkNanos(1_000_000);
+    }
+}
+</code></pre>
+<p><code>process</code> runs a tight numeric loop for 5 ms per message. <code>parkNanos</code> sleeps 1 ms. The loop runs 83 percent of wall time. The park runs 17 percent.</p>
+<p>A safepoint sampler at 100 Hz requests a safepoint every 10 ms. The thread hits a poll at the loop backedge (if counted) or at the <code>park</code> call. Assume the JIT emits a poll at the backedge. The thread spends 5 ms in the loop, hits the poll, then parks for 1 ms. The sampler catches it at the poll 5 times per 6 ms cycle. It catches it in <code>park</code> once per cycle. The profile shows 83 percent in the loop frame, 17 percent in <code>park</code>. That looks correct.</p>
+<p>Now remove the backedge poll. The JIT compiles the loop as uncounted. The thread runs 5 ms with no poll. It only hits a poll at the <code>park</code> call. The sampler requests a safepoint every 10 ms. The thread is in the loop for 5 ms, then parks for 1 ms, then loops again. The sampler catches it only during the 1 ms park window. The profile shows 100 percent in <code>park</code>. The 5 ms loop is invisible. The bias factor is 5x in this direction.</p>
+<p>In reality, the JVM inserts polls at method exits. If <code>process</code> is a separate method, the poll at its return catches the thread. But if <code>process</code> is inlined into the loop, the poll disappears. Inlining is aggressive in HotSpot. The bias is real and common.</p>
+<p>async-profiler at 100 Hz fires a signal every 10 ms regardless of polls. It samples the program counter directly. Over 6 ms cycles, it hits the loop 5 times and the park once. The flame graph matches reality.</p>
+<h2>Choosing and configuring your profiler</h2>
+<p>Default to async-profiler for CPU profiling. Use JFR for production continuous profiling. Reserve safepoint samplers for heap allocation profiling (where allocation sites are safepoints anyway) or when you cannot attach native agents.</p>
+<p>async-profiler command for a 60 second CPU profile at 1000 Hz:</p>
+<pre><code class="language-bash">./profiler.sh -d 60 -e cpu -f profile.html -o flamegraph &lt;pid&gt;
+</code></pre>
+<p>Key options:
+- <code>-e cpu</code> uses <code>AsyncGetCallTrace</code>. <code>-e alloc</code> uses TLAB allocation events (unbiased).
+- <code>-f profile.html</code> writes a collapsible flame graph. Use <code>-o collapsed</code> for Brendan Gregg's format.
+- <code>--lib /path/to/lib.so</code> resolves native frames.
+- <code>--inline</code> attempts to show inlined frames (experimental).</p>
+<p>JFR recording for CPU:</p>
+<pre><code class="language-bash">jcmd &lt;pid&gt; JFR.start name=cpuprofile settings=profile duration=60s filename=cpu.jfr
+</code></pre>
+<p>Open the <code>.jfr</code> in JDK Mission Control or <code>jfr print --events jdk.ExecutionSample cpu.jfr</code>.</p>
+<p>Checklist before you trust a profile:
+- [ ] Profiler uses async sampling (async-profiler, JFR, perf with Java agent)
+- [ ] Flame graph shows expected compute frames, not only park/sleep
+- [ ] Native frames resolved if JNI or system calls are involved
+- [ ] Profile duration covers at least 100x the target latency percentile window
+- [ ] Load level matches production (bias changes with utilisation)
+- [ ] Compare two profilers on the same run if results drive decisions</p>
+<h2>When safepoint sampling is acceptable</h2>
+<p>Allocation profiling: every allocation is a safepoint poll in modern HotSpot. Safepoint samplers see allocation sites accurately. VisualVM and YourKit allocation views are reliable.</p>
+<p>Thread state analysis: if you need to know why threads are blocked, safepoint samplers show monitor and park stacks correctly because those states are safepoints.</p>
+<p>Low-overhead attachment: async-profiler requires a native agent. In some locked-down environments you cannot load it. JFR is built-in but adds overhead. A safepoint sampler via JMX may be the only option. In that case, treat CPU profiles as qualitative only.</p>
+<h2>The trap of optimising the visible</h2>
+<p>Teams optimise what the profiler highlights. If the profiler highlights <code>HashMap.get</code> because the map is accessed right before a safepoint poll, you shrink the map. The real bottleneck — a tight loop in a math library with no polls — keeps burning CPU. Latency does not improve. You declare the profiler useless and reach for logs or metrics.</p>
+<p>The profiler is not useless. It is biased. Understand the bias, choose the right tool, and read the flame graph with the sampling mechanism in mind. The hottest code is often the code that never stops long enough to be sampled.</p>
+      </div>
+    </article>
+    <aside class="post-cta">
+      <h2>Need this done on your project?</h2>
+      <p>I help teams with testing, automation and performance engineering. Tell me what you're working on.</p>
+      <a class="btn btn-small" href="/#contact">Get in touch</a>
+      <a class="btn btn-ghost btn-small" href="/tools/">Performance calculators</a>
+    </aside>
+    <aside class="post-sub">
+      <form class="subscribe" data-endpoint="https://script.google.com/macros/s/AKfycbzvFENGzJ59oV9fx3Vc6CFzkjVpv5uFCx3Ob4zp_gfw0tNCXCI8TQYwJ9zQfkHQrARF/exec" hidden novalidate>
+        <div class="sub-text">
+          <h2>One performance deep dive a week</h2>
+          <p>Every Sunday: the week's posts and new calculators in one short email. Unsubscribe any time.</p>
+        </div>
+        <div class="sub-row">
+          <input type="email" name="email" required maxlength="200" placeholder="you@company.com" aria-label="Email address" autocomplete="email">
+          <button class="btn" type="submit">Subscribe</button>
+        </div>
+        <label class="hp" aria-hidden="true">Leave this empty<input name="company_site" tabindex="-1" autocomplete="off"></label>
+        <p class="sub-status" role="status" aria-live="polite"></p>
+      </form>
+    </aside>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Your JVM profiler is lying about where time goes", "description": "Safepoint bias in JVM profilers: why sampling at safepoints distorts hot spots and how async-profiler and JFR avoid it.", "datePublished": "2026-12-04", "url": "https://pawansinha.com.au/blog/your-jvm-profiler-is-lying-about-where-time-goes/", "author": {"@type": "Person", "name": "Pawan Sinha", "url": "https://pawansinha.com.au/"}}</script>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="/"><span class="logo" aria-hidden="true"></span>Pawan Sinha</a>
+        <p>Software testing and performance engineering for teams that can't afford to ship bugs. Melbourne, Australia. Remote, hybrid or on-site.</p>
+        <p><a href="mailto:hello@pawansinha.com.au">hello@pawansinha.com.au</a> · <a href="https://www.linkedin.com/in/pawan-sinha-b5a356b6/" target="_blank" rel="noopener">LinkedIn</a></p>
+      </div>
+      <div>
+        <h2>Work with me</h2>
+        <a href="/#services">Services</a>
+        <a href="/#engage">Engagements</a>
+        <a href="/#work">Case studies</a>
+        <a href="/peak-readiness/">Peak-readiness load test</a>
+        <a href="/performance-testing-australia/">Performance testing in Australia</a>
+        <a href="/#contact">Book a free call</a>
+        <a href="/hire/">For recruiters</a>
+      </div>
+      <div>
+        <h2>Free resources</h2>
+        <a href="/interview-prep/">Interview prep</a>
+        <a href="/guides/">Guides</a>
+        <a href="/tools/">Calculators</a>
+        <a href="/interview-prep/practice/">Interview practice</a>
+        <a href="/course/k6/">k6 email course</a>
+        <a href="/peak-readiness/quiz/">Peak-readiness quiz</a>
+        <a href="/jobs/">Testing jobs</a>
+        <a href="/blog/">Blog</a>
+        <a href="/blog/feed.xml">RSS feed</a>
+      </div>
+      <div>
+        <h2>Built by me</h2>
+        <a href="/#projects">Projects</a>
+        <a href="/projects/deal-finder/">Melbourne Deal Finder</a>
+        <a href="/portfolio-template/">Portfolio Website Template</a>
+        <a href="/perf-advisor/">Perf Advisor</a>
+        <a href="/interview-prep/guide/">Interview Guide</a>
+        <a href="/templates/">Test templates</a>
+        <a href="/shop/">Shop</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© 2026 Pawan Sinha · Performance Testing Consultant</p>
+      <p><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · ABN 43 627 514 346</p>
+    </div>
+  </footer>
+  <script src="/chat.js" data-mode="services" data-endpoint="https://script.google.com/macros/s/AKfycbzvFENGzJ59oV9fx3Vc6CFzkjVpv5uFCx3Ob4zp_gfw0tNCXCI8TQYwJ9zQfkHQrARF/exec" data-booking-url="https://calendly.com/pawansinha4u/30min" defer></script>
+  <script src="/subscribe.js" defer></script>
+  <script src="/glow.js" defer></script>
+  <script src="/menu.js" defer></script>
+</body>
+</html>
