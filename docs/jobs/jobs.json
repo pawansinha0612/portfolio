@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T20:46:07+00:00",
+ "updated": "2026-12-04T10:27:16+00:00",
  "count": 150,
  "sources": {
   "himalayas": "ok",
@@ -165,6 +165,19 @@
    "region": "remote",
    "score": 45,
    "first_seen": "2026-11-24T05:01:38+00:00"
+  },
+  {
+   "title": "Senior Software Development Engineer in Test (SDET)",
+   "company": "Thinkific",
+   "location": "Canada",
+   "url": "https://jobicy.com/jobs/166947-senior-software-development-engineer-in-test-sdet-3",
+   "source": "Jobicy",
+   "id": "Jobicy:166947",
+   "posted": "2026-12-04T05:33:18+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 43,
+   "first_seen": "2026-12-04T10:27:16+00:00"
   },
   {
    "title": "Gatling Test Automation Engineer – API & UI Integration",
@@ -334,6 +347,19 @@
    "region": "remote",
    "score": 35,
    "first_seen": "2026-12-03T20:46:07+00:00"
+  },
+  {
+   "title": "Senior QA Analyst | AI-Assisted QA - Remote",
+   "company": "McFadyen Digital",
+   "location": "India",
+   "url": "https://himalayas.app/companies/mcfadyen-digital/jobs/senior-qa-analyst-ai-assisted-qa-remote?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/mcfadyen-digital/jobs/senior-qa-analyst-ai-assisted-qa-remote",
+   "posted": "2026-12-03T10:53:04+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 35,
+   "first_seen": "2026-12-04T10:27:16+00:00"
   },
   {
    "title": "Junior Software Development Engineer in Test (SDET)",
@@ -726,6 +752,19 @@
    "first_seen": "2026-11-14T01:05:49+00:00"
   },
   {
+   "title": "Digital Google Performance Analyst",
+   "company": "AMS PSR",
+   "location": "United Kingdom",
+   "url": "https://himalayas.app/companies/ams-psr/jobs/digital-google-performance-analyst?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/ams-psr/jobs/digital-google-performance-analyst",
+   "posted": "2026-12-04T05:43:36+00:00",
+   "group": "perf",
+   "region": "remote",
+   "score": 31,
+   "first_seen": "2026-12-04T10:27:16+00:00"
+  },
+  {
    "title": "Software Development Engineer in Test (SDET)",
    "company": "Avum Inc.",
    "location": "United States",
@@ -997,6 +1036,19 @@
    "region": "remote",
    "score": 29,
    "first_seen": "2026-11-30T02:15:55+00:00"
+  },
+  {
+   "title": "[Job-32907] Senior SDET",
+   "company": "CI&T",
+   "location": "Brazil",
+   "url": "https://himalayas.app/companies/ci-t/jobs/job-32907-senior-sdet?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/ci-t/jobs/job-32907-senior-sdet",
+   "posted": "2026-12-04T02:58:33+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 28,
+   "first_seen": "2026-12-04T10:27:16+00:00"
   },
   {
    "title": "IT Applications Test Engineer",
@@ -1649,6 +1701,19 @@
    "first_seen": "2026-11-15T00:26:20+00:00"
   },
   {
+   "title": "QA Tester Analyst Pleno - 100% Remoto",
+   "company": "TO BRASIL",
+   "location": "Brazil",
+   "url": "https://himalayas.app/companies/to-brasil/jobs/qa-tester-analyst-pleno-100-remoto?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/to-brasil/jobs/qa-tester-analyst-pleno-100-remoto",
+   "posted": "2026-12-03T10:49:32+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 22,
+   "first_seen": "2026-12-04T10:27:16+00:00"
+  },
+  {
    "title": "(Senior) Java Test Automation Engineer (m/f/d)",
    "company": "ecosio",
    "location": "Austria, Spain, UK, Italy, Hungary, Portugal, Croatia - Remote",
@@ -1686,6 +1751,45 @@
    "region": "remote",
    "score": 22,
    "first_seen": "2026-11-17T03:15:20+00:00"
+  },
+  {
+   "title": "SDET (AI-Assisted)",
+   "company": "Productiv Team",
+   "location": "Poland",
+   "url": "https://himalayas.app/companies/productiv-team/jobs/sdet-ai-assisted?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/productiv-team/jobs/sdet-ai-assisted",
+   "posted": "2026-12-04T10:12:41+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 21,
+   "first_seen": "2026-12-04T10:27:16+00:00"
+  },
+  {
+   "title": "Principal Software Test Engineer - (Quality Assurance)",
+   "company": "HARMAN International",
+   "location": "United States",
+   "url": "https://himalayas.app/companies/harman-international/jobs/principal-software-test-engineer-quality-assurance?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/harman-international/jobs/principal-software-test-engineer-quality-assurance",
+   "posted": "2026-12-04T06:09:11+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 21,
+   "first_seen": "2026-12-04T10:27:16+00:00"
+  },
+  {
+   "title": "QA Sênior",
+   "company": "NSTECH",
+   "location": "Brazil",
+   "url": "https://himalayas.app/companies/nstech/jobs/qa-senior?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/nstech/jobs/qa-senior",
+   "posted": "2026-12-03T18:34:50+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 21,
+   "first_seen": "2026-12-04T10:27:16+00:00"
   },
   {
    "title": "QA Analyst, Console",
@@ -1855,110 +1959,6 @@
    "region": "remote",
    "score": 21,
    "first_seen": "2026-11-14T01:05:49+00:00"
-  },
-  {
-   "title": "Quality Assurance Engineer -- Junior Product Manager | AI / Trucking",
-   "company": "Spotter Labs",
-   "location": "Remote (worldwide)",
-   "url": "https://himalayas.app/companies/spotter-labs/jobs/quality-assurance-engineer-junior-product-manager-ai-trucking-289037658?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/spotter-labs/jobs/quality-assurance-engineer-junior-product-manager-ai-trucking-289037658",
-   "posted": "2026-12-03T01:23:26+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 20,
-   "first_seen": "2026-12-03T20:46:07+00:00"
-  },
-  {
-   "title": "QA Automation Engineer (remote EU or Luxembourg) - financial sector",
-   "company": "NRB Group",
-   "location": "Austria, Belgium, Bulgaria, Croatia, Cyprus, Czechia, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Ireland, Italy, Latvia, Lithuania, Luxembourg, Malta, Netherlands, Poland, Portugal, Romania, Slovakia, Slovenia, Spain, Sweden",
-   "url": "https://himalayas.app/companies/nrb-group/jobs/qa-automation-engineer-remote-eu-or-luxembourg-financial-sector?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/nrb-group/jobs/qa-automation-engineer-remote-eu-or-luxembourg-financial-sector",
-   "posted": "2026-12-02T12:25:25+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 20,
-   "first_seen": "2026-12-02T16:27:39+00:00"
-  },
-  {
-   "title": "QA / Test Automation Engineer",
-   "company": "PingWind",
-   "location": "United States",
-   "url": "https://himalayas.app/companies/pingwind/jobs/qa-test-automation-engineer?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/pingwind/jobs/qa-test-automation-engineer",
-   "posted": "2026-12-02T07:45:59+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 20,
-   "first_seen": "2026-12-02T16:27:39+00:00"
-  },
-  {
-   "title": "QA Engineer",
-   "company": "Lisinski Law Firm",
-   "location": "Costa Rica",
-   "url": "https://himalayas.app/companies/lisinski-law-firm/jobs/qa-engineer?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/lisinski-law-firm/jobs/qa-engineer",
-   "posted": "2026-11-30T16:53:58+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 20,
-   "first_seen": "2026-12-01T09:36:50+00:00"
-  },
-  {
-   "title": "Middle QA Automation Engineer",
-   "company": "Akvelon",
-   "location": "Croatia, Poland, Portugal, Serbia",
-   "url": "https://himalayas.app/companies/akvelon/jobs/middle-qa-automation-engineer?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/akvelon/jobs/middle-qa-automation-engineer",
-   "posted": "2026-11-28T00:56:53+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 20,
-   "first_seen": "2026-11-28T02:58:48+00:00"
-  },
-  {
-   "title": "Middle SDET Engineer",
-   "company": "Akvelon",
-   "location": "Croatia, Poland, Portugal, Serbia",
-   "url": "https://himalayas.app/companies/akvelon/jobs/middle-sdet-engineer?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/akvelon/jobs/middle-sdet-engineer",
-   "posted": "2026-11-27T11:43:56+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 20,
-   "first_seen": "2026-11-28T02:58:48+00:00"
-  },
-  {
-   "title": "QA Engineer",
-   "company": "Syd Life AI",
-   "location": "Remote (worldwide)",
-   "url": "https://himalayas.app/companies/syd-life-ai/jobs/qa-engineer?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/syd-life-ai/jobs/qa-engineer",
-   "posted": "2026-11-23T00:20:28+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 20,
-   "first_seen": "2026-12-03T20:46:07+00:00"
-  },
-  {
-   "title": "Lead QA Engineer [ATM]",
-   "company": "Banco Plata, S.A., Institución de Banca Múltiple",
-   "location": "Remote (worldwide)",
-   "url": "https://himalayas.app/companies/banco-plata-s-a-institucion-de-banca-multiple/jobs/lead-qa-engineer-atm?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/banco-plata-s-a-institucion-de-banca-multiple/jobs/lead-qa-engineer-atm",
-   "posted": "2026-11-19T16:56:02+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 20,
-   "first_seen": "2026-12-03T20:46:07+00:00"
   }
  ]
 }
