@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your queue is unbounded and it&#x27;s killing your tail latency — Pawan Sinha</title>
+  <meta name="description" content="Backpressure patterns: bounded queues, load shedding, AIMD, gradient limiters, CoDel for adaptive concurrency control.">
+  <meta property="og:title" content="Your queue is unbounded and it&#x27;s killing your tail latency — Pawan Sinha">
+  <meta property="og:description" content="Backpressure patterns: bounded queues, load shedding, AIMD, gradient limiters, CoDel for adaptive concurrency control.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://pawansinha.com.au/blog/your-queue-is-unbounded-and-it-s-killing-your-tail-latency/">
+  <meta property="og:image" content="https://pawansinha.com.au/blog/your-queue-is-unbounded-and-it-s-killing-your-tail-latency/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://pawansinha.com.au/blog/your-queue-is-unbounded-and-it-s-killing-your-tail-latency/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://pawansinha.com.au/blog/your-queue-is-unbounded-and-it-s-killing-your-tail-latency/">
+  <link rel="alternate" type="application/rss+xml" title="Pawan Sinha's blog" href="https://pawansinha.com.au/blog/feed.xml">
+  <meta name="theme-color" content="#2557d6">
+  <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/chat.css">
+  <style>
+    .blog-hero { padding: 64px 16px 24px; }
+    .blog-hero h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.12; margin: 0 0 14px; }
+    .post-meta { color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+    .post-list { display: flex; flex-direction: column; gap: 14px; padding: 8px 16px 64px; max-width: 800px; }
+    .post-card { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; text-decoration: none; color: var(--text); box-shadow: var(--shadow); }
+    .post-card:hover { border-color: var(--accent); }
+    .post-card h2 { font-size: 20px; margin: 6px 0 8px; line-height: 1.3; }
+    .post-card p { margin: 0 0 10px; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .article { max-width: 720px; padding: 0 16px 48px; font-size: 17px; line-height: 1.75; }
+    .article h2 { font-size: 24px; margin: 36px 0 10px; line-height: 1.3; }
+    .article h3 { font-size: 19px; margin: 28px 0 8px; }
+    .article p, .article ul, .article ol { margin: 0 0 16px; }
+    .article pre { background: var(--alt); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; overflow-x: auto; font: 500 13.5px/1.6 "JetBrains Mono", monospace; }
+    .article code { font: 500 14px "JetBrains Mono", monospace; background: var(--alt); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+    .article pre code { background: none; padding: 0; font-size: inherit; overflow-wrap: normal; }
+    .article blockquote { margin: 0 0 16px; padding: 10px 16px; border-left: 3px solid var(--accent-2); background: var(--alt); border-radius: 0 10px 10px 0; }
+    .article table { border-collapse: collapse; width: 100%; margin: 0 0 16px; font-size: 15px; display: block; overflow-x: auto; }
+    .article th, .article td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    .article th { background: var(--alt); }
+    .post-cta { max-width: 720px; margin: 0 16px 64px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+    .post-cta h2 { margin: 0 0 6px; font-size: 20px; }
+    .post-cta p { margin: 0 0 14px; color: var(--muted); }
+    .empty { color: var(--muted); }
+    .post-sub { max-width: 720px; margin: 0 16px; }
+    .post-sub .subscribe { margin: 0 0 64px; }
+    .blog-index-sub { max-width: 800px; padding: 0 16px; }
+    .blog-index-sub .subscribe { margin: 0 0 64px; }
+    @media (max-width: 600px) { .blog-hero { padding-top: 40px; } .article { font-size: 16px; } }
+  </style>
+  <!-- AdSense (content pages only) -->
+  <meta name="google-adsense-account" content="ca-pub-8128510632378263">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8128510632378263" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/"><span class="logo" aria-hidden="true"></span>Pawan Sinha</a>
+      <nav id="site-menu" aria-label="Main">
+        <a href="/#services">Services</a>
+        <a href="/#work">Work</a>
+        <a href="/tools/">Tools</a>
+        <a href="/learn/">Learn</a>
+        <a href="/blog/" aria-current="page">Blog</a>
+        <a href="/#contact" class="btn btn-small">Hire me</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><span></span></button>
+    </div>
+  </header>
+  <main class="wrap" style="padding: 0;">
+    <article>
+      <header class="blog-hero">
+        <p class="eyebrow"><a href="/blog/" style="text-decoration:none">← Blog</a></p>
+        <h1>Your queue is unbounded and it&#x27;s killing your tail latency</h1>
+        <div class="post-meta"><span>5 December 2026</span><span>8 min read</span><div class="tags"><span class="tag">Performance</span><span class="tag">SRE</span><span class="tag">Concurrency</span><span class="tag">Queueing</span></div></div>
+      </header>
+      <div class="article">
+<p>Your load test reports p99 at 120 ms. Production p99 is 9 seconds. The queue absorbed the burst during the test but in production the same burst sits in memory for minutes while GC pauses and thread contention compound. Requests time out at the client. The caller retries. Load doubles. The service OOMs.</p>
+<p>Unbounded queues are a latency lie. They trade tail latency for throughput until the trade breaks. A bounded queue with explicit backpressure makes overload visible at the source. This post covers five patterns that keep concurrency adaptive and queues honest: hard bounds with rejection, load shedding priorities, AIMD concurrency control, gradient-based limiters and CoDel queue management.</p>
+<h2>The problem with unbounded queues</h2>
+<p>An unbounded queue decouples arrival rate from service rate. When arrival exceeds service the queue grows. Little's Law (L = λW) says average queue length equals arrival rate times average wait time. If λ &gt; μ the queue grows without bound. Wait time grows linearly with queue depth. The p99 latency becomes a function of queue depth not service time.</p>
+<p>Coordinated omission makes this worse. Most load generators measure latency only for completed requests. Requests stuck in the queue are not measured. The reported p99 reflects only the lucky requests that finished before the queue drained. The real p99 includes the requests that timed out or are still waiting. Gil Tene showed this gap can be orders of magnitude.</p>
+<p>A bounded queue of size N caps wait time at N / μ. When the queue is full the producer receives a signal: reject, block or shed. The signal propagates upstream. The caller can retry with backoff, fail fast or shed load. The system stays in a known state.</p>
+<h2>Hard bounds and rejection strategies</h2>
+<p>Set the queue capacity to the maximum wait time you tolerate at peak throughput. If your service processes 1000 requests per second and you tolerate 100 ms max queue wait the bound is 100 requests. In code:</p>
+<pre><code class="language-java">// Java example using ArrayBlockingQueue
+BlockingQueue&lt;Request&gt; queue = new ArrayBlockingQueue&lt;&gt;(100);
+
+public void submit(Request req) {
+    boolean offered = queue.offer(req, 0, TimeUnit.MILLISECONDS);
+    if (!offered) {
+        metrics.increment(&quot;queue.rejected&quot;);
+        throw new RejectedExecutionException(&quot;Queue full&quot;);
+    }
+}
+</code></pre>
+<p>The caller sees rejection immediately. It can return 429 Too Many Requests with a Retry-After header. The client backs off. Load drops. The queue drains. Latency returns to baseline.</p>
+<p>Three rejection policies cover most cases:</p>
+<table>
+<thead>
+<tr>
+<th>Policy</th>
+<th>Behaviour</th>
+<th>Use when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reject immediately</td>
+<td>Return error to caller</td>
+<td>Latency SLO is strict, caller can retry</td>
+</tr>
+<tr>
+<td>Block with timeout</td>
+<td>Producer waits up to T ms</td>
+<td>Caller cannot retry, brief bursts expected</td>
+</tr>
+<tr>
+<td>Drop tail</td>
+<td>Discard newest request</td>
+<td>Ingress traffic, newest request least valuable</td>
+</tr>
+</tbody>
+</table>
+<p>Drop tail sounds wrong but for ingress it protects the requests already in the queue. The newest arrival has the least invested work.</p>
+<h2>Load shedding with priority</h2>
+<p>Not all requests are equal. Payment authorisation is worth more than analytics ping. Assign a priority at ingress. When the queue reaches a high watermark shed low priority work first.</p>
+<pre><code class="language-go">// Go sketch: priority queue with watermark shedding
+type Request struct {
+    Priority int // 1 = high, 2 = medium, 3 = low
+    Payload  interface{}
+}
+
+func (s *Server) handle(req Request) {
+    if s.queue.Len() &gt; s.highWatermark &amp;&amp; req.Priority &gt; 1 {
+        metrics.Inc(&quot;shed.low_priority&quot;)
+        return // shed
+    }
+    s.queue.Push(req)
+}
+</code></pre>
+<p>Set high watermark at 70 percent of capacity. Medium priority sheds at 85 percent. High priority only sheds at 95 percent. This keeps critical path latency stable while absorbing burst on best-effort traffic.</p>
+<h2>AIMD for concurrency control</h2>
+<p>Additive Increase Multiplicative Decrease (AIMD) comes from TCP congestion control. Apply it to the concurrency limit (max in-flight requests). Increase the limit slowly when latency is healthy. Cut it sharply when latency degrades.</p>
+<pre><code class="language-python"># Python sketch: AIMD concurrency limiter
+class AIMDLimiter:
+    def __init__(self, min_conc=10, max_conc=500, target_latency_ms=50):
+        self.concurrency = min_conc
+        self.min_conc = min_conc
+        self.max_conc = max_conc
+        self.target = target_latency_ms
+
+    def record(self, latency_ms):
+        if latency_ms &lt; self.target:
+            self.concurrency = min(self.concurrency + 1, self.max_conc)
+        else:
+            self.concurrency = max(self.concurrency // 2, self.min_conc)
+
+    def acquire(self):
+        return self.semaphore.acquire()
+</code></pre>
+<p>Start at a safe minimum. Add one slot per successful request batch. Halve on any latency violation. The multiplier (0.5) is aggressive. Some teams use 0.7 for smoother recovery. The additive step (1) is conservative. Increase by sqrt(concurrency) for faster ramp under sustained load.</p>
+<p>AIMD reacts to symptom (latency) not cause (queue depth). It works well when the service is the bottleneck. It oscillates when the bottleneck shifts between CPU, lock contention and GC. Combine with a queue depth signal for faster reaction.</p>
+<h2>Gradient-based adaptive concurrency</h2>
+<p>Google's adaptive concurrency limit (from the "Adaptive Concurrency Control" paper) uses the gradient of latency with respect to concurrency. Measure latency at current concurrency L(c). Measure latency at c+1. The gradient g = (L(c+1) - L(c)) / 1. If g &gt; 0 latency is rising with concurrency. Decrease limit. If g &lt; 0 latency is falling. Increase limit.</p>
+<pre><code class="language-go">// Go sketch: gradient limiter
+func (g *GradientLimiter) Update(latency time.Duration) {
+    g.samples = append(g.samples, latency)
+    if len(g.samples) &lt; g.window {
+        return
+    }
+    // compute gradient over last two windows
+    prev := avg(g.samples[:g.window/2])
+    curr := avg(g.samples[g.window/2:])
+    grad := float64(curr - prev) / float64(g.window/2)
+
+    if grad &gt; g.threshold {
+        g.limit = max(g.limit - g.step, g.min)
+    } else if grad &lt; -g.threshold {
+        g.limit = min(g.limit + g.step, g.max)
+    }
+    g.samples = g.samples[g.window/2:]
+}
+</code></pre>
+<p>The gradient filters noise better than a single latency sample. It detects the knee of the latency curve before the queue builds. The threshold tunes sensitivity. Start with threshold = 0.1 ms per concurrency unit. Step = 5 percent of current limit.</p>
+<p>Gradient limiters assume latency is a convex function of concurrency. This holds for CPU-bound services with queueing. It breaks when GC pauses or lock contention create step functions. In those cases fall back to AIMD.</p>
+<h2>CoDel queue management</h2>
+<p>Controlled Delay (CoDel) manages queue delay not queue length. It distinguishes between good queue (transient burst) and bad queue (persistent overload). CoDel tracks the minimum sojourn time (time in queue) over a sliding interval. If the minimum exceeds a target (default 5 ms) for a sustained interval (default 100 ms) it drops packets.</p>
+<p>Applied to request queues: measure sojourn time per request. Maintain a rolling minimum over 100 ms windows. If minimum sojourn &gt; 5 ms for consecutive intervals start dropping incoming requests. Drop probability increases with each interval until minimum sojourn falls below target.</p>
+<pre><code class="language-java">// Java sketch: CoDel-inspired queue manager
+class CoDelQueue {
+    private static final long TARGET_NS = 5_000_000L; // 5 ms
+    private static final long INTERVAL_NS = 100_000_000L; // 100 ms
+
+    private long intervalStart = System.nanoTime();
+    private long minSojourn = Long.MAX_VALUE;
+    private int dropCount = 0;
+
+    public boolean tryEnqueue(Request req) {
+        long now = System.nanoTime();
+        long sojourn = now - req.enqueueTime;
+
+        if (sojourn &lt; minSojourn) minSojourn = sojourn;
+
+        if (now - intervalStart &gt; INTERVAL_NS) {
+            if (minSojourn &gt; TARGET_NS) {
+                dropCount++;
+                double dropProb = 1.0 - Math.pow(0.5, dropCount);
+                if (Math.random() &lt; dropProb) {
+                    return false; // drop
+                }
+            } else {
+                dropCount = 0;
+            }
+            intervalStart = now;
+            minSojourn = Long.MAX_VALUE;
+        }
+        return queue.offer(req);
+    }
+}
+</code></pre>
+<p>CoDel drops head or tail depending on policy. Dropping head (oldest) reduces sojourn for remaining requests faster. Dropping tail protects work already done. For request queues drop head when sojourn exceeds 2x target.</p>
+<p>CoDel needs no configuration for traffic pattern. It adapts to any arrival rate. The 5 ms target assumes your service time is sub-millisecond. For slower services set target to 10 percent of your p99 SLO.</p>
+<h2>Putting it together: a decision checklist</h2>
+<p>Use this checklist when designing or reviewing a service's overload behaviour.</p>
+<ol>
+<li><strong>Queue bound</strong>: Is there a hard capacity limit? Calculate from max tolerated wait = bound / throughput.</li>
+<li><strong>Rejection signal</strong>: Does the producer get an immediate error or block with timeout? No silent drops.</li>
+<li><strong>Priority shedding</strong>: Are requests classified? Does high watermark shed low priority first?</li>
+<li><strong>Concurrency limit</strong>: Is there a max in-flight limit separate from queue bound?</li>
+<li><strong>Control loop</strong>: AIMD, gradient or CoDel? Choose one as primary. AIMD for CPU-bound. Gradient for mixed. CoDel for queue-delay SLO.</li>
+<li><strong>Observability</strong>: Export queue depth, sojourn time histogram, rejection rate, shed rate, current concurrency limit. Alert on rejection rate &gt; 1 percent or sojourn p99 &gt; target.</li>
+<li><strong>Load test validation</strong>: Run a step load test. Verify reported p99 matches actual p99 (no coordinated omission). Verify rejection triggers at bound. Verify concurrency limit drops before OOM.</li>
+</ol>
+<h2>Worked example: sizing the bound</h2>
+<p>Service processes 2000 req/s at p50 2 ms. SLO: p99 &lt; 100 ms. Max burst: 3x for 5 seconds.</p>
+<p>Queue wait budget = 100 ms - 2 ms = 98 ms.
+Bound = throughput * wait = 2000 * 0.098 = 196 requests. Round to 200.</p>
+<p>Burst arrivals = 3 * 2000 * 5 = 30,000 requests.
+Service capacity in 5 s = 2000 * 5 = 10,000 requests.
+Excess = 20,000 requests.</p>
+<p>With bound 200 the queue fills in 200 / (6000 - 2000) = 0.05 s. Rejection starts at 50 ms. 20,000 requests rejected. Client sees 429. Client backs off. Load drops. Queue drains in 200 / 2000 = 0.1 s. Total disruption 150 ms. No OOM. No cascade.</p>
+<p>Without bound the queue absorbs 20,000 requests. Wait time = 20,000 / 2000 = 10 s. p99 = 10 s. Clients timeout. Retries add load. GC thrashes. OOM at 2 GB heap (20,000 * 100 KB). Service restarts. Downtime minutes.</p>
+<p>The bound trades 20,000 rejected requests for 150 ms disruption. The trade is correct.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>No bound because "memory is cheap"</strong>. Memory is cheap until GC pauses hit 2 s and the health check fails.</li>
+<li><strong>Bound on thread pool not queue</strong>. A fixed thread pool with unbounded queue still grows the queue. Bound the queue.</li>
+<li><strong>Rejection logged at DEBUG</strong>. Rejection is a signal. Log at WARN. Alert on rate.</li>
+<li><strong>Single priority for all traffic</strong>. The analytics ping that fills the queue and drops the payment is a career-limiting event.</li>
+<li><strong>AIMD only on error rate</strong>. Error rate is late. Latency gradient or queue sojourn is early.</li>
+<li><strong>CoDel target copied from network defaults</strong>. 5 ms target assumes sub-ms service. Set target to 0.1 * service_p99.</li>
+</ul>
+<h2>What to ship this week</h2>
+<ol>
+<li>Add a bounded queue to your ingress handler. Start with capacity = peak_throughput * 0.1.</li>
+<li>Export queue_depth, queue_sojourn_seconds histogram, rejection_total.</li>
+<li>Add a 429 response with Retry-After: 1 on rejection.</li>
+<li>Run a 10-minute ramp load test. Compare reported p99 vs actual p99 from client-side timestamps.</li>
+<li>Pick one control loop. AIMD is simplest. Implement it. Watch the limit oscillate. Tune step and multiplier.</li>
+</ol>
+<p>The queue is the shock absorber. Size it. Instrument it. Control it. Your p99 will stop lying.</p>
+      </div>
+    </article>
+    <aside class="post-cta">
+      <h2>Need this done on your project?</h2>
+      <p>I help teams with testing, automation and performance engineering. Tell me what you're working on.</p>
+      <a class="btn btn-small" href="/#contact">Get in touch</a>
+      <a class="btn btn-ghost btn-small" href="/tools/">Performance calculators</a>
+    </aside>
+    <aside class="post-sub">
+      <form class="subscribe" data-endpoint="https://script.google.com/macros/s/AKfycbzvFENGzJ59oV9fx3Vc6CFzkjVpv5uFCx3Ob4zp_gfw0tNCXCI8TQYwJ9zQfkHQrARF/exec" hidden novalidate>
+        <div class="sub-text">
+          <h2>One performance deep dive a week</h2>
+          <p>Every Sunday: the week's posts and new calculators in one short email. Unsubscribe any time.</p>
+        </div>
+        <div class="sub-row">
+          <input type="email" name="email" required maxlength="200" placeholder="you@company.com" aria-label="Email address" autocomplete="email">
+          <button class="btn" type="submit">Subscribe</button>
+        </div>
+        <label class="hp" aria-hidden="true">Leave this empty<input name="company_site" tabindex="-1" autocomplete="off"></label>
+        <p class="sub-status" role="status" aria-live="polite"></p>
+      </form>
+    </aside>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Your queue is unbounded and it's killing your tail latency", "description": "Backpressure patterns: bounded queues, load shedding, AIMD, gradient limiters, CoDel for adaptive concurrency control.", "datePublished": "2026-12-05", "url": "https://pawansinha.com.au/blog/your-queue-is-unbounded-and-it-s-killing-your-tail-latency/", "author": {"@type": "Person", "name": "Pawan Sinha", "url": "https://pawansinha.com.au/"}}</script>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="/"><span class="logo" aria-hidden="true"></span>Pawan Sinha</a>
+        <p>Software testing and performance engineering for teams that can't afford to ship bugs. Melbourne, Australia. Remote, hybrid or on-site.</p>
+        <p><a href="mailto:hello@pawansinha.com.au">hello@pawansinha.com.au</a> · <a href="https://www.linkedin.com/in/pawan-sinha-b5a356b6/" target="_blank" rel="noopener">LinkedIn</a></p>
+      </div>
+      <div>
+        <h2>Work with me</h2>
+        <a href="/#services">Services</a>
+        <a href="/#engage">Engagements</a>
+        <a href="/#work">Case studies</a>
+        <a href="/peak-readiness/">Peak-readiness load test</a>
+        <a href="/performance-testing-australia/">Performance testing in Australia</a>
+        <a href="/#contact">Book a free call</a>
+        <a href="/hire/">For recruiters</a>
+      </div>
+      <div>
+        <h2>Free resources</h2>
+        <a href="/interview-prep/">Interview prep</a>
+        <a href="/guides/">Guides</a>
+        <a href="/tools/">Calculators</a>
+        <a href="/interview-prep/practice/">Interview practice</a>
+        <a href="/course/k6/">k6 email course</a>
+        <a href="/peak-readiness/quiz/">Peak-readiness quiz</a>
+        <a href="/jobs/">Testing jobs</a>
+        <a href="/blog/">Blog</a>
+        <a href="/blog/feed.xml">RSS feed</a>
+      </div>
+      <div>
+        <h2>Built by me</h2>
+        <a href="/#projects">Projects</a>
+        <a href="/projects/deal-finder/">Melbourne Deal Finder</a>
+        <a href="/portfolio-template/">Portfolio Website Template</a>
+        <a href="/perf-advisor/">Perf Advisor</a>
+        <a href="/interview-prep/guide/">Interview Guide</a>
+        <a href="/templates/">Test templates</a>
+        <a href="/shop/">Shop</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© 2026 Pawan Sinha · Performance Testing Consultant</p>
+      <p><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · ABN 43 627 514 346</p>
+    </div>
+  </footer>
+  <script src="/chat.js" data-mode="services" data-endpoint="https://script.google.com/macros/s/AKfycbzvFENGzJ59oV9fx3Vc6CFzkjVpv5uFCx3Ob4zp_gfw0tNCXCI8TQYwJ9zQfkHQrARF/exec" data-booking-url="https://calendly.com/pawansinha4u/30min" defer></script>
+  <script src="/subscribe.js" defer></script>
+  <script src="/glow.js" defer></script>
+  <script src="/menu.js" defer></script>
+</body>
+</html>
