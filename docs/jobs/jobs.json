@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T10:27:16+00:00",
+ "updated": "2026-12-05T02:42:40+00:00",
  "count": 150,
  "sources": {
   "himalayas": "ok",
@@ -339,14 +339,14 @@
    "title": "QA Analyst, Keeper App (Backend & Platform)",
    "company": "Keeper Security",
    "location": "Anywhere in the World",
-   "url": "https://weworkremotely.com/remote-jobs/keeper-security-qa-analyst-keeper-app-backend-platform",
+   "url": "https://weworkremotely.com/remote-jobs/keeper-security-qa-analyst-keeper-app-backend-platform?utm_source=rss&utm_medium=feed&utm_campaign=remote-back-end-programming-jobs",
    "source": "We Work Remotely",
    "id": "We Work Remotely:https://weworkremotely.com/remote-jobs/keeper-security-qa-analyst-keeper-app-backend-platform",
    "posted": "2026-12-03T18:32:40+00:00",
    "group": "qa",
    "region": "remote",
    "score": 35,
-   "first_seen": "2026-12-03T20:46:07+00:00"
+   "first_seen": "2026-12-05T02:42:40+00:00"
   },
   {
    "title": "Senior QA Analyst | AI-Assisted QA - Remote",
@@ -490,19 +490,6 @@
    "region": "remote",
    "score": 34,
    "first_seen": "2026-11-22T00:43:37+00:00"
-  },
-  {
-   "title": "Senior BESS Performance Engineer",
-   "company": "Wizeline",
-   "location": "Colombia",
-   "url": "https://himalayas.app/companies/wizeline-ai/jobs/senior-bess-performance-engineer?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/wizeline-ai/jobs/senior-bess-performance-engineer",
-   "posted": "2026-11-13T11:09:55+00:00",
-   "group": "perf",
-   "region": "remote",
-   "score": 34,
-   "first_seen": "2026-11-14T01:05:49+00:00"
   },
   {
    "title": "QA Engineer – Automation",
@@ -947,19 +934,6 @@
    "first_seen": "2026-11-18T02:38:54+00:00"
   },
   {
-   "title": "Senior Software Development Engineer in Test (SDET)",
-   "company": "capco",
-   "location": "",
-   "url": "https://www.arbeitnow.co.uk/jobs/companies/capco/senior-software-development-engineer-in-test-sdet-430568",
-   "source": "Arbeitnow",
-   "id": "Arbeitnow:senior-software-development-engineer-in-test-sdet-430568",
-   "posted": "2026-11-13T15:55:19+00:00",
-   "group": "qa",
-   "region": "onsite",
-   "score": 30,
-   "first_seen": "2026-11-14T01:05:49+00:00"
-  },
-  {
    "title": "Ubuntu Linux Kernel Test Engineer",
    "company": "Canonical",
    "location": "American Samoa, Australia, Bangladesh, Bhutan, British Indian Ocean Territory, Brunei Darussalam, Cambodia, China, Christmas Island, Cocos (Keeling) Islands, Fiji, French Polynesia, Guam, Hong Kong, India, Indonesia, Japan, Kiribati, Lao People's Democratic Republic, Macao, Malaysia, Maldives, Marshall Islands, Micronesia, Federated States of, Mongolia, Myanmar, Nauru, Nepal, New Caledonia, New Zealand, Niue, Norfolk Island, Northern Mariana Islands, Pakistan, Palau, Papua New Guinea, Philippines, Pitcairn, Russian Federation, Samoa, Singapore, Solomon Islands, South Korea, Sri Lanka, Taiwan, Thailand, Timor-Leste, Tokelau, Tonga, Tuvalu, United States Minor Outlying Islands, Vanuatu, Vietnam, Wallis and Futuna",
@@ -1283,6 +1257,19 @@
    "region": "remote",
    "score": 27,
    "first_seen": "2026-11-15T00:26:20+00:00"
+  },
+  {
+   "title": "QA Automação Cypress/Playwright Sênior | [Remoto]",
+   "company": "Outsera",
+   "location": "Brazil",
+   "url": "https://himalayas.app/companies/outsera/jobs/qa-automacao-cypress-playwright-senior-remoto?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/outsera/jobs/qa-automacao-cypress-playwright-senior-remoto",
+   "posted": "2026-12-04T21:03:27+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 26,
+   "first_seen": "2026-12-05T02:42:40+00:00"
   },
   {
    "title": "Principal Quality Engineer",
@@ -1948,17 +1935,30 @@
    "first_seen": "2026-11-16T00:26:07+00:00"
   },
   {
-   "title": "[Job - 32613] QA Mid/Senior",
-   "company": "CI&T",
-   "location": "Brazil, Colombia",
-   "url": "https://himalayas.app/companies/ci-t/jobs/job-32613-qa-mid-senior?utm_source=api",
+   "title": "QA Automation Engineer",
+   "company": "Koniag Government Services",
+   "location": "United States",
+   "url": "https://himalayas.app/companies/koniag-government-services/jobs/qa-automation-engineer?utm_source=api",
    "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/ci-t/jobs/job-32613-qa-mid-senior",
-   "posted": "2026-11-13T20:52:17+00:00",
+   "id": "Himalayas:https://himalayas.app/companies/koniag-government-services/jobs/qa-automation-engineer",
+   "posted": "2026-12-04T06:33:49+00:00",
    "group": "qa",
    "region": "remote",
-   "score": 21,
-   "first_seen": "2026-11-14T01:05:49+00:00"
+   "score": 20,
+   "first_seen": "2026-12-05T02:42:40+00:00"
+  },
+  {
+   "title": "Quality Assurance Engineer -- Junior Product Manager | AI / Trucking",
+   "company": "Spotter Labs",
+   "location": "Remote (worldwide)",
+   "url": "https://himalayas.app/companies/spotter-labs/jobs/quality-assurance-engineer-junior-product-manager-ai-trucking-289037658?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/spotter-labs/jobs/quality-assurance-engineer-junior-product-manager-ai-trucking-289037658",
+   "posted": "2026-12-03T01:23:26+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 20,
+   "first_seen": "2026-12-05T02:42:40+00:00"
   }
  ]
 }
