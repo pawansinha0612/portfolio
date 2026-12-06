@@ -48,13 +48,13 @@ Lines under "Parked" use a plain `- ` so the job skips them; change one to `- [ 
 - [x] On-premises to cloud migration: the performance plan — baseline first, equivalent workload after, new network hops, managed-service limits, right-sizing
 - [x] Statistically sound performance comparisons — run-to-run noise, confidence intervals, Mann-Whitney U, A/A tests; when "5% faster" is just noise
 - [x] Distributed tracing for bottleneck analysis — critical path vs span duration, self time, head vs tail sampling trade-offs for performance work
-- [ ] PostgreSQL under load: reading wait events — pg_stat_activity wait_event_type, lock vs LWLock vs IO waits, pg_stat_statements for top SQL by total time
-- [ ] The Linux 60-second performance checklist under load — uptime, vmstat, mpstat, pidstat, iostat, free, sar -n DEV/TCP; what each column tells you mid-test
-- [ ] Kafka consumer lag as a queue — offset lag vs time lag, Little's Law on lag, partition skew, rebalances and max.poll.interval.ms under load
-- [ ] eBPF for performance engineers — bpftrace and BCC tools: runqlat, biolatency, tcpretrans; finding scheduler and disk latency without code changes
-- [ ] Reading an Oracle AWR report for a load test — DB time vs DB CPU, top timed foreground events, SQL ordered by elapsed time vs executions
-- [ ] Performance regression detection in CI — noisy runners, change-point detection instead of fixed thresholds, comparing distributions not single runs
-- [ ] HTTP/2 and HTTP/3 in load tests — multiplexing, head-of-line blocking at TCP vs QUIC, connection reuse and why client config changes your results
+- [x] PostgreSQL under load: reading wait events — pg_stat_activity wait_event_type, lock vs LWLock vs IO waits, pg_stat_statements for top SQL by total time
+- [x] The Linux 60-second performance checklist under load — uptime, vmstat, mpstat, pidstat, iostat, free, sar -n DEV/TCP; what each column tells you mid-test
+- [x] Kafka consumer lag as a queue — offset lag vs time lag, Little's Law on lag, partition skew, rebalances and max.poll.interval.ms under load
+- [x] eBPF for performance engineers — bpftrace and BCC tools: runqlat, biolatency, tcpretrans; finding scheduler and disk latency without code changes
+- [x] Reading an Oracle AWR report for a load test — DB time vs DB CPU, top timed foreground events, SQL ordered by elapsed time vs executions
+- [x] Performance regression detection in CI — noisy runners, change-point detection instead of fixed thresholds, comparing distributions not single runs
+- [x] HTTP/2 and HTTP/3 in load tests — multiplexing, head-of-line blocking at TCP vs QUIC, connection reuse and why client config changes your results
 - [ ] Serverless cold starts in depth — init phase, provisioned concurrency, SnapStart, concurrency limits and downstream connection exhaustion
 - [ ] Mechanical sympathy: CPU caches, false sharing and NUMA — why memory layout changes latency; perf stat counters (cache-misses, IPC)
 - [ ] Microbenchmarking with JMH without fooling yourself — warm-up and JIT tiers, dead-code elimination, constant folding, Blackhole, forks
