@@ -8,6 +8,13 @@
     <description>Deep dives on performance engineering, load testing and capacity planning.</description>
     <language>en-au</language>
     <item>
+      <title>Your container OOMed but metrics show 60% usage</title>
+      <link>https://pawansinha.com.au/blog/your-container-oomed-but-metrics-show-60-usage/</link>
+      <guid>https://pawansinha.com.au/blog/your-container-oomed-but-metrics-show-60-usage/</guid>
+      <pubDate>Sun, 06 Dec 2026 08:00:00 +1100</pubDate>
+      <description>container_memory_usage_bytes includes page cache, hiding real memory pressure. Use working_set_bytes and JVM Native Memory Tracking to see what the OOM killer sees.</description>
+    </item>
+    <item>
       <title>Your queue is unbounded and it&#x27;s killing your tail latency</title>
       <link>https://pawansinha.com.au/blog/your-queue-is-unbounded-and-it-s-killing-your-tail-latency/</link>
       <guid>https://pawansinha.com.au/blog/your-queue-is-unbounded-and-it-s-killing-your-tail-latency/</guid>
@@ -209,13 +216,6 @@
       <guid>https://pawansinha.com.au/blog/your-capacity-plan-breaks-long-before-100-utilisation/</guid>
       <pubDate>Sat, 07 Nov 2026 08:00:00 +1100</pubDate>
       <description>Why response time bends upward long before a server is full, how Kingman&#x27;s formula prices the cost of bursty traffic, how many servers change the answer, and how to measure and load test the inputs.</description>
-    </item>
-    <item>
-      <title>When the cache fails, the database pays</title>
-      <link>https://pawansinha.com.au/blog/caching-strategies-and-how-they-fail-under-load/</link>
-      <guid>https://pawansinha.com.au/blog/caching-strategies-and-how-they-fail-under-load/</guid>
-      <pubDate>Fri, 06 Nov 2026 08:00:00 +1100</pubDate>
-      <description>Cache-aside, read-through, write-through and write-behind compared by failure mode, then the failures that matter at scale: stampedes, synchronised expiry, hot keys, cold starts, penetration, stale-write races and eviction churn.</description>
     </item>
   </channel>
 </rss>
