@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T02:42:40+00:00",
+ "updated": "2026-12-06T01:56:38+00:00",
  "count": 150,
  "sources": {
   "himalayas": "ok",
@@ -245,6 +245,19 @@
    "first_seen": "2026-11-26T03:14:27+00:00"
   },
   {
+   "title": "Senior Database Performance Engineer - Remote",
+   "company": "PayNearMe",
+   "location": "United States",
+   "url": "https://himalayas.app/companies/paynearme/jobs/senior-database-performance-engineer-remote?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/paynearme/jobs/senior-database-performance-engineer-remote",
+   "posted": "2026-12-02T19:30:19+00:00",
+   "group": "perf",
+   "region": "remote",
+   "score": 39,
+   "first_seen": "2026-12-06T01:56:38+00:00"
+  },
+  {
    "title": "QA and DevOps Engineer",
    "company": "KloudMate",
    "location": "India",
@@ -451,6 +464,19 @@
    "region": "remote",
    "score": 35,
    "first_seen": "2026-11-19T02:05:00+00:00"
+  },
+  {
+   "title": "Plant Performance Engineer",
+   "company": "Handshake",
+   "location": "United States",
+   "url": "https://himalayas.app/companies/handshake/jobs/plant-performance-engineer?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/handshake/jobs/plant-performance-engineer",
+   "posted": "2026-12-06T00:01:47+00:00",
+   "group": "perf",
+   "region": "remote",
+   "score": 34,
+   "first_seen": "2026-12-06T01:56:38+00:00"
   },
   {
    "title": "Senior Quality Assurance Engineer",
@@ -859,14 +885,14 @@
    "title": "(Senior) Business Performance Analyst (all genders)",
    "company": "Foodji GmbH",
    "location": "München, Bayern, Deutschland",
-   "url": "https://www.arbeitnow.com/jobs/companies/foodji-gmbh/senior-business-performance-analyst-all-genders-munchen-56121",
+   "url": "https://www.arbeitnow.com/jobs/companies/foodji-gmbh/senior-business-performance-analyst-all-genders-munchen-450194",
    "source": "Arbeitnow",
-   "id": "Arbeitnow:senior-business-performance-analyst-all-genders-munchen-56121",
-   "posted": "2026-12-01T00:31:33+00:00",
+   "id": "Arbeitnow:senior-business-performance-analyst-all-genders-munchen-450194",
+   "posted": "2026-12-05T15:31:12+00:00",
    "group": "perf",
    "region": "onsite",
    "score": 30,
-   "first_seen": "2026-12-01T09:36:50+00:00"
+   "first_seen": "2026-12-06T01:56:38+00:00"
   },
   {
    "title": "Quantitative Ex-ante & Ex-post Risk and Performance Analyst Asset Management",
@@ -932,6 +958,32 @@
    "region": "onsite",
    "score": 30,
    "first_seen": "2026-11-18T02:38:54+00:00"
+  },
+  {
+   "title": "QA Automation Engineer",
+   "company": "Whisker Labs",
+   "location": "United States",
+   "url": "https://himalayas.app/companies/whiskerlabs/jobs/qa-automation-engineer?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/whiskerlabs/jobs/qa-automation-engineer",
+   "posted": "2026-12-05T19:42:04+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 29,
+   "first_seen": "2026-12-06T01:56:38+00:00"
+  },
+  {
+   "title": "Lead QA Engineer",
+   "company": "Aker Systems",
+   "location": "UK",
+   "url": "https://jobicy.com/jobs/167506-lead-qa-engineer",
+   "source": "Jobicy",
+   "id": "Jobicy:167506",
+   "posted": "2026-12-05T10:36:58+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 29,
+   "first_seen": "2026-12-06T01:56:38+00:00"
   },
   {
    "title": "Ubuntu Linux Kernel Test Engineer",
@@ -1246,17 +1298,17 @@
    "first_seen": "2026-11-08T00:02:04+00:00"
   },
   {
-   "title": "Senior QA",
-   "company": "Ryz Labs",
-   "location": "Argentina",
-   "url": "https://himalayas.app/companies/ryz-labs/jobs/senior-qa?utm_source=api",
+   "title": "Senior Test Automation Engineer (Java) (3-month contract)",
+   "company": "gravity9",
+   "location": "United Kingdom",
+   "url": "https://himalayas.app/companies/gravity9/jobs/senior-test-automation-engineer-java-3-month-contract?utm_source=api",
    "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/ryz-labs/jobs/senior-qa",
-   "posted": "2026-11-14T04:46:25+00:00",
+   "id": "Himalayas:https://himalayas.app/companies/gravity9/jobs/senior-test-automation-engineer-java-3-month-contract",
+   "posted": "2026-12-05T18:54:37+00:00",
    "group": "qa",
    "region": "remote",
-   "score": 27,
-   "first_seen": "2026-11-15T00:26:20+00:00"
+   "score": 26,
+   "first_seen": "2026-12-06T01:56:38+00:00"
   },
   {
    "title": "QA Automação Cypress/Playwright Sênior | [Remoto]",
@@ -1335,6 +1387,19 @@
    "region": "remote",
    "score": 26,
    "first_seen": "2026-11-13T01:32:07+00:00"
+  },
+  {
+   "title": "Senior QA Engineer",
+   "company": "Buckhill",
+   "location": "Croatia",
+   "url": "https://himalayas.app/companies/buckhill/jobs/senior-qa-engineer?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/buckhill/jobs/senior-qa-engineer",
+   "posted": "2026-12-05T21:59:12+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 25,
+   "first_seen": "2026-12-06T01:56:38+00:00"
   },
   {
    "title": "QA Engineer",
@@ -1675,19 +1740,6 @@
    "first_seen": "2026-11-17T03:15:20+00:00"
   },
   {
-   "title": "Senior QA Manager Automation & AI - Fully Remote",
-   "company": "SOFTGAMES",
-   "location": "Albania, Andorra, Austria, Belarus, Belgium, Bosnia and Herzegovina, Bulgaria, Croatia, Cyprus, Czechia, Denmark, Estonia, Faroe Islands, Finland, France, Germany, Gibraltar, Greece, Guernsey, Holy See (Vatican City State), Hungary, Iceland, Ireland, Isle of Man, Italy, Jersey, Kosovo, Latvia, Liechtenstein, Lithuania, Luxembourg, Malta, Moldova, Monaco, Montenegro, Netherlands, North Macedonia, Norway, Poland, Portugal, Romania, San Marino, Serbia, Slovakia, Slovenia, Spain, Svalbard and Jan Mayen, Sweden, Switzerland, Ukraine, United Kingdom, Åland Islands",
-   "url": "https://himalayas.app/companies/softgames/jobs/senior-qa-manager-automation-ai-fully-remote?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/softgames/jobs/senior-qa-manager-automation-ai-fully-remote",
-   "posted": "2026-11-14T07:22:29+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 23,
-   "first_seen": "2026-11-15T00:26:20+00:00"
-  },
-  {
    "title": "QA Tester Analyst Pleno - 100% Remoto",
    "company": "TO BRASIL",
    "location": "Brazil",
@@ -1738,6 +1790,32 @@
    "region": "remote",
    "score": 22,
    "first_seen": "2026-11-17T03:15:20+00:00"
+  },
+  {
+   "title": "QA Hibrido (Manual/Automation) SSR/SR",
+   "company": "Ecosistemas",
+   "location": "Argentina",
+   "url": "https://himalayas.app/companies/ecosistemas/jobs/qa-hibrido-manual-automation-ssr-sr?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/ecosistemas/jobs/qa-hibrido-manual-automation-ssr-sr",
+   "posted": "2026-12-05T22:15:01+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 21,
+   "first_seen": "2026-12-06T01:56:38+00:00"
+  },
+  {
+   "title": "QA Automação Pleno - Segmento Financeiro",
+   "company": "DB | CRESCER com propósito!",
+   "location": "Brazil",
+   "url": "https://himalayas.app/companies/db-crescer-com-proposito/jobs/qa-automacao-pleno-segmento-financeiro?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/db-crescer-com-proposito/jobs/qa-automacao-pleno-segmento-financeiro",
+   "posted": "2026-12-05T18:12:11+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 21,
+   "first_seen": "2026-12-06T01:56:38+00:00"
   },
   {
    "title": "SDET (AI-Assisted)",
@@ -1881,84 +1959,6 @@
    "region": "remote",
    "score": 21,
    "first_seen": "2026-11-19T02:05:00+00:00"
-  },
-  {
-   "title": "Data QA Engineer (Microsoft Fabric)",
-   "company": "Full Scale",
-   "location": "Philippines",
-   "url": "https://himalayas.app/companies/fullscale/jobs/data-qa-engineer-microsoft-fabric?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/fullscale/jobs/data-qa-engineer-microsoft-fabric",
-   "posted": "2026-11-18T11:08:01+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 21,
-   "first_seen": "2026-11-19T02:05:00+00:00"
-  },
-  {
-   "title": "Principal SDET",
-   "company": "Radiant",
-   "location": "United Kingdom - Remote",
-   "url": "https://www.arbeitnow.co.uk/jobs/companies/radiant/remote-principal-sdet-12063",
-   "source": "Arbeitnow",
-   "id": "Arbeitnow:remote-principal-sdet-12063",
-   "posted": "2026-11-17T21:40:29+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 21,
-   "first_seen": "2026-11-18T02:38:54+00:00"
-  },
-  {
-   "title": "Freelance QA Test Engineer – Manual & Automation",
-   "company": "Sword",
-   "location": "Albania, Andorra, Austria, Belarus, Belgium, Bosnia and Herzegovina, Bulgaria, Croatia, Cyprus, Czechia, Denmark, Estonia, Faroe Islands, Finland, France, Germany, Gibraltar, Greece, Guernsey, Holy See (Vatican City State), Hungary, Iceland, Ireland, Isle of Man, Italy, Jersey, Kosovo, Latvia, Liechtenstein, Lithuania, Luxembourg, Malta, Moldova, Monaco, Montenegro, Netherlands, North Macedonia, Norway, Poland, Portugal, Romania, San Marino, Serbia, Slovakia, Slovenia, Spain, Svalbard and Jan Mayen, Sweden, Switzerland, Ukraine, United Kingdom, Åland Islands",
-   "url": "https://himalayas.app/companies/sword/jobs/freelance-qa-test-engineer-manual-automation?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/sword/jobs/freelance-qa-test-engineer-manual-automation",
-   "posted": "2026-11-17T21:39:38+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 21,
-   "first_seen": "2026-11-18T02:38:54+00:00"
-  },
-  {
-   "title": "Web Automation Test Engineer",
-   "company": "Caylent",
-   "location": "Brazil",
-   "url": "https://jobicy.com/jobs/162439-web-automation-test-engineer-2",
-   "source": "Jobicy",
-   "id": "Jobicy:162439",
-   "posted": "2026-11-15T13:19:37+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 21,
-   "first_seen": "2026-11-16T00:26:07+00:00"
-  },
-  {
-   "title": "QA Automation Engineer",
-   "company": "Koniag Government Services",
-   "location": "United States",
-   "url": "https://himalayas.app/companies/koniag-government-services/jobs/qa-automation-engineer?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/koniag-government-services/jobs/qa-automation-engineer",
-   "posted": "2026-12-04T06:33:49+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 20,
-   "first_seen": "2026-12-05T02:42:40+00:00"
-  },
-  {
-   "title": "Quality Assurance Engineer -- Junior Product Manager | AI / Trucking",
-   "company": "Spotter Labs",
-   "location": "Remote (worldwide)",
-   "url": "https://himalayas.app/companies/spotter-labs/jobs/quality-assurance-engineer-junior-product-manager-ai-trucking-289037658?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/spotter-labs/jobs/quality-assurance-engineer-junior-product-manager-ai-trucking-289037658",
-   "posted": "2026-12-03T01:23:26+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 20,
-   "first_seen": "2026-12-05T02:42:40+00:00"
   }
  ]
 }
