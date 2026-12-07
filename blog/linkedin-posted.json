@@ -146,5 +146,9 @@
   "your-container-oomed-but-metrics-show-60-usage": {
     "date": "2026-12-06",
     "id": "urn:li:share:7535155473524801536"
+  },
+  "your-latency-slo-is-lying-use-burn-rate-alerts-instead": {
+    "date": "2026-12-07",
+    "id": "urn:li:share:7535521214367350784"
   }
 }
