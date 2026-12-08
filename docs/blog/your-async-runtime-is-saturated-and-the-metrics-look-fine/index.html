@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your async runtime is saturated and the metrics look fine — Pawan Sinha</title>
+  <meta name="description" content="Detect async runtime saturation: Node.js event-loop lag, blocking calls, Java virtual thread pinning.">
+  <meta property="og:title" content="Your async runtime is saturated and the metrics look fine — Pawan Sinha">
+  <meta property="og:description" content="Detect async runtime saturation: Node.js event-loop lag, blocking calls, Java virtual thread pinning.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://pawansinha.com.au/blog/your-async-runtime-is-saturated-and-the-metrics-look-fine/">
+  <meta property="og:image" content="https://pawansinha.com.au/blog/your-async-runtime-is-saturated-and-the-metrics-look-fine/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://pawansinha.com.au/blog/your-async-runtime-is-saturated-and-the-metrics-look-fine/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://pawansinha.com.au/blog/your-async-runtime-is-saturated-and-the-metrics-look-fine/">
+  <link rel="alternate" type="application/rss+xml" title="Pawan Sinha's blog" href="https://pawansinha.com.au/blog/feed.xml">
+  <meta name="theme-color" content="#2557d6">
+  <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/chat.css">
+  <style>
+    .blog-hero { padding: 64px 16px 24px; }
+    .blog-hero h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.12; margin: 0 0 14px; }
+    .post-meta { color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+    .post-list { display: flex; flex-direction: column; gap: 14px; padding: 8px 16px 64px; max-width: 800px; }
+    .post-card { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; text-decoration: none; color: var(--text); box-shadow: var(--shadow); }
+    .post-card:hover { border-color: var(--accent); }
+    .post-card h2 { font-size: 20px; margin: 6px 0 8px; line-height: 1.3; }
+    .post-card p { margin: 0 0 10px; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .article { max-width: 720px; padding: 0 16px 48px; font-size: 17px; line-height: 1.75; }
+    .article h2 { font-size: 24px; margin: 36px 0 10px; line-height: 1.3; }
+    .article h3 { font-size: 19px; margin: 28px 0 8px; }
+    .article p, .article ul, .article ol { margin: 0 0 16px; }
+    .article pre { background: var(--alt); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; overflow-x: auto; font: 500 13.5px/1.6 "JetBrains Mono", monospace; }
+    .article code { font: 500 14px "JetBrains Mono", monospace; background: var(--alt); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+    .article pre code { background: none; padding: 0; font-size: inherit; overflow-wrap: normal; }
+    .article blockquote { margin: 0 0 16px; padding: 10px 16px; border-left: 3px solid var(--accent-2); background: var(--alt); border-radius: 0 10px 10px 0; }
+    .article table { border-collapse: collapse; width: 100%; margin: 0 0 16px; font-size: 15px; display: block; overflow-x: auto; }
+    .article th, .article td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    .article th { background: var(--alt); }
+    .post-cta { max-width: 720px; margin: 0 16px 64px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+    .post-cta h2 { margin: 0 0 6px; font-size: 20px; }
+    .post-cta p { margin: 0 0 14px; color: var(--muted); }
+    .empty { color: var(--muted); }
+    .post-sub { max-width: 720px; margin: 0 16px; }
+    .post-sub .subscribe { margin: 0 0 64px; }
+    .blog-index-sub { max-width: 800px; padding: 0 16px; }
+    .blog-index-sub .subscribe { margin: 0 0 64px; }
+    @media (max-width: 600px) { .blog-hero { padding-top: 40px; } .article { font-size: 16px; } }
+  </style>
+  <!-- AdSense (content pages only) -->
+  <meta name="google-adsense-account" content="ca-pub-8128510632378263">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8128510632378263" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/"><span class="logo" aria-hidden="true"></span>Pawan Sinha</a>
+      <nav id="site-menu" aria-label="Main">
+        <a href="/#services">Services</a>
+        <a href="/#work">Work</a>
+        <a href="/tools/">Tools</a>
+        <a href="/learn/">Learn</a>
+        <a href="/blog/" aria-current="page">Blog</a>
+        <a href="/#contact" class="btn btn-small">Hire me</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><span></span></button>
+    </div>
+  </header>
+  <main class="wrap" style="padding: 0;">
+    <article>
+      <header class="blog-hero">
+        <p class="eyebrow"><a href="/blog/" style="text-decoration:none">← Blog</a></p>
+        <h1>Your async runtime is saturated and the metrics look fine</h1>
+        <div class="post-meta"><span>8 December 2026</span><span>7 min read</span><div class="tags"><span class="tag">Performance</span><span class="tag">Node.js</span><span class="tag">Java</span><span class="tag">Concurrency</span></div></div>
+      </header>
+      <div class="article">
+<p>Your load test shows 95th percentile latency at 45 ms and CPU at 60 percent. The dashboard is green. Then a minor traffic spike hits and p99 jumps to 12 seconds while CPU barely moves. The thread pool is not exhausted. The database is not locked. The async runtime itself is saturated and none of your standard metrics caught it.</p>
+<p>This pattern repeats across Node.js, Go, Java virtual threads and any runtime that multiplexes work onto a small number of carrier threads. The symptom is always the same: work arrives faster than the event loop or scheduler can dispatch it, but because the carriers are not blocked in the OS sense, utilisation metrics stay low. This article covers the three most common saturation modes, how to measure each one, and the fixes that actually move the needle.</p>
+<h2>Node.js event-loop lag</h2>
+<p>Event-loop lag is the time between a callback being ready to run and the moment the event loop actually invokes it. In a healthy process this is sub-millisecond. Under saturation it grows linearly with queue depth. The mechanism is simple: the single-threaded event loop processes one microtask queue and one macrotask queue per tick. If any callback runs for 50 ms, every other ready callback waits at least 50 ms.</p>
+<p>Node exposes this via <code>perf_hooks.monitorEventLoopDelay()</code>. The histogram it returns measures the delay in nanoseconds. A typical production check:</p>
+<pre><code class="language-js">const { monitorEventLoopDelay } = require('perf_hooks');
+const h = monitorEventLoopDelay({ resolution: 20 });
+h.enable();
+setInterval(() =&gt; {
+  const p99 = h.percentile(99);
+  console.log({ eventLoopLagP99Ms: p99 / 1e6 });
+  h.reset();
+}, 10_000);
+</code></pre>
+<p>If p99 exceeds 10 ms you are already in the danger zone. At 50 ms the runtime cannot sustain 200 requests per second per core even if each request does almost no work. The fix is never to add more cores to a single process. The fix is to move CPU-bound work out of the event loop entirely. Use worker threads for crypto, image processing, heavy JSON parsing or any synchronous loop that exceeds 1 ms. Keep the event loop free for I/O orchestration only.</p>
+<p>A common mistake is treating <code>setImmediate</code> or <code>process.nextTick</code> as a yield point that solves the problem. They only reorder work inside the same tick. The lag histogram will not improve. The only reliable pattern is offload.</p>
+<h2>Blocking calls on async runtimes</h2>
+<p>Go, .NET, Rust async and Java virtual threads all share a failure mode: a blocking system call or library call parks a carrier thread. The runtime cannot schedule other tasks onto that carrier. If enough carriers park, the global run queue backs up and latency spikes. Throughput stays high because the parked threads are not counted as idle by the OS scheduler.</p>
+<p>In Go the classic example is a CGO call or a DNS lookup that bypasses the net poller. In .NET it is <code>Task.Run</code> wrapping synchronous file I/O or a legacy ADO.NET call. In Rust it is a blocking <code>std::fs::read</code> inside an <code>async</code> function. The detection pattern is the same across runtimes: measure the scheduler queue depth or the time a task spends in the runnable state before execution.</p>
+<p>Go exposes this via <code>runtime/metrics</code> with <code>/sched/goroutines:goroutines</code> and <code>/sched/latencies:latencies</code>. A p99 scheduler latency above 1 ms under load means carriers are parking. The fix is to wrap every blocking call in a dedicated thread pool (<code>runtime.LockOSThread</code> is not the answer) or use the runtime's async equivalent. For file I/O use <code>io_uring</code> on Linux 5.1+ or the platform async API. For legacy libraries run them in a separate process and communicate over a local socket.</p>
+<p>Java virtual threads introduce a new variant of this problem called pinning.</p>
+<h2>Java virtual thread pinning in JDK 21</h2>
+<p>A virtual thread is pinned when it cannot be unmounted from its carrier thread. While pinned, the carrier is unavailable for other virtual threads. Pinning happens in two cases: inside a <code>synchronized</code> block or method, and inside a native frame (JNI call). The JVM does not currently support asynchronous unmounting in these regions.</p>
+<p>Pinning is not a bug. It is a correctness guarantee. The problem is that many libraries still use <code>synchronized</code> internally. A single pinned virtual thread blocks its carrier. If you run 10,000 virtual threads on 200 carriers and 50 of them hit a synchronized library method, you lose 25 percent of your scheduling capacity instantly.</p>
+<p>Detection uses JFR. Enable the <code>jdk.VirtualThreadPinned</code> event:</p>
+<pre><code class="language-bash">java -XX:StartFlightRecording=name=pinning,settings=profile,
+event=jdk.VirtualThreadPinned,duration=60s -jar app.jar
+</code></pre>
+<p>Then analyse with <code>jfr print --events jdk.VirtualThreadPinned recording.jfr</code>. Look at the <code>duration</code> field. A pinned event lasting 50 ms means the carrier was stuck for 50 ms. Multiply by the event count per second to get the fraction of carrier time lost.</p>
+<p>Worked example: 200 carriers, 100 pinned events per second averaging 20 ms each. Total pinned time per second = 100 * 0.02 = 2 seconds. Carrier capacity per second = 200 seconds. Lost capacity = 2 / 200 = 1 percent. That is acceptable. If the same workload produces 2,000 pinned events per second at 20 ms, lost capacity = 40 / 200 = 20 percent. Latency will climb non-linearly because the remaining carriers absorb the queue.</p>
+<p>The fix is to replace <code>synchronized</code> with <code>java.util.concurrent.locks.ReentrantLock</code> or <code>StampedLock</code> in your code. For third-party libraries you have three options: upgrade to a version that uses <code>Lock</code>, run the library call in a platform thread via <code>Executors.newThreadPerTaskExecutor(Thread.ofPlatform().factory())</code>, or accept the pinning and size your carrier pool larger using <code>-Djdk.virtualThreadScheduler.parallelism=400</code>. The last option is a band-aid. It increases memory footprint and does not solve the root cause.</p>
+<p>Native frames are harder. If a JNI library blocks, the virtual thread pins for the entire JNI call. The only fix is to move that JNI call to a platform thread or rewrite the native code to be non-blocking.</p>
+<h2>Cross-cutting detection checklist</h2>
+<p>Use this checklist in every load test before you declare a release ready.</p>
+<table>
+<thead>
+<tr>
+<th>Runtime</th>
+<th>Metric to watch</th>
+<th>Threshold</th>
+<th>Action if exceeded</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Node.js</td>
+<td><code>perf_hooks</code> event-loop lag p99</td>
+<td>&gt; 10 ms</td>
+<td>Offload CPU work to worker threads</td>
+</tr>
+<tr>
+<td>Go</td>
+<td><code>/sched/latencies</code> p99</td>
+<td>&gt; 1 ms</td>
+<td>Replace blocking calls with async equivalents</td>
+</tr>
+<tr>
+<td>.NET</td>
+<td><code>ThreadPool.QueueLength</code> or <code>ThreadPool.GetAvailableThreads</code></td>
+<td>queue growing</td>
+<td>Use <code>Task.Run</code> only for CPU work, never for blocking I/O</td>
+</tr>
+<tr>
+<td>Java 21+</td>
+<td>JFR <code>jdk.VirtualThreadPinned</code> total pinned time per second</td>
+<td>&gt; 5 % of carrier capacity</td>
+<td>Replace <code>synchronized</code> with <code>Lock</code>, isolate JNI calls</td>
+</tr>
+</tbody>
+</table>
+<p>Run each check for at least 5 minutes at 80 percent of target throughput. Short bursts hide saturation because the run queue drains during think time.</p>
+<h2>Why standard metrics miss this</h2>
+<p>CPU utilisation measures time the OS scheduler spends running your threads. A parked carrier thread is not running but it is not idle either. It is in a wait state that the OS does not attribute to your process. Thread pool size metrics show configured maximum not active saturation. Queue depth metrics often measure the application queue not the runtime scheduler queue. The only reliable signal is the runtime's own scheduler latency or event-loop lag histogram.</p>
+<p>Coordinated omission makes this worse. If your load generator pauses while waiting for a response, it stops sending new requests. The runtime queue drains. The next burst arrives into an empty queue and the lag histogram looks clean. Use a load generator that maintains constant arrival rate independent of response time. k6 with <code>open</code> model or <code>wrk2</code> with <code>--rate</code> does this correctly.</p>
+<h2>The pattern that always works</h2>
+<p>Saturation in async runtimes is a queueing theory problem. Little's Law applies: average queue length = arrival rate * average wait time. When wait time grows, queue length grows. When queue length grows, memory pressure grows. When memory pressure grows, GC pauses grow. The cascade ends in a metastable failure where the system spends all its time managing queues instead of doing work.</p>
+<p>The universal fix is backpressure at the edge. Reject or shed load before it enters the runtime queue. In Node.js use <code>http.Server.maxConnections</code> or a middleware that returns 503 when event-loop lag exceeds a threshold. In Go use a semaphore at the handler entry. In Java use a <code>Semaphore</code> or <code>Resilience4j</code> bulkhead around the virtual thread executor. The threshold is the lag value where p99 latency crosses your SLO. Measure that threshold in a staged load test, then hard-code it in production.</p>
+<p>Async runtimes give you massive concurrency with low memory. They do not give you immunity from saturation. They only move the saturation point from thread exhaustion to scheduler latency. Measure the scheduler. Fix the blockers. Enforce backpressure. The dashboard will stay green for the right reasons.</p>
+      </div>
+    </article>
+    <aside class="post-cta">
+      <h2>Need this done on your project?</h2>
+      <p>I help teams with testing, automation and performance engineering. Tell me what you're working on.</p>
+      <a class="btn btn-small" href="/#contact">Get in touch</a>
+      <a class="btn btn-ghost btn-small" href="/tools/">Performance calculators</a>
+    </aside>
+    <aside class="post-sub">
+      <form class="subscribe" data-endpoint="https://script.google.com/macros/s/AKfycbzvFENGzJ59oV9fx3Vc6CFzkjVpv5uFCx3Ob4zp_gfw0tNCXCI8TQYwJ9zQfkHQrARF/exec" hidden novalidate>
+        <div class="sub-text">
+          <h2>One performance deep dive a week</h2>
+          <p>Every Sunday: the week's posts and new calculators in one short email. Unsubscribe any time.</p>
+        </div>
+        <div class="sub-row">
+          <input type="email" name="email" required maxlength="200" placeholder="you@company.com" aria-label="Email address" autocomplete="email">
+          <button class="btn" type="submit">Subscribe</button>
+        </div>
+        <label class="hp" aria-hidden="true">Leave this empty<input name="company_site" tabindex="-1" autocomplete="off"></label>
+        <p class="sub-status" role="status" aria-live="polite"></p>
+      </form>
+    </aside>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Your async runtime is saturated and the metrics look fine", "description": "Detect async runtime saturation: Node.js event-loop lag, blocking calls, Java virtual thread pinning.", "datePublished": "2026-12-08", "url": "https://pawansinha.com.au/blog/your-async-runtime-is-saturated-and-the-metrics-look-fine/", "author": {"@type": "Person", "name": "Pawan Sinha", "url": "https://pawansinha.com.au/"}}</script>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="/"><span class="logo" aria-hidden="true"></span>Pawan Sinha</a>
+        <p>Software testing and performance engineering for teams that can't afford to ship bugs. Melbourne, Australia. Remote, hybrid or on-site.</p>
+        <p><a href="mailto:hello@pawansinha.com.au">hello@pawansinha.com.au</a> · <a href="https://www.linkedin.com/in/pawan-sinha-b5a356b6/" target="_blank" rel="noopener">LinkedIn</a></p>
+      </div>
+      <div>
+        <h2>Work with me</h2>
+        <a href="/#services">Services</a>
+        <a href="/#engage">Engagements</a>
+        <a href="/#work">Case studies</a>
+        <a href="/peak-readiness/">Peak-readiness load test</a>
+        <a href="/performance-testing-australia/">Performance testing in Australia</a>
+        <a href="/#contact">Book a free call</a>
+        <a href="/hire/">For recruiters</a>
+      </div>
+      <div>
+        <h2>Free resources</h2>
+        <a href="/interview-prep/">Interview prep</a>
+        <a href="/guides/">Guides</a>
+        <a href="/tools/">Calculators</a>
+        <a href="/interview-prep/practice/">Interview practice</a>
+        <a href="/course/k6/">k6 email course</a>
+        <a href="/peak-readiness/quiz/">Peak-readiness quiz</a>
+        <a href="/jobs/">Testing jobs</a>
+        <a href="/blog/">Blog</a>
+        <a href="/blog/feed.xml">RSS feed</a>
+      </div>
+      <div>
+        <h2>Built by me</h2>
+        <a href="/#projects">Projects</a>
+        <a href="/projects/deal-finder/">Melbourne Deal Finder</a>
+        <a href="/portfolio-template/">Portfolio Website Template</a>
+        <a href="/perf-advisor/">Perf Advisor</a>
+        <a href="/interview-prep/guide/">Interview Guide</a>
+        <a href="/templates/">Test templates</a>
+        <a href="/shop/">Shop</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© 2026 Pawan Sinha · Performance Testing Consultant</p>
+      <p><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · ABN 43 627 514 346</p>
+    </div>
+  </footer>
+  <script src="/chat.js" data-mode="services" data-endpoint="https://script.google.com/macros/s/AKfycbzvFENGzJ59oV9fx3Vc6CFzkjVpv5uFCx3Ob4zp_gfw0tNCXCI8TQYwJ9zQfkHQrARF/exec" data-booking-url="https://calendly.com/pawansinha4u/30min" defer></script>
+  <script src="/subscribe.js" defer></script>
+  <script src="/glow.js" defer></script>
+  <script src="/menu.js" defer></script>
+</body>
+</html>
