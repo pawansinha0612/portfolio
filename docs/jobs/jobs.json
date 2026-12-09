@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T06:55:13+00:00",
+ "updated": "2026-12-09T05:11:01+00:00",
  "count": 150,
  "sources": {
   "himalayas": "ok",
@@ -100,6 +100,19 @@
    "region": "remote",
    "score": 64,
    "first_seen": "2026-12-02T16:27:39+00:00"
+  },
+  {
+   "title": "Oracle Utilities QA & Performance Engineer (C2M / CC&B / MDM) - Remote Work Type",
+   "company": "Directio Sp. z o.o.",
+   "location": "Philippines",
+   "url": "https://himalayas.app/companies/directio-sp-z-o-o/jobs/oracle-utilities-qa-performance-engineer-c2m-cc-b-mdm-remote-work-type?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/directio-sp-z-o-o/jobs/oracle-utilities-qa-performance-engineer-c2m-cc-b-mdm-remote-work-type",
+   "posted": "2026-12-08T17:09:54+00:00",
+   "group": "perf",
+   "region": "remote",
+   "score": 63,
+   "first_seen": "2026-12-09T05:11:01+00:00"
   },
   {
    "title": "Mobile Performance Test Engineer",
@@ -713,6 +726,19 @@
    "first_seen": "2026-11-18T02:38:54+00:00"
   },
   {
+   "title": "Principal QA Engineer/ QA Manager",
+   "company": "BTSE",
+   "location": "Hong Kong, Malaysia",
+   "url": "https://jobicy.com/jobs/168121-principal-qa-engineer-qa-manager",
+   "source": "Jobicy",
+   "id": "Jobicy:168121",
+   "posted": "2026-12-08T18:57:59+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 32,
+   "first_seen": "2026-12-09T05:11:01+00:00"
+  },
+  {
    "title": "Software Development Engineer in Test",
    "company": "Cority",
    "location": "Canada",
@@ -802,19 +828,6 @@
    "region": "remote",
    "score": 32,
    "first_seen": "2026-11-01T11:46:54+00:00"
-  },
-  {
-   "title": "Principal QA Engineer/ QA Manager",
-   "company": "BTSE",
-   "location": "Afghanistan, Armenia, Azerbaijan, Bahrain, Bangladesh, Bhutan, Brunei Darussalam, Cambodia, China, Georgia, Hong Kong, India, Indonesia, Iran, Iraq, Israel, Japan, Jordan, Kazakhstan, Kuwait, Kyrgyzstan, Lao People's Democratic Republic, Lebanon, Macao, Malaysia, Maldives, Mongolia, Myanmar, Nepal, Oman, Pakistan, Palestine, State of, Philippines, Qatar, Russian Federation, Saudi Arabia, Singapore, South Korea, Sri Lanka, Syrian Arab Republic, Taiwan, Tajikistan, Thailand, Timor-Leste, Turkey, Turkmenistan, United Arab Emirates, Uzbekistan, Vietnam, Yemen",
-   "url": "https://himalayas.app/companies/btse/jobs/principal-qa-engineer-qa-manager?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/btse/jobs/principal-qa-engineer-qa-manager",
-   "posted": "2026-11-19T16:54:35+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 32,
-   "first_seen": "2026-11-06T01:10:45+00:00"
   },
   {
    "title": "Associate QA Consultant, Amazon Connect / Contact Center QA",
@@ -1077,19 +1090,6 @@
    "first_seen": "2026-11-19T02:05:00+00:00"
   },
   {
-   "title": "System Performance Engineer",
-   "company": "Aim Solutions",
-   "location": "Headquarter",
-   "url": "https://www.arbeitnow.nl/jobs/companies/aim-solutions/system-performance-engineer-eindhoven-465958",
-   "source": "Arbeitnow",
-   "id": "Arbeitnow:system-performance-engineer-eindhoven-465958",
-   "posted": "2026-11-18T00:40:31+00:00",
-   "group": "perf",
-   "region": "onsite",
-   "score": 30,
-   "first_seen": "2026-11-18T02:38:54+00:00"
-  },
-  {
    "title": "Test Automation Engineer",
    "company": "Halvik",
    "location": "United States",
@@ -1348,19 +1348,6 @@
    "region": "remote",
    "score": 28,
    "first_seen": "2026-11-20T01:55:34+00:00"
-  },
-  {
-   "title": "Senior QA Engineer",
-   "company": "99brightminds",
-   "location": "Jordan",
-   "url": "https://himalayas.app/companies/99brightminds/jobs/senior-qa-engineer?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/99brightminds/jobs/senior-qa-engineer",
-   "posted": "2026-11-18T05:00:16+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 28,
-   "first_seen": "2026-11-19T02:05:00+00:00"
   },
   {
    "title": "1207 - QA Automation",
@@ -1959,6 +1946,19 @@
    "region": "remote",
    "score": 22,
    "first_seen": "2026-12-07T02:07:30+00:00"
+  },
+  {
+   "title": "QA Tester Analyst Pleno - 100% Remoto",
+   "company": "TO BRASIL",
+   "location": "Brazil",
+   "url": "https://himalayas.app/companies/to-brasil/jobs/qa-tester-analyst-pleno-100-remoto?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/to-brasil/jobs/qa-tester-analyst-pleno-100-remoto",
+   "posted": "2026-12-03T10:49:32+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 22,
+   "first_seen": "2026-12-09T05:11:01+00:00"
   }
  ]
 }
