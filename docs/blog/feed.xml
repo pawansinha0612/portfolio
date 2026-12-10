@@ -8,6 +8,13 @@
     <description>Deep dives on performance engineering, load testing and capacity planning.</description>
     <language>en-au</language>
     <item>
+      <title>Your 5 percent speedup is probably noise</title>
+      <link>https://pawansinha.com.au/blog/your-5-percent-speedup-is-probably-noise/</link>
+      <guid>https://pawansinha.com.au/blog/your-5-percent-speedup-is-probably-noise/</guid>
+      <pubDate>Thu, 10 Dec 2026 08:00:00 +1100</pubDate>
+      <description>Run-to-run variance swallows small gains. Use confidence intervals, Mann-Whitney U and A/A tests to prove a change is real before you ship it.</description>
+    </item>
+    <item>
       <title>Cloud migration: baseline first or you&#x27;re guessing</title>
       <link>https://pawansinha.com.au/blog/cloud-migration-baseline-first-or-you-re-guessing/</link>
       <guid>https://pawansinha.com.au/blog/cloud-migration-baseline-first-or-you-re-guessing/</guid>
@@ -209,13 +216,6 @@
       <guid>https://pawansinha.com.au/blog/your-hpa-decided-in-15-seconds-capacity-took-three-minutes/</guid>
       <pubDate>Wed, 11 Nov 2026 08:00:00 +1100</pubDate>
       <description>Scale-out lag is rarely the HPA&#x27;s maths. It is metric delay, scale-up policies, node provisioning and pod start time stacked together. What the stabilisation window really does, how to size the backlog a ramp creates, and how to test it with an arrival-rate load test.</description>
-    </item>
-    <item>
-      <title>The load tool you picked by habit can&#x27;t test gRPC</title>
-      <link>https://pawansinha.com.au/blog/the-load-tool-you-picked-by-habit-cant-test-grpc/</link>
-      <guid>https://pawansinha.com.au/blog/the-load-tool-you-picked-by-habit-cant-test-grpc/</guid>
-      <pubDate>Tue, 10 Nov 2026 08:00:00 +1100</pubDate>
-      <description>Most teams pick a load tool by habit and find its limits mid-project. A fair comparison of k6, JMeter, Gatling, Locust and LoadRunner on the constraints that actually block you: protocol, workload model, language, scale-out cost and result fidelity.</description>
     </item>
   </channel>
 </rss>

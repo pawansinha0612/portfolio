@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your 5 percent speedup is probably noise — Pawan Sinha</title>
+  <meta name="description" content="Statistically sound performance comparisons: confidence intervals, Mann-Whitney U, A/A tests, detecting real speedups.">
+  <meta property="og:title" content="Your 5 percent speedup is probably noise — Pawan Sinha">
+  <meta property="og:description" content="Statistically sound performance comparisons: confidence intervals, Mann-Whitney U, A/A tests, detecting real speedups.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://pawansinha.com.au/blog/your-5-percent-speedup-is-probably-noise/">
+  <meta property="og:image" content="https://pawansinha.com.au/blog/your-5-percent-speedup-is-probably-noise/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://pawansinha.com.au/blog/your-5-percent-speedup-is-probably-noise/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://pawansinha.com.au/blog/your-5-percent-speedup-is-probably-noise/">
+  <link rel="alternate" type="application/rss+xml" title="Pawan Sinha's blog" href="https://pawansinha.com.au/blog/feed.xml">
+  <meta name="theme-color" content="#2557d6">
+  <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/chat.css">
+  <style>
+    .blog-hero { padding: 64px 16px 24px; }
+    .blog-hero h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.12; margin: 0 0 14px; }
+    .post-meta { color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+    .post-list { display: flex; flex-direction: column; gap: 14px; padding: 8px 16px 64px; max-width: 800px; }
+    .post-card { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; text-decoration: none; color: var(--text); box-shadow: var(--shadow); }
+    .post-card:hover { border-color: var(--accent); }
+    .post-card h2 { font-size: 20px; margin: 6px 0 8px; line-height: 1.3; }
+    .post-card p { margin: 0 0 10px; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .article { max-width: 720px; padding: 0 16px 48px; font-size: 17px; line-height: 1.75; }
+    .article h2 { font-size: 24px; margin: 36px 0 10px; line-height: 1.3; }
+    .article h3 { font-size: 19px; margin: 28px 0 8px; }
+    .article p, .article ul, .article ol { margin: 0 0 16px; }
+    .article pre { background: var(--alt); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; overflow-x: auto; font: 500 13.5px/1.6 "JetBrains Mono", monospace; }
+    .article code { font: 500 14px "JetBrains Mono", monospace; background: var(--alt); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+    .article pre code { background: none; padding: 0; font-size: inherit; overflow-wrap: normal; }
+    .article blockquote { margin: 0 0 16px; padding: 10px 16px; border-left: 3px solid var(--accent-2); background: var(--alt); border-radius: 0 10px 10px 0; }
+    .article table { border-collapse: collapse; width: 100%; margin: 0 0 16px; font-size: 15px; display: block; overflow-x: auto; }
+    .article th, .article td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    .article th { background: var(--alt); }
+    .post-cta { max-width: 720px; margin: 0 16px 64px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+    .post-cta h2 { margin: 0 0 6px; font-size: 20px; }
+    .post-cta p { margin: 0 0 14px; color: var(--muted); }
+    .empty { color: var(--muted); }
+    .post-sub { max-width: 720px; margin: 0 16px; }
+    .post-sub .subscribe { margin: 0 0 64px; }
+    .blog-index-sub { max-width: 800px; padding: 0 16px; }
+    .blog-index-sub .subscribe { margin: 0 0 64px; }
+    @media (max-width: 600px) { .blog-hero { padding-top: 40px; } .article { font-size: 16px; } }
+  </style>
+  <!-- AdSense (content pages only) -->
+  <meta name="google-adsense-account" content="ca-pub-8128510632378263">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8128510632378263" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/"><span class="logo" aria-hidden="true"></span>Pawan Sinha</a>
+      <nav id="site-menu" aria-label="Main">
+        <a href="/#services">Services</a>
+        <a href="/#work">Work</a>
+        <a href="/tools/">Tools</a>
+        <a href="/learn/">Learn</a>
+        <a href="/blog/" aria-current="page">Blog</a>
+        <a href="/#contact" class="btn btn-small">Hire me</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><span></span></button>
+    </div>
+  </header>
+  <main class="wrap" style="padding: 0;">
+    <article>
+      <header class="blog-hero">
+        <p class="eyebrow"><a href="/blog/" style="text-decoration:none">← Blog</a></p>
+        <h1>Your 5 percent speedup is probably noise</h1>
+        <div class="post-meta"><span>10 December 2026</span><span>6 min read</span><div class="tags"><span class="tag">Performance</span><span class="tag">Statistics</span><span class="tag">k6</span><span class="tag">Benchmarking</span></div></div>
+      </header>
+      <div class="article">
+<p>Your load test says the new query plan is 5 percent faster. You merge the PR. Next week the same test shows a 3 percent regression. The code did not change. The infrastructure did not change. The difference is run-to-run noise and you shipped a phantom improvement.</p>
+<p>Run-to-run noise comes from CPU frequency scaling, cache warmup, GC pauses, network jitter, hypervisor steal time and a dozen other sources. A single benchmark run is a sample of one. Treating the mean of one run as truth is the same mistake as measuring one user's latency and calling it the p99. You need a distribution of runs and a statistical test that respects the shape of that distribution.</p>
+<h2>How much noise is normal</h2>
+<p>Run the same workload ten times on a quiet box. Collect the median latency of each run. You will see a spread. A typical spread for a stable HTTP service on dedicated hardware is 2 to 4 percent coefficient of variation. On shared cloud instances it can hit 8 to 12 percent. If your claimed speedup sits inside that spread you have not measured a change. You have measured noise.</p>
+<p>Coefficient of variation (CV) is the standard deviation divided by the mean expressed as a percentage. For example ten runs with medians in milliseconds of 102, 98, 105, 100, 99, 101, 103, 97, 104, 100 give a mean of 100.9 and a standard deviation of 2.7. CV equals 2.7 divided by 100.9 times 100 equals 2.7 percent. A 5 percent speedup is only 1.85 standard deviations away. That is not significant at the 95 percent level.</p>
+<h2>Confidence intervals for the median</h2>
+<p>The median is robust to outliers. The mean is not. Use the median. To build a confidence interval for the median without assuming a distribution use the bootstrap. Resample your run-level medians with replacement ten thousand times. Take the 2.5th and 97.5th percentiles of the bootstrap medians. That is your 95 percent confidence interval.</p>
+<p>In k6 you can export the per-run summary and bootstrap in Python:</p>
+<pre><code class="language-python">import numpy as np
+medians = [102, 98, 105, 100, 99, 101, 103, 97, 104, 100]  # ms
+boot = np.random.choice(medians, size=(10000, len(medians)), replace=True)
+boot_medians = np.median(boot, axis=1)
+ci_low, ci_high = np.percentile(boot_medians, [2.5, 97.5])
+print(f&quot;95% CI for median: [{ci_low:.1f}, {ci_high:.1f}] ms&quot;)
+</code></pre>
+<p>If the confidence intervals of the old and new version overlap you cannot claim a difference. Overlap does not automatically mean no difference but it means the evidence is weak. A rule of thumb: if the intervals overlap by more than 25 percent of their average width treat the result as inconclusive.</p>
+<h2>Why t-test fails on latency data</h2>
+<p>Latency distributions are right skewed. They have a hard lower bound at zero and a long tail. The t-test assumes normality of the sampling distribution of the mean. With ten runs the central limit theorem does not save you. The sample mean is pulled by the tail. The t-test will give you a p-value that looks significant when the median has not moved.</p>
+<p>Mann-Whitney U (also called Wilcoxon rank-sum) tests whether one distribution is stochastically greater than the other. It makes no normality assumption. It works on the raw request-level latencies or on the run-level medians. Use the run-level medians to avoid pseudoreplication. Pseudoreplication is treating ten thousand requests from one run as ten thousand independent samples. They are not. The run is the experimental unit.</p>
+<pre><code class="language-python">from scipy.stats import mannwhitneyu
+old = [102, 98, 105, 100, 99, 101, 103, 97, 104, 100]
+new = [95, 93, 97, 94, 96, 92, 98, 94, 96, 95]
+stat, p = mannwhitneyu(new, old, alternative='less')
+print(f&quot;U={stat}, p={p:.4f}&quot;)
+</code></pre>
+<p>The alternative 'less' tests if new is stochastically smaller than old. A p-value below 0.05 means the probability of seeing this separation by chance is under 5 percent. In the example above p is 0.0002. The speedup is real.</p>
+<p>If you only have five runs per side the test has low power. Power is the probability of detecting a real effect. With five runs per side and a CV of 3 percent you need roughly a 7 percent median shift to reach 80 percent power. Run more iterations or accept a higher false negative rate.</p>
+<h2>A/A tests calibrate your noise floor</h2>
+<p>Before you run an A/B test run an A/A test. Deploy the same build to two identical environments. Run the same workload against both. Compare them with Mann-Whitney U. The p-value should be uniformly distributed between 0 and 1. If you see p-values clustered near zero your test harness has a systematic bias. Maybe one environment gets warmer caches. Maybe the load generator pins to different CPU sockets. Find the bias before you test a real change.</p>
+<p>Run at least twenty A/A pairs. Plot the p-values. They should look flat. If they do not, fix the harness. Common fixes: pin CPU affinity, disable turbo boost, warm caches with a pre-run, use dedicated instances, randomise which environment gets the first run.</p>
+<h2>Decision checklist</h2>
+<ul>
+<li>[ ] Collect at least ten run-level medians per variant. Twenty is better.</li>
+<li>[ ] Compute coefficient of variation. If CV &gt; 5 percent investigate noise sources before comparing.</li>
+<li>[ ] Bootstrap 95 percent confidence intervals for the median. If intervals overlap by more than 25 percent of average width stop. The change is not proven.</li>
+<li>[ ] Run Mann-Whitney U on run-level medians with alternative='less' (or 'greater'). Require p &lt; 0.05.</li>
+<li>[ ] Run an A/A test with the same harness. Verify p-values are uniform. If not, fix the harness and repeat.</li>
+<li>[ ] Report the median shift, the confidence intervals, the U statistic and the p-value. Do not report only the p-value.</li>
+</ul>
+<h2>Worked example</h2>
+<p>Imagine a payment API. Old version medians over fifteen runs: 112, 108, 115, 110, 109, 111, 113, 107, 114, 110, 108, 112, 109, 111, 110. New version medians over fifteen runs: 105, 102, 107, 103, 104, 106, 104, 101, 105, 103, 102, 104, 103, 104, 103.</p>
+<p>Old mean median = 110.1 ms. New mean median = 103.5 ms. Shift = 6.6 ms which is 6.0 percent.</p>
+<p>Old CV = 2.1 percent. New CV = 1.8 percent. Both low. Good.</p>
+<p>Bootstrap 95 percent CI for old: [108.7, 111.5]. For new: [102.3, 104.7]. No overlap. Strong evidence.</p>
+<p>Mann-Whitney U: U = 0, p &lt; 0.0001. The new version is stochastically faster.</p>
+<p>A/A test with twenty pairs gives p-values spread evenly. Harness is clean.</p>
+<p>Conclusion: the 6 percent speedup is real. Ship it.</p>
+<p>Now imagine the new version medians were 108, 106, 109, 107, 107, 108, 107, 105, 108, 107, 106, 107, 106, 107, 107. Mean median = 107.0. Shift = 3.1 ms which is 2.8 percent.</p>
+<p>Bootstrap CI for new: [105.8, 108.2]. Overlaps old CI [108.7, 111.5] by a small amount. Overlap width is about 0.4 ms. Average CI width is about 2.8 ms. Overlap is 14 percent of average width. Borderline.</p>
+<p>Mann-Whitney U: U = 38, p = 0.048. Just under 0.05.</p>
+<p>Do not ship. The evidence is thin. Run thirty runs per side. If the p-value drops below 0.01 and the CIs separate then ship. If not, the change is not worth the risk.</p>
+<h2>What to avoid</h2>
+<p>Do not compare single runs. Do not compare means without checking skew. Do not use t-test on request-level data. Do not treat p-value as a probability that the change is good. Do not skip the A/A test. Do not announce a win until the checklist passes.</p>
+<p>Statistical rigour is not academic ceremony. It is the difference between shipping a real optimisation and chasing ghosts. The next time a dashboard shows a 5 percent win ask for the confidence interval. If they cannot produce it the win does not exist.</p>
+      </div>
+    </article>
+    <aside class="post-cta">
+      <h2>Need this done on your project?</h2>
+      <p>I help teams with testing, automation and performance engineering. Tell me what you're working on.</p>
+      <a class="btn btn-small" href="/#contact">Get in touch</a>
+      <a class="btn btn-ghost btn-small" href="/tools/">Performance calculators</a>
+    </aside>
+    <aside class="post-sub">
+      <form class="subscribe" data-endpoint="https://script.google.com/macros/s/AKfycbzvFENGzJ59oV9fx3Vc6CFzkjVpv5uFCx3Ob4zp_gfw0tNCXCI8TQYwJ9zQfkHQrARF/exec" hidden novalidate>
+        <div class="sub-text">
+          <h2>One performance deep dive a week</h2>
+          <p>Every Sunday: the week's posts and new calculators in one short email. Unsubscribe any time.</p>
+        </div>
+        <div class="sub-row">
+          <input type="email" name="email" required maxlength="200" placeholder="you@company.com" aria-label="Email address" autocomplete="email">
+          <button class="btn" type="submit">Subscribe</button>
+        </div>
+        <label class="hp" aria-hidden="true">Leave this empty<input name="company_site" tabindex="-1" autocomplete="off"></label>
+        <p class="sub-status" role="status" aria-live="polite"></p>
+      </form>
+    </aside>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Your 5 percent speedup is probably noise", "description": "Statistically sound performance comparisons: confidence intervals, Mann-Whitney U, A/A tests, detecting real speedups.", "datePublished": "2026-12-10", "url": "https://pawansinha.com.au/blog/your-5-percent-speedup-is-probably-noise/", "author": {"@type": "Person", "name": "Pawan Sinha", "url": "https://pawansinha.com.au/"}}</script>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="/"><span class="logo" aria-hidden="true"></span>Pawan Sinha</a>
+        <p>Software testing and performance engineering for teams that can't afford to ship bugs. Melbourne, Australia. Remote, hybrid or on-site.</p>
+        <p><a href="mailto:hello@pawansinha.com.au">hello@pawansinha.com.au</a> · <a href="https://www.linkedin.com/in/pawan-sinha-b5a356b6/" target="_blank" rel="noopener">LinkedIn</a></p>
+      </div>
+      <div>
+        <h2>Work with me</h2>
+        <a href="/#services">Services</a>
+        <a href="/#engage">Engagements</a>
+        <a href="/#work">Case studies</a>
+        <a href="/peak-readiness/">Peak-readiness load test</a>
+        <a href="/performance-testing-australia/">Performance testing in Australia</a>
+        <a href="/#contact">Book a free call</a>
+        <a href="/hire/">For recruiters</a>
+      </div>
+      <div>
+        <h2>Free resources</h2>
+        <a href="/interview-prep/">Interview prep</a>
+        <a href="/guides/">Guides</a>
+        <a href="/tools/">Calculators</a>
+        <a href="/interview-prep/practice/">Interview practice</a>
+        <a href="/course/k6/">k6 email course</a>
+        <a href="/peak-readiness/quiz/">Peak-readiness quiz</a>
+        <a href="/jobs/">Testing jobs</a>
+        <a href="/blog/">Blog</a>
+        <a href="/blog/feed.xml">RSS feed</a>
+      </div>
+      <div>
+        <h2>Built by me</h2>
+        <a href="/#projects">Projects</a>
+        <a href="/projects/deal-finder/">Melbourne Deal Finder</a>
+        <a href="/portfolio-template/">Portfolio Website Template</a>
+        <a href="/perf-advisor/">Perf Advisor</a>
+        <a href="/interview-prep/guide/">Interview Guide</a>
+        <a href="/templates/">Test templates</a>
+        <a href="/shop/">Shop</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© 2026 Pawan Sinha · Performance Testing Consultant</p>
+      <p><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · ABN 43 627 514 346</p>
+    </div>
+  </footer>
+  <script src="/chat.js" data-mode="services" data-endpoint="https://script.google.com/macros/s/AKfycbzvFENGzJ59oV9fx3Vc6CFzkjVpv5uFCx3Ob4zp_gfw0tNCXCI8TQYwJ9zQfkHQrARF/exec" data-booking-url="https://calendly.com/pawansinha4u/30min" defer></script>
+  <script src="/subscribe.js" defer></script>
+  <script src="/glow.js" defer></script>
+  <script src="/menu.js" defer></script>
+</body>
+</html>
