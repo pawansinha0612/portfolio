@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T05:11:01+00:00",
+ "updated": "2026-12-10T09:04:50+00:00",
  "count": 150,
  "sources": {
   "himalayas": "ok",
@@ -10,6 +10,19 @@
   "weworkremotely": "ok"
  },
  "jobs": [
+  {
+   "title": "Automation Engineer QA",
+   "company": "Trideca",
+   "location": "Australia",
+   "url": "https://himalayas.app/companies/trideca/jobs/automation-engineer-qa?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/trideca/jobs/automation-engineer-qa",
+   "posted": "2026-12-09T09:31:00+00:00",
+   "group": "qa",
+   "region": "australia",
+   "score": 35,
+   "first_seen": "2026-12-10T09:04:50+00:00"
+  },
   {
    "title": "Senior QA Engineer (Rust/Java), Margin",
    "company": "Binance",
@@ -336,17 +349,17 @@
    "first_seen": "2026-11-10T02:59:38+00:00"
   },
   {
-   "title": "QA Analista de Pruebas de Rendimiento-Ecuador",
-   "company": "Initium Software",
-   "location": "Ecuador, United States",
-   "url": "https://himalayas.app/companies/initium-software/jobs/qa-analista-de-pruebas-de-rendimiento-ecuador?utm_source=api",
+   "title": "Senior QA Engineer",
+   "company": "fastn, Inc.",
+   "location": "Pakistan",
+   "url": "https://himalayas.app/companies/fastn-inc/jobs/senior-qa-engineer-5808204326?utm_source=api",
    "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/initium-software/jobs/qa-analista-de-pruebas-de-rendimiento-ecuador",
-   "posted": "2026-11-19T05:24:55+00:00",
-   "group": "perf",
+   "id": "Himalayas:https://himalayas.app/companies/fastn-inc/jobs/senior-qa-engineer-5808204326",
+   "posted": "2026-12-10T02:29:25+00:00",
+   "group": "qa",
    "region": "remote",
-   "score": 38,
-   "first_seen": "2026-11-20T01:55:34+00:00"
+   "score": 37,
+   "first_seen": "2026-12-10T09:04:50+00:00"
   },
   {
    "title": "ChatGPT Performance Engineer",
@@ -583,6 +596,19 @@
    "first_seen": "2026-11-22T00:43:37+00:00"
   },
   {
+   "title": "Quality Assurance Engineer - Automation",
+   "company": "SpinQuest",
+   "location": "United States",
+   "url": "https://himalayas.app/companies/spinquest/jobs/quality-assurance-engineer-automation?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/spinquest/jobs/quality-assurance-engineer-automation",
+   "posted": "2026-12-09T22:36:03+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 33,
+   "first_seen": "2026-12-10T09:04:50+00:00"
+  },
+  {
    "title": "Senior QA Automation Engineer (Playwright)",
    "company": "Vigil",
    "location": "Brazil",
@@ -724,6 +750,19 @@
    "region": "remote",
    "score": 33,
    "first_seen": "2026-11-18T02:38:54+00:00"
+  },
+  {
+   "title": "QA Lead - Data Integration & ETL - English Required - LATAM",
+   "company": "DaCodes",
+   "location": "Anguilla, Antigua and Barbuda, Argentina, Aruba, Bahamas, Barbados, Belize, Bermuda, Bolivia, Bonaire, Sint Eustatius and Saba, Brazil, Cayman Islands, Chile, Colombia, Costa Rica, Cuba, Dominica, Dominican Republic, Ecuador, El Salvador, Falkland Islands (Malvinas), Grenada, Guatemala, Guyana, Haiti, Honduras, Jamaica, Mexico, Montserrat, Nicaragua, Panama, Paraguay, Peru, Puerto Rico, Saint Kitts and Nevis, Saint Lucia, Saint Vincent and the Grenadines, South Georgia and the South Sandwich Islands, Suriname, Trinidad and Tobago, Turks and Caicos Islands, Uruguay, Venezuela, Virgin Islands, British, Virgin Islands, U.S.",
+   "url": "https://himalayas.app/companies/dacodes/jobs/qa-lead-data-integration-etl-english-required-latam?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/dacodes/jobs/qa-lead-data-integration-etl-english-required-latam",
+   "posted": "2026-12-09T18:40:50+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 32,
+   "first_seen": "2026-12-10T09:04:50+00:00"
   },
   {
    "title": "Principal QA Engineer/ QA Manager",
@@ -869,6 +908,19 @@
    "first_seen": "2026-11-14T01:05:49+00:00"
   },
   {
+   "title": "💻 QA Automation Engineer | SaaS | B2B | AI | (Remote📍Spain based with Flexible H",
+   "company": "Zepo Intelligence, S.L.",
+   "location": "Spain",
+   "url": "https://himalayas.app/companies/zepo-intelligence-s-l/jobs/qa-automation-engineer-saas-b2b-ai-remote-spain-based-with-flexible-h?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/zepo-intelligence-s-l/jobs/qa-automation-engineer-saas-b2b-ai-remote-spain-based-with-flexible-h",
+   "posted": "2026-12-10T05:15:01+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 31,
+   "first_seen": "2026-12-10T09:04:50+00:00"
+  },
+  {
    "title": "Digital Google Performance Analyst",
    "company": "AMS PSR",
    "location": "United Kingdom",
@@ -986,6 +1038,19 @@
    "first_seen": "2026-11-20T01:55:34+00:00"
   },
   {
+   "title": "(Senior) Business Performance Analyst (all genders)",
+   "company": "Foodji GmbH",
+   "location": "München, Bayern, Deutschland",
+   "url": "https://www.arbeitnow.com/jobs/companies/foodji-gmbh/senior-business-performance-analyst-all-genders-munchen-25135",
+   "source": "Arbeitnow",
+   "id": "Arbeitnow:senior-business-performance-analyst-all-genders-munchen-25135",
+   "posted": "2026-12-10T00:31:27+00:00",
+   "group": "perf",
+   "region": "onsite",
+   "score": 30,
+   "first_seen": "2026-12-10T09:04:50+00:00"
+  },
+  {
    "title": "Senior Test Engineer (m/w/d) für Brandenburg, Braunschweig, Berlin",
    "company": "HyPlus Technology GmbH",
    "location": "Berlin, Berlin, Germany",
@@ -1025,19 +1090,6 @@
    "first_seen": "2026-12-07T02:07:30+00:00"
   },
   {
-   "title": "(Senior) Business Performance Analyst (all genders)",
-   "company": "Foodji GmbH",
-   "location": "München, Bayern, Deutschland",
-   "url": "https://www.arbeitnow.com/jobs/companies/foodji-gmbh/senior-business-performance-analyst-all-genders-munchen-450194",
-   "source": "Arbeitnow",
-   "id": "Arbeitnow:senior-business-performance-analyst-all-genders-munchen-450194",
-   "posted": "2026-12-05T15:31:12+00:00",
-   "group": "perf",
-   "region": "onsite",
-   "score": 30,
-   "first_seen": "2026-12-06T01:56:38+00:00"
-  },
-  {
    "title": "Quantitative Ex-ante & Ex-post Risk and Performance Analyst Asset Management",
    "company": "coni+partner AG",
    "location": "Zürich",
@@ -1062,32 +1114,6 @@
    "region": "remote",
    "score": 30,
    "first_seen": "2026-11-07T00:26:40+00:00"
-  },
-  {
-   "title": "Performance Engineer (all genders)",
-   "company": "ACCURE",
-   "location": "Estonia, Germany, Netherlands, Spain, United Kingdom",
-   "url": "https://himalayas.app/companies/accure/jobs/performance-engineer-all-genders?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/accure/jobs/performance-engineer-all-genders",
-   "posted": "2026-11-18T18:00:59+00:00",
-   "group": "perf",
-   "region": "remote",
-   "score": 30,
-   "first_seen": "2026-11-19T02:05:00+00:00"
-  },
-  {
-   "title": "Staff Performance Engineer, JavaScript Engine (SpiderMonkey)",
-   "company": "Mozilla",
-   "location": "Sweden",
-   "url": "https://himalayas.app/companies/mozilla/jobs/staff-performance-engineer-javascript-engine-spidermonkey-1728758648?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/mozilla/jobs/staff-performance-engineer-javascript-engine-spidermonkey-1728758648",
-   "posted": "2026-11-18T15:08:29+00:00",
-   "group": "perf",
-   "region": "remote",
-   "score": 30,
-   "first_seen": "2026-11-19T02:05:00+00:00"
   },
   {
    "title": "Test Automation Engineer",
@@ -1337,19 +1363,6 @@
    "first_seen": "2026-11-20T01:55:34+00:00"
   },
   {
-   "title": "Senior Software Development Engineer in Test (SDET)",
-   "company": "Flex",
-   "location": "Anywhere",
-   "url": "https://jobicy.com/jobs/155928-senior-software-development-engineer-in-test-sdet-2",
-   "source": "Jobicy",
-   "id": "Jobicy:155928",
-   "posted": "2026-11-19T03:35:04+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 28,
-   "first_seen": "2026-11-20T01:55:34+00:00"
-  },
-  {
    "title": "1207 - QA Automation",
    "company": "GoFasti",
    "location": "LATAM",
@@ -1426,6 +1439,19 @@
    "region": "remote",
    "score": 27,
    "first_seen": "2026-11-08T00:02:04+00:00"
+  },
+  {
+   "title": "QA Automation Engineer",
+   "company": "Altia",
+   "location": "Spain",
+   "url": "https://himalayas.app/companies/altia/jobs/qa-automation-engineer?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/altia/jobs/qa-automation-engineer",
+   "posted": "2026-12-09T23:53:29+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 26,
+   "first_seen": "2026-12-10T09:04:50+00:00"
   },
   {
    "title": "Quality Assurance Engineer (Enterprise Solutions)",
@@ -1543,6 +1569,32 @@
    "region": "remote",
    "score": 26,
    "first_seen": "2026-11-13T01:32:07+00:00"
+  },
+  {
+   "title": "QA Engineer con IA Generativa y Cloud",
+   "company": "Experience IT",
+   "location": "Spain",
+   "url": "https://himalayas.app/companies/experience-it/jobs/qa-engineer-con-ia-generativa-y-cloud?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/experience-it/jobs/qa-engineer-con-ia-generativa-y-cloud",
+   "posted": "2026-12-10T06:00:35+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 25,
+   "first_seen": "2026-12-10T09:04:50+00:00"
+  },
+  {
+   "title": "Quality Assurance Engineer (Forward Deployed / Agentic AI) US/CAN REMOTE",
+   "company": "Sutherland",
+   "location": "Canada, United States",
+   "url": "https://himalayas.app/companies/sutherland/jobs/quality-assurance-engineer-forward-deployed-agentic-ai-us-can-remote?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/sutherland/jobs/quality-assurance-engineer-forward-deployed-agentic-ai-us-can-remote",
+   "posted": "2026-12-09T14:23:58+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 25,
+   "first_seen": "2026-12-10T09:04:50+00:00"
   },
   {
    "title": "Quality Assurance Engineer",
@@ -1818,6 +1870,19 @@
    "first_seen": "2026-11-19T02:05:00+00:00"
   },
   {
+   "title": "SDET II",
+   "company": "Netomi",
+   "location": "India",
+   "url": "https://himalayas.app/companies/netomi/jobs/sdet-ii?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/netomi/jobs/sdet-ii",
+   "posted": "2026-12-10T01:02:44+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 23,
+   "first_seen": "2026-12-10T09:04:50+00:00"
+  },
+  {
    "title": "SENIOR QA AUTOMATION ENGINEER | MOBILE",
    "company": "FUSION CONSULTORIA",
    "location": "Brazil",
@@ -1894,71 +1959,6 @@
    "region": "remote",
    "score": 23,
    "first_seen": "2026-11-13T01:32:07+00:00"
-  },
-  {
-   "title": "SDET / QA Automation",
-   "company": "Switch Software",
-   "location": "Uruguay",
-   "url": "https://himalayas.app/companies/switch-software/jobs/sdet-qa-automation?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/switch-software/jobs/sdet-qa-automation",
-   "posted": "2026-11-19T16:42:00+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 23,
-   "first_seen": "2026-11-15T00:26:20+00:00"
-  },
-  {
-   "title": "Sr. Staff SDET, Customer Engineering",
-   "company": "hims & hers",
-   "location": "USA",
-   "url": "https://jobicy.com/jobs/159347-sr-staff-sdet-customer-engineering",
-   "source": "Jobicy",
-   "id": "Jobicy:159347",
-   "posted": "2026-12-07T04:03:59+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 22,
-   "first_seen": "2026-12-08T06:55:13+00:00"
-  },
-  {
-   "title": "Test Lead",
-   "company": "Hunter Strategy",
-   "location": "United States",
-   "url": "https://himalayas.app/companies/hunter-strategy/jobs/test-lead?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/hunter-strategy/jobs/test-lead",
-   "posted": "2026-12-06T23:56:07+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 22,
-   "first_seen": "2026-12-07T02:07:30+00:00"
-  },
-  {
-   "title": "Principal Test Engineer",
-   "company": "VertiGIS Group",
-   "location": "Homeoffice (remote)",
-   "url": "https://www.arbeitnow.co.uk/jobs/companies/vertigis-group/remote-principal-test-engineer-cambridge-399523",
-   "source": "Arbeitnow",
-   "id": "Arbeitnow:remote-principal-test-engineer-cambridge-399523",
-   "posted": "2026-12-06T15:31:12+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 22,
-   "first_seen": "2026-12-07T02:07:30+00:00"
-  },
-  {
-   "title": "QA Tester Analyst Pleno - 100% Remoto",
-   "company": "TO BRASIL",
-   "location": "Brazil",
-   "url": "https://himalayas.app/companies/to-brasil/jobs/qa-tester-analyst-pleno-100-remoto?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/to-brasil/jobs/qa-tester-analyst-pleno-100-remoto",
-   "posted": "2026-12-03T10:49:32+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 22,
-   "first_seen": "2026-12-09T05:11:01+00:00"
   }
  ]
 }
