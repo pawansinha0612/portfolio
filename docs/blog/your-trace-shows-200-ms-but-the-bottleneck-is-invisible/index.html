@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your trace shows 200 ms but the bottleneck is invisible — Pawan Sinha</title>
+  <meta name="description" content="Distributed tracing bottleneck analysis: critical path, self time, sampling trade-offs for performance engineers">
+  <meta property="og:title" content="Your trace shows 200 ms but the bottleneck is invisible — Pawan Sinha">
+  <meta property="og:description" content="Distributed tracing bottleneck analysis: critical path, self time, sampling trade-offs for performance engineers">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://pawansinha.com.au/blog/your-trace-shows-200-ms-but-the-bottleneck-is-invisible/">
+  <meta property="og:image" content="https://pawansinha.com.au/blog/your-trace-shows-200-ms-but-the-bottleneck-is-invisible/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://pawansinha.com.au/blog/your-trace-shows-200-ms-but-the-bottleneck-is-invisible/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://pawansinha.com.au/blog/your-trace-shows-200-ms-but-the-bottleneck-is-invisible/">
+  <link rel="alternate" type="application/rss+xml" title="Pawan Sinha's blog" href="https://pawansinha.com.au/blog/feed.xml">
+  <meta name="theme-color" content="#2557d6">
+  <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/chat.css">
+  <style>
+    .blog-hero { padding: 64px 16px 24px; }
+    .blog-hero h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.12; margin: 0 0 14px; }
+    .post-meta { color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+    .post-list { display: flex; flex-direction: column; gap: 14px; padding: 8px 16px 64px; max-width: 800px; }
+    .post-card { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; text-decoration: none; color: var(--text); box-shadow: var(--shadow); }
+    .post-card:hover { border-color: var(--accent); }
+    .post-card h2 { font-size: 20px; margin: 6px 0 8px; line-height: 1.3; }
+    .post-card p { margin: 0 0 10px; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .article { max-width: 720px; padding: 0 16px 48px; font-size: 17px; line-height: 1.75; }
+    .article h2 { font-size: 24px; margin: 36px 0 10px; line-height: 1.3; }
+    .article h3 { font-size: 19px; margin: 28px 0 8px; }
+    .article p, .article ul, .article ol { margin: 0 0 16px; }
+    .article pre { background: var(--alt); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; overflow-x: auto; font: 500 13.5px/1.6 "JetBrains Mono", monospace; }
+    .article code { font: 500 14px "JetBrains Mono", monospace; background: var(--alt); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+    .article pre code { background: none; padding: 0; font-size: inherit; overflow-wrap: normal; }
+    .article blockquote { margin: 0 0 16px; padding: 10px 16px; border-left: 3px solid var(--accent-2); background: var(--alt); border-radius: 0 10px 10px 0; }
+    .article table { border-collapse: collapse; width: 100%; margin: 0 0 16px; font-size: 15px; display: block; overflow-x: auto; }
+    .article th, .article td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    .article th { background: var(--alt); }
+    .post-cta { max-width: 720px; margin: 0 16px 64px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+    .post-cta h2 { margin: 0 0 6px; font-size: 20px; }
+    .post-cta p { margin: 0 0 14px; color: var(--muted); }
+    .empty { color: var(--muted); }
+    .post-sub { max-width: 720px; margin: 0 16px; }
+    .post-sub .subscribe { margin: 0 0 64px; }
+    .blog-index-sub { max-width: 800px; padding: 0 16px; }
+    .blog-index-sub .subscribe { margin: 0 0 64px; }
+    @media (max-width: 600px) { .blog-hero { padding-top: 40px; } .article { font-size: 16px; } }
+  </style>
+  <!-- AdSense (content pages only) -->
+  <meta name="google-adsense-account" content="ca-pub-8128510632378263">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8128510632378263" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/"><span class="logo" aria-hidden="true"></span>Pawan Sinha</a>
+      <nav id="site-menu" aria-label="Main">
+        <a href="/#services">Services</a>
+        <a href="/#work">Work</a>
+        <a href="/tools/">Tools</a>
+        <a href="/learn/">Learn</a>
+        <a href="/blog/" aria-current="page">Blog</a>
+        <a href="/#contact" class="btn btn-small">Hire me</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><span></span></button>
+    </div>
+  </header>
+  <main class="wrap" style="padding: 0;">
+    <article>
+      <header class="blog-hero">
+        <p class="eyebrow"><a href="/blog/" style="text-decoration:none">← Blog</a></p>
+        <h1>Your trace shows 200 ms but the bottleneck is invisible</h1>
+        <div class="post-meta"><span>11 December 2026</span><span>6 min read</span><div class="tags"><span class="tag">Performance</span><span class="tag">Observability</span><span class="tag">Distributed Tracing</span></div></div>
+      </header>
+      <div class="article">
+<p>Your load test reports p99 latency of 200 ms. The trace shows a chain of spans adding up to 180 ms. You optimise the slowest span. The p99 barely moves. The real bottleneck was 50 ms of lock contention inside a span that reported 30 ms total. Span duration measures wall time. Critical path measures the longest dependent chain. Self time measures what the span itself did, minus children. They are not the same thing.</p>
+<h2>Critical path is not the longest span</h2>
+<p>A trace is a directed acyclic graph of spans. Each span has a start time, end time, and parent reference. The critical path is the path through that graph with the largest sum of <strong>self time</strong>. Self time is span duration minus the sum of child span durations. If a parent starts at 0 ms, ends at 100 ms, and has two children that run sequentially from 10-40 ms and 40-80 ms, the parent self time is 20 ms (0-10 and 80-100). The critical path might run through one child, not the parent.</p>
+<p>Most UIs highlight the longest span by wall duration. That span often contains mostly waiting for children. The actual bottleneck is the span with the highest self time on the critical path. In a fan-out pattern where a parent fires ten parallel children, the parent wall duration equals the slowest child. Its self time is near zero. Optimising the parent does nothing. You must find the slowest child on the critical path.</p>
+<p><strong>Worked example</strong>. Imagine a request:
+- Span A (root): 0-200 ms
+  - Span B: 10-80 ms (self 70 ms)
+  - Span C: 80-180 ms (self 100 ms)
+  - Span D: 10-180 ms (self 0 ms, two children)
+    - Span D1: 10-100 ms (self 90 ms)
+    - Span D2: 100-180 ms (self 80 ms)</p>
+<p>Wall durations: A=200, B=70, C=100, D=170, D1=90, D2=80. Longest wall span is A. Critical path is A→C (self 200 ms) or A→D→D1 (self 190 ms). The bottleneck is C at 100 ms self time. Optimising B or D1 helps less.</p>
+<h2>Self time requires accurate child accounting</h2>
+<p>Self time = span duration - Σ child durations. This assumes children are non-overlapping and fully contained. In reality children overlap (parallelism), span clocks drift (NTP skew), and instrumentation misses spans (uninstrumented libraries). Overlapping children make self time negative if you naively subtract. The correct formula uses the union of child intervals:</p>
+<pre><code>self_time = span_duration - measure(union_of_child_intervals)
+</code></pre>
+<p>OpenTelemetry SDKs do not compute this for you. The collector can, via the <code>spanmetrics</code> processor or a custom processor that builds the interval union. Jaeger and Zipkin UIs show wall duration only. Tempo with TraceQL can compute self time at query time:</p>
+<pre><code class="language-traceql">{ span.self_time &gt; 50ms }
+</code></pre>
+<p>But TraceQL self_time is experimental and assumes no clock skew. If your services run on different VMs without PTP or chrony with sub-millisecond accuracy, child intervals can appear outside parent boundaries. The union measure then exceeds span duration. Clamp at zero and flag the trace for clock investigation.</p>
+<h2>Head sampling discards the critical path</h2>
+<p>Head sampling decides at the trace start whether to record. A 1 % head sampler keeps 1 % of traces uniformly. The critical path of a slow request is no more likely to be sampled than a fast request. If your p99 is 1 in 100 requests, a 1 % head sampler captures roughly 1 in 10,000 p99 traces. You will not see the bottleneck.</p>
+<p>Tail sampling decides after the trace completes, based on latency, errors, or attributes. You can keep 100 % of traces over 500 ms, 10 % of traces with errors, and 0.1 % of the rest. The collector buffers spans in memory or Redis until the trace ends or a timeout fires. This adds infrastructure cost and latency to the sampling decision, but it guarantees you see the slow requests.</p>
+<p><strong>Trade-off table</strong></p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Head sampling</th>
+<th>Tail sampling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Infrastructure</td>
+<td>Low (decision at SDK)</td>
+<td>High (buffer, state, timeout)</td>
+</tr>
+<tr>
+<td>Latency impact</td>
+<td>Near zero</td>
+<td>Small (buffer flush)</td>
+</tr>
+<tr>
+<td>p99 visibility</td>
+<td>Poor (probabilistic)</td>
+<td>Excellent (deterministic)</td>
+</tr>
+<tr>
+<td>Error visibility</td>
+<td>Good (if error attribute set early)</td>
+<td>Excellent</td>
+</tr>
+<tr>
+<td>Cost at scale</td>
+<td>Linear with traffic</td>
+<td>Sub-linear (keeps only interesting)</td>
+</tr>
+<tr>
+<td>Clock skew tolerance</td>
+<td>High (no join needed)</td>
+<td>Low (must assemble full trace)</td>
+</tr>
+</tbody>
+</table>
+<p>For performance work, tail sampling is mandatory. Head sampling is for cost control on high-volume, low-value traffic. Run both: head sample at 0.1 % for baseline, tail sample at 100 % for latency &gt; p90 threshold. The OpenTelemetry Collector <code>tailsampling</code> processor supports composite policies:</p>
+<pre><code class="language-yaml">processors:
+  tailsampling:
+    decision_wait: 30s
+    num_traces: 50000
+    expected_new_traces_per_sec: 10000
+    policy:
+      - name: slow-traces
+        type: latency
+        latency:
+          threshold_ms: 500
+      - name: error-traces
+        type: status_code
+        status_code:
+          status_codes: [ERROR]
+      - name: baseline
+        type: probabilistic
+        probabilistic:
+          sampling_percentage: 0.1
+</code></pre>
+<p>Adjust <code>decision_wait</code> to your 99th percentile trace duration. Too short and you drop slow traces before they complete. Too long and memory balloons.</p>
+<h2>Coordinated omission in trace data</h2>
+<p>Coordinated omission (Gil Tene) applies to tracing too. If your sampler drops traces when the system is overloaded, the remaining traces show a healthier system. Tail sampling with a fixed buffer drops new traces when the buffer fills. Under load, the buffer fills with slow traces, and new fast traces are dropped. The sampled set skews slow. The fix is priority sampling: assign each trace a priority (inverse of latency, or error &gt; slow &gt; normal) and drop lowest priority when full. The collector <code>tailsampling</code> processor does not yet support priority drop. You need a custom processor or a downstream system like Grafana Tempo's <code>traces-generator</code> with priority queue.</p>
+<h2>Detecting the bottleneck from traces</h2>
+<ol>
+<li><strong>Query for high self time</strong>: <code>traceql { span.self_time &gt; 100ms }</code> in Tempo. In Jaeger, use the spanmetrics Prometheus export: <code>histogram_quantile(0.99, sum by (le, operation) (rate(span_self_time_bucket[5m])))</code>.</li>
+<li><strong>Find critical path programmatically</strong>: Export traces to Parquet, load into DuckDB or ClickHouse, run a recursive CTE that computes self time and critical path per trace. The query is ~50 lines. Run it nightly.</li>
+<li><strong>Correlate with off-CPU time</strong>: If self time is high but CPU is low, the span is blocked (lock, I/O, GC safepoint). Attach eBPF profiles (PySpy, async-profiler) to the same service. Match by trace ID via OpenTelemetry <code>profiling</code> signal (experimental).</li>
+<li><strong>Check for missing spans</strong>: If parent self time is suspiciously high and children don't account for it, you have an instrumentation gap. Common culprits: database drivers without context propagation, thread pool executors, async frameworks that lose context.</li>
+</ol>
+<h2>Checklist for your next trace review</h2>
+<ul>
+<li>[ ] Compute self time for every span on the critical path, not wall duration.</li>
+<li>[ ] Verify clock sync across services (max offset &lt; 1 ms).</li>
+<li>[ ] Confirm tail sampling keeps 100 % of p99 traces.</li>
+<li>[ ] Ensure buffer size and decision_wait cover your p99 trace duration.</li>
+<li>[ ] Export spanmetrics with self_time buckets to Prometheus.</li>
+<li>[ ] Join traces with continuous profiling data for off-CPU analysis.</li>
+<li>[ ] Audit instrumentation coverage: every RPC, DB call, queue publish, lock acquire.</li>
+</ul>
+<h2>The maths behind the visibility</h2>
+<p>Little's Law: L = λW. In tracing, λ is trace arrival rate, W is trace duration, L is concurrent traces in the tail sampler buffer. If λ = 10,000 traces/s and p99 W = 30 s, L = 300,000 traces. At 2 KB per span × 10 spans = 20 KB/trace, that's 6 GB RAM. Provision accordingly. If you cannot, lower the latency threshold or increase <code>decision_wait</code> and accept some late drops.</p>
+<p>Gunther's Universal Scalability Law reminds us that contention (σ) and coherency (κ) grow with concurrency. The critical path self time is where σ lives. Span wall duration hides it behind parallelism. Self time exposes it.</p>
+<p>Stop looking at the longest span. Start measuring self time on the critical path with tail sampling that actually keeps the slow requests.</p>
+      </div>
+    </article>
+    <aside class="post-cta">
+      <h2>Need this done on your project?</h2>
+      <p>I help teams with testing, automation and performance engineering. Tell me what you're working on.</p>
+      <a class="btn btn-small" href="/#contact">Get in touch</a>
+      <a class="btn btn-ghost btn-small" href="/tools/">Performance calculators</a>
+    </aside>
+    <aside class="post-sub">
+      <form class="subscribe" data-endpoint="https://script.google.com/macros/s/AKfycbzvFENGzJ59oV9fx3Vc6CFzkjVpv5uFCx3Ob4zp_gfw0tNCXCI8TQYwJ9zQfkHQrARF/exec" hidden novalidate>
+        <div class="sub-text">
+          <h2>One performance deep dive a week</h2>
+          <p>Every Sunday: the week's posts and new calculators in one short email. Unsubscribe any time.</p>
+        </div>
+        <div class="sub-row">
+          <input type="email" name="email" required maxlength="200" placeholder="you@company.com" aria-label="Email address" autocomplete="email">
+          <button class="btn" type="submit">Subscribe</button>
+        </div>
+        <label class="hp" aria-hidden="true">Leave this empty<input name="company_site" tabindex="-1" autocomplete="off"></label>
+        <p class="sub-status" role="status" aria-live="polite"></p>
+      </form>
+    </aside>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Your trace shows 200 ms but the bottleneck is invisible", "description": "Distributed tracing bottleneck analysis: critical path, self time, sampling trade-offs for performance engineers", "datePublished": "2026-12-11", "url": "https://pawansinha.com.au/blog/your-trace-shows-200-ms-but-the-bottleneck-is-invisible/", "author": {"@type": "Person", "name": "Pawan Sinha", "url": "https://pawansinha.com.au/"}}</script>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="/"><span class="logo" aria-hidden="true"></span>Pawan Sinha</a>
+        <p>Software testing and performance engineering for teams that can't afford to ship bugs. Melbourne, Australia. Remote, hybrid or on-site.</p>
+        <p><a href="mailto:hello@pawansinha.com.au">hello@pawansinha.com.au</a> · <a href="https://www.linkedin.com/in/pawan-sinha-b5a356b6/" target="_blank" rel="noopener">LinkedIn</a></p>
+      </div>
+      <div>
+        <h2>Work with me</h2>
+        <a href="/#services">Services</a>
+        <a href="/#engage">Engagements</a>
+        <a href="/#work">Case studies</a>
+        <a href="/peak-readiness/">Peak-readiness load test</a>
+        <a href="/performance-testing-australia/">Performance testing in Australia</a>
+        <a href="/#contact">Book a free call</a>
+        <a href="/hire/">For recruiters</a>
+      </div>
+      <div>
+        <h2>Free resources</h2>
+        <a href="/interview-prep/">Interview prep</a>
+        <a href="/guides/">Guides</a>
+        <a href="/tools/">Calculators</a>
+        <a href="/interview-prep/practice/">Interview practice</a>
+        <a href="/course/k6/">k6 email course</a>
+        <a href="/peak-readiness/quiz/">Peak-readiness quiz</a>
+        <a href="/jobs/">Testing jobs</a>
+        <a href="/blog/">Blog</a>
+        <a href="/blog/feed.xml">RSS feed</a>
+      </div>
+      <div>
+        <h2>Built by me</h2>
+        <a href="/#projects">Projects</a>
+        <a href="/projects/deal-finder/">Melbourne Deal Finder</a>
+        <a href="/portfolio-template/">Portfolio Website Template</a>
+        <a href="/perf-advisor/">Perf Advisor</a>
+        <a href="/interview-prep/guide/">Interview Guide</a>
+        <a href="/templates/">Test templates</a>
+        <a href="/shop/">Shop</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© 2026 Pawan Sinha · Performance Testing Consultant</p>
+      <p><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · ABN 43 627 514 346</p>
+    </div>
+  </footer>
+  <script src="/chat.js" data-mode="services" data-endpoint="https://script.google.com/macros/s/AKfycbzvFENGzJ59oV9fx3Vc6CFzkjVpv5uFCx3Ob4zp_gfw0tNCXCI8TQYwJ9zQfkHQrARF/exec" data-booking-url="https://calendly.com/pawansinha4u/30min" defer></script>
+  <script src="/subscribe.js" defer></script>
+  <script src="/glow.js" defer></script>
+  <script src="/menu.js" defer></script>
+</body>
+</html>
