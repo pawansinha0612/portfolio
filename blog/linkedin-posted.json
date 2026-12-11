@@ -162,5 +162,9 @@
   "your-5-percent-speedup-is-probably-noise": {
     "date": "2026-12-10",
     "id": "urn:li:share:7536713568235327488"
+  },
+  "your-trace-shows-200-ms-but-the-bottleneck-is-invisible": {
+    "date": "2026-12-11",
+    "id": "urn:li:share:7537095955884429312"
   }
 }
