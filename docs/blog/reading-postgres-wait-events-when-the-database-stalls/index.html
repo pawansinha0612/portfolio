@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reading Postgres wait events when the database stalls — Pawan Sinha</title>
+  <meta name="description" content="Decode Postgres wait events to find bottlenecks under load using pg_stat_activity and pg_stat_statements.">
+  <meta property="og:title" content="Reading Postgres wait events when the database stalls — Pawan Sinha">
+  <meta property="og:description" content="Decode Postgres wait events to find bottlenecks under load using pg_stat_activity and pg_stat_statements.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://pawansinha.com.au/blog/reading-postgres-wait-events-when-the-database-stalls/">
+  <meta property="og:image" content="https://pawansinha.com.au/blog/reading-postgres-wait-events-when-the-database-stalls/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://pawansinha.com.au/blog/reading-postgres-wait-events-when-the-database-stalls/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://pawansinha.com.au/blog/reading-postgres-wait-events-when-the-database-stalls/">
+  <link rel="alternate" type="application/rss+xml" title="Pawan Sinha's blog" href="https://pawansinha.com.au/blog/feed.xml">
+  <meta name="theme-color" content="#2557d6">
+  <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/chat.css">
+  <style>
+    .blog-hero { padding: 64px 16px 24px; }
+    .blog-hero h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.12; margin: 0 0 14px; }
+    .post-meta { color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+    .post-list { display: flex; flex-direction: column; gap: 14px; padding: 8px 16px 64px; max-width: 800px; }
+    .post-card { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; text-decoration: none; color: var(--text); box-shadow: var(--shadow); }
+    .post-card:hover { border-color: var(--accent); }
+    .post-card h2 { font-size: 20px; margin: 6px 0 8px; line-height: 1.3; }
+    .post-card p { margin: 0 0 10px; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .article { max-width: 720px; padding: 0 16px 48px; font-size: 17px; line-height: 1.75; }
+    .article h2 { font-size: 24px; margin: 36px 0 10px; line-height: 1.3; }
+    .article h3 { font-size: 19px; margin: 28px 0 8px; }
+    .article p, .article ul, .article ol { margin: 0 0 16px; }
+    .article pre { background: var(--alt); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; overflow-x: auto; font: 500 13.5px/1.6 "JetBrains Mono", monospace; }
+    .article code { font: 500 14px "JetBrains Mono", monospace; background: var(--alt); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+    .article pre code { background: none; padding: 0; font-size: inherit; overflow-wrap: normal; }
+    .article blockquote { margin: 0 0 16px; padding: 10px 16px; border-left: 3px solid var(--accent-2); background: var(--alt); border-radius: 0 10px 10px 0; }
+    .article table { border-collapse: collapse; width: 100%; margin: 0 0 16px; font-size: 15px; display: block; overflow-x: auto; }
+    .article th, .article td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    .article th { background: var(--alt); }
+    .post-cta { max-width: 720px; margin: 0 16px 64px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+    .post-cta h2 { margin: 0 0 6px; font-size: 20px; }
+    .post-cta p { margin: 0 0 14px; color: var(--muted); }
+    .empty { color: var(--muted); }
+    .post-sub { max-width: 720px; margin: 0 16px; }
+    .post-sub .subscribe { margin: 0 0 64px; }
+    .blog-index-sub { max-width: 800px; padding: 0 16px; }
+    .blog-index-sub .subscribe { margin: 0 0 64px; }
+    @media (max-width: 600px) { .blog-hero { padding-top: 40px; } .article { font-size: 16px; } }
+  </style>
+  <!-- AdSense (content pages only) -->
+  <meta name="google-adsense-account" content="ca-pub-8128510632378263">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8128510632378263" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/"><span class="logo" aria-hidden="true"></span>Pawan Sinha</a>
+      <nav id="site-menu" aria-label="Main">
+        <a href="/#services">Services</a>
+        <a href="/#work">Work</a>
+        <a href="/tools/">Tools</a>
+        <a href="/learn/">Learn</a>
+        <a href="/blog/" aria-current="page">Blog</a>
+        <a href="/#contact" class="btn btn-small">Hire me</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><span></span></button>
+    </div>
+  </header>
+  <main class="wrap" style="padding: 0;">
+    <article>
+      <header class="blog-hero">
+        <p class="eyebrow"><a href="/blog/" style="text-decoration:none">← Blog</a></p>
+        <h1>Reading Postgres wait events when the database stalls</h1>
+        <div class="post-meta"><span>12 December 2026</span><span>5 min read</span><div class="tags"><span class="tag">Performance</span><span class="tag">PostgreSQL</span><span class="tag">Observability</span></div></div>
+      </header>
+      <div class="article">
+<p>Your load test shows 5000 requests per second. The application logs show timeouts. pg_stat_activity shows dozens of sessions in wait_event_type Lock. You increase max_connections and the timeouts get worse.</p>
+<p>This scenario is common. The database is not CPU bound. It is waiting. The wait_event_type column in pg_stat_activity tells you what the backend is waiting for. The wait_event column tells you the specific condition. Together they separate lock contention from IO stalls from client stalls. pg_stat_statements then shows which queries accumulate the most total time.</p>
+<h2>Wait event types you will see</h2>
+<p>PostgreSQL classifies waits into a handful of types. Each type maps to a different subsystem.</p>
+<p>Lock waits mean the heavyweight lock manager. A session holds a relation lock or a row lock and another session needs a conflicting mode. Common wait_event values: relation, extend, tuple, transactionid. These appear when long transactions hold rows or when DDL runs against busy tables.</p>
+<p>LWLock waits protect shared memory structures. They spin for a short time then sleep. Common wait_event values: buffer_content, buffer_io, wal_write, lock_manager, procarray. High buffer_content contention often means hot pages in shared buffers. High wal_write means the WAL writer cannot keep up.</p>
+<p>IO waits mean the backend asked the kernel for data and the kernel has not returned it yet. Common wait_event values: DataFileRead, DataFileWrite, WALWrite, WALSync, BufFileRead, BufFileWrite. These appear when the working set exceeds shared buffers or when the storage subsystem saturates.</p>
+<p>Client waits mean the backend is ready but the client has not read the result or sent the next command. wait_event: ClientRead, ClientWrite. These are usually harmless but can mask application side latency.</p>
+<p>Activity and Timeout types are rare in steady state. They appear during vacuum, checkpoint or idle in transaction.</p>
+<h2>Query the live wait picture</h2>
+<p>Run this query while the load runs. It returns only active backends that are currently waiting.</p>
+<pre><code class="language-sql">SELECT pid,
+       wait_event_type,
+       wait_event,
+       state,
+       backend_type,
+       query
+FROM pg_stat_activity
+WHERE state = 'active'
+  AND wait_event_type IS NOT NULL
+ORDER BY wait_event_type, wait_event;
+</code></pre>
+<p>Sample this every second for thirty seconds. Aggregate the counts per wait_event_type and wait_event. A simple awk script or a Grafana dashboard does the job. The distribution tells you where the time goes.</p>
+<p>If Lock dominates, look at the wait_event. relation and extend point to DDL or autovacuum. tuple and transactionid point to long transactions or missing indexes. Check pg_locks for the blockers.</p>
+<p>If LWLock dominates, buffer_content means many backends touch the same buffers. Consider partitioning the hot table or increasing shared_buffers. wal_write means the WAL flush rate cannot sustain the write volume. Check wal_buffers and wal_writer_delay. Consider synchronous_commit = off if durability allows.</p>
+<p>If IO dominates, DataFileRead means the working set does not fit in shared buffers. DataFileWrite and WALWrite mean the storage write path is saturated. Check iostat await and util. Check cloud provider IOPS limits.</p>
+<h2>Find the queries that burn total time</h2>
+<p>pg_stat_statements tracks every query that completes. The total_time column is the sum of execution time across all calls. It is the best signal for capacity planning.</p>
+<pre><code class="language-sql">SELECT query,
+       calls,
+       total_time,
+       mean_time,
+       rows,
+       100.0 * total_time / sum(total_time) OVER () AS pct_total
+FROM pg_stat_statements
+ORDER BY total_time DESC
+LIMIT 20;
+</code></pre>
+<p>The query above shows the top twenty statements by total time. The pct_total column shows each statement share of all database time. A single statement at forty percent is a clear target.</p>
+<p>Mean time can hide outliers. A query that runs one hundred times at ten milliseconds and once at ten seconds has a mean of one hundred nine milliseconds. The ten second execution dominates total time but the mean looks modest. pg_stat_statements does not store percentiles. For that you need pg_stat_statements_ext or a sampling profiler like pg_sampling_profiler.</p>
+<p>Reset the view after a schema change or a major version upgrade.</p>
+<pre><code class="language-sql">SELECT pg_stat_statements_reset();
+</code></pre>
+<h2>Coordinated omission in sampling</h2>
+<p>Sampling pg_stat_activity once per second misses waits shorter than the interval. This is coordinated omission. The measured distribution is biased toward longer waits. If you sample every second and a wait lasts five milliseconds you will never see it. The fix is to sample faster or to use a tool that records every wait event transition. pg_wait_sampling does this if you compile it in. For most teams a one second sample is good enough to see the dominant wait type. Just know that short frequent waits are under reported.</p>
+<h2>Checklist for a stalled cluster</h2>
+<ol>
+<li>Capture pg_stat_activity wait_event_type distribution over a full load cycle.</li>
+<li>Identify the top wait_event_type. Lock, LWLock or IO.</li>
+<li>Drill into the specific wait_event for that type.</li>
+<li>Query pg_locks for Lock waits. Query pg_stat_statements for the SQL behind the waits.</li>
+<li>For LWLock buffer_content check shared_buffers hit ratio and hot pages.</li>
+<li>For IO waits check iostat and cloud IOPS quotas.</li>
+<li>Apply one change. Measure again. Repeat.</li>
+</ol>
+<h2>A worked example</h2>
+<p>Say a test sends one hundred concurrent transactions. Each transaction updates a single row in a small table. The table has no index on the update column. pg_stat_activity shows fifty sessions in wait_event_type Lock wait_event tuple. pg_locks shows those sessions waiting for a row exclusive lock held by the other fifty sessions. pg_stat_statements shows the update statement at ninety percent total_time. The fix is an index on the update column. The lock contention disappears. Total throughput doubles.</p>
+<p>The arithmetic: before index each transaction scans ten thousand rows. One hundred transactions scan one million rows. After index each transaction touches two pages. One hundred transactions touch two hundred pages. The page accesses drop from one million to two hundred.</p>
+<h2>When the wait type lies</h2>
+<p>A session in wait_event_type ClientRead may actually be blocked on a lock held by another session that is in ClientRead. The waiter shows ClientRead because it has not yet reached the lock acquire code path. Always cross reference with pg_locks. If pg_locks shows granted false for the waiter pid the real wait is Lock.</p>
+<p>Similarly a session in LWLock buffer_content may be waiting for an IO to complete on the same buffer. The buffer header shows IO in progress. The root cause is IO. Check the IO wait events on other sessions.</p>
+<h2>Tooling beyond the basics</h2>
+<p>pg_stat_activity and pg_stat_statements are built in. For deeper analysis consider:</p>
+<ul>
+<li>pg_wait_sampling for wait event histograms without coordinated omission.</li>
+<li>pg_sampling_profiler for on CPU and off CPU profiles.</li>
+<li>pg_stat_kcache for kernel level CPU and IO accounting per query.</li>
+<li>pg_top or pg_activity for a live curses view.</li>
+</ul>
+<p>Each adds overhead. Enable them only when you need the extra granularity.</p>
+<h2>Summary</h2>
+<p>Wait events are the database telling you why it cannot go faster. Read wait_event_type first. Drill into wait_event second. Use pg_stat_statements to attach the wait to a query. Fix the root cause. Measure again. The loop is short and the payoff is large.</p>
+      </div>
+    </article>
+    <aside class="post-cta">
+      <h2>Need this done on your project?</h2>
+      <p>I help teams with testing, automation and performance engineering. Tell me what you're working on.</p>
+      <a class="btn btn-small" href="/#contact">Get in touch</a>
+      <a class="btn btn-ghost btn-small" href="/tools/">Performance calculators</a>
+    </aside>
+    <aside class="post-sub">
+      <form class="subscribe" data-endpoint="https://script.google.com/macros/s/AKfycbzvFENGzJ59oV9fx3Vc6CFzkjVpv5uFCx3Ob4zp_gfw0tNCXCI8TQYwJ9zQfkHQrARF/exec" hidden novalidate>
+        <div class="sub-text">
+          <h2>One performance deep dive a week</h2>
+          <p>Every Sunday: the week's posts and new calculators in one short email. Unsubscribe any time.</p>
+        </div>
+        <div class="sub-row">
+          <input type="email" name="email" required maxlength="200" placeholder="you@company.com" aria-label="Email address" autocomplete="email">
+          <button class="btn" type="submit">Subscribe</button>
+        </div>
+        <label class="hp" aria-hidden="true">Leave this empty<input name="company_site" tabindex="-1" autocomplete="off"></label>
+        <p class="sub-status" role="status" aria-live="polite"></p>
+      </form>
+    </aside>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Reading Postgres wait events when the database stalls", "description": "Decode Postgres wait events to find bottlenecks under load using pg_stat_activity and pg_stat_statements.", "datePublished": "2026-12-12", "url": "https://pawansinha.com.au/blog/reading-postgres-wait-events-when-the-database-stalls/", "author": {"@type": "Person", "name": "Pawan Sinha", "url": "https://pawansinha.com.au/"}}</script>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="/"><span class="logo" aria-hidden="true"></span>Pawan Sinha</a>
+        <p>Software testing and performance engineering for teams that can't afford to ship bugs. Melbourne, Australia. Remote, hybrid or on-site.</p>
+        <p><a href="mailto:hello@pawansinha.com.au">hello@pawansinha.com.au</a> · <a href="https://www.linkedin.com/in/pawan-sinha-b5a356b6/" target="_blank" rel="noopener">LinkedIn</a></p>
+      </div>
+      <div>
+        <h2>Work with me</h2>
+        <a href="/#services">Services</a>
+        <a href="/#engage">Engagements</a>
+        <a href="/#work">Case studies</a>
+        <a href="/peak-readiness/">Peak-readiness load test</a>
+        <a href="/performance-testing-australia/">Performance testing in Australia</a>
+        <a href="/#contact">Book a free call</a>
+        <a href="/hire/">For recruiters</a>
+      </div>
+      <div>
+        <h2>Free resources</h2>
+        <a href="/interview-prep/">Interview prep</a>
+        <a href="/guides/">Guides</a>
+        <a href="/tools/">Calculators</a>
+        <a href="/interview-prep/practice/">Interview practice</a>
+        <a href="/course/k6/">k6 email course</a>
+        <a href="/peak-readiness/quiz/">Peak-readiness quiz</a>
+        <a href="/jobs/">Testing jobs</a>
+        <a href="/blog/">Blog</a>
+        <a href="/blog/feed.xml">RSS feed</a>
+      </div>
+      <div>
+        <h2>Built by me</h2>
+        <a href="/#projects">Projects</a>
+        <a href="/projects/deal-finder/">Melbourne Deal Finder</a>
+        <a href="/portfolio-template/">Portfolio Website Template</a>
+        <a href="/perf-advisor/">Perf Advisor</a>
+        <a href="/interview-prep/guide/">Interview Guide</a>
+        <a href="/templates/">Test templates</a>
+        <a href="/shop/">Shop</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© 2026 Pawan Sinha · Performance Testing Consultant</p>
+      <p><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · ABN 43 627 514 346</p>
+    </div>
+  </footer>
+  <script src="/chat.js" data-mode="services" data-endpoint="https://script.google.com/macros/s/AKfycbzvFENGzJ59oV9fx3Vc6CFzkjVpv5uFCx3Ob4zp_gfw0tNCXCI8TQYwJ9zQfkHQrARF/exec" data-booking-url="https://calendly.com/pawansinha4u/30min" defer></script>
+  <script src="/subscribe.js" defer></script>
+  <script src="/glow.js" defer></script>
+  <script src="/menu.js" defer></script>
+</body>
+</html>
