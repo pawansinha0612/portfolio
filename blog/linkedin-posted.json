@@ -166,5 +166,9 @@
   "your-trace-shows-200-ms-but-the-bottleneck-is-invisible": {
     "date": "2026-12-11",
     "id": "urn:li:share:7537095955884429312"
+  },
+  "reading-postgres-wait-events-when-the-database-stalls": {
+    "date": "2026-12-12",
+    "id": "urn:li:share:7537464013538996224"
   }
 }
