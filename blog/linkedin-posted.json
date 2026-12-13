@@ -170,5 +170,9 @@
   "reading-postgres-wait-events-when-the-database-stalls": {
     "date": "2026-12-12",
     "id": "urn:li:share:7537464013538996224"
+  },
+  "linux-performance-triage-in-60-seconds-under-load": {
+    "date": "2026-12-13",
+    "id": "urn:li:share:7537795873859125248"
   }
 }
