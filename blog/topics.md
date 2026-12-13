@@ -55,13 +55,13 @@ Lines under "Parked" use a plain `- ` so the job skips them; change one to `- [ 
 - [x] Reading an Oracle AWR report for a load test — DB time vs DB CPU, top timed foreground events, SQL ordered by elapsed time vs executions
 - [x] Performance regression detection in CI — noisy runners, change-point detection instead of fixed thresholds, comparing distributions not single runs
 - [x] HTTP/2 and HTTP/3 in load tests — multiplexing, head-of-line blocking at TCP vs QUIC, connection reuse and why client config changes your results
-- [ ] Serverless cold starts in depth — init phase, provisioned concurrency, SnapStart, concurrency limits and downstream connection exhaustion
-- [ ] Mechanical sympathy: CPU caches, false sharing and NUMA — why memory layout changes latency; perf stat counters (cache-misses, IPC)
-- [ ] Microbenchmarking with JMH without fooling yourself — warm-up and JIT tiers, dead-code elimination, constant folding, Blackhole, forks
-- [ ] Little's Law beyond virtual users — L = λW for sizing thread pools, connection pools and in-flight limits; checking a load test's internal consistency with it
-- [ ] Amdahl's Law vs Gustafson's Law — the serial fraction limits speed-up; what it means for horizontal scaling
-- [ ] Breakpoint tests that find the real limit — ramping-arrival-rate until failure, thresholds with abortOnFail, telling the knee from the cliff, recording which resource saturated at each step
-- [ ] JIT tiers decoded: why your JVM is slow for the first five minutes — tiered compilation levels 0 to 4, C1 vs C2, reading -XX:+PrintCompilation output, deoptimisation when a newly loaded class breaks an inlining assumption
+- [x] Serverless cold starts in depth — init phase, provisioned concurrency, SnapStart, concurrency limits and downstream connection exhaustion
+- [x] Mechanical sympathy: CPU caches, false sharing and NUMA — why memory layout changes latency; perf stat counters (cache-misses, IPC)
+- [x] Microbenchmarking with JMH without fooling yourself — warm-up and JIT tiers, dead-code elimination, constant folding, Blackhole, forks
+- [x] Little's Law beyond virtual users — L = λW for sizing thread pools, connection pools and in-flight limits; checking a load test's internal consistency with it
+- [x] Amdahl's Law vs Gustafson's Law — the serial fraction limits speed-up; what it means for horizontal scaling
+- [x] Breakpoint tests that find the real limit — ramping-arrival-rate until failure, thresholds with abortOnFail, telling the knee from the cliff, recording which resource saturated at each step
+- [x] JIT tiers decoded: why your JVM is slow for the first five minutes — tiered compilation levels 0 to 4, C1 vs C2, reading -XX:+PrintCompilation output, deoptimisation when a newly loaded class breaks an inlining assumption
 - [ ] Autovacuum is losing and nobody noticed — autovacuum_vacuum_scale_factor on big tables, autovacuum_vacuum_cost_limit throttling, n_dead_tup in pg_stat_user_tables, per-table storage parameters
 - [ ] Chatty APIs: death by a thousand round trips — N+1 calls between services, batch endpoints and DataLoader-style request coalescing, counting calls per request from trace span counts
 - [ ] Your LLM eval set is quietly lying to you — golden sets drift from production: sample real traffic, stratify by intent and risk, version the set alongside the prompt, report per-slice scores instead of one average
