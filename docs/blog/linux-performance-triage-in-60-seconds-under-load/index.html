@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linux performance triage in 60 seconds under load — Pawan Sinha</title>
+  <meta name="description" content="Linux performance triage with uptime vmstat mpstat pidstat iostat free sar under load">
+  <meta property="og:title" content="Linux performance triage in 60 seconds under load — Pawan Sinha">
+  <meta property="og:description" content="Linux performance triage with uptime vmstat mpstat pidstat iostat free sar under load">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://pawansinha.com.au/blog/linux-performance-triage-in-60-seconds-under-load/">
+  <meta property="og:image" content="https://pawansinha.com.au/blog/linux-performance-triage-in-60-seconds-under-load/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://pawansinha.com.au/blog/linux-performance-triage-in-60-seconds-under-load/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://pawansinha.com.au/blog/linux-performance-triage-in-60-seconds-under-load/">
+  <link rel="alternate" type="application/rss+xml" title="Pawan Sinha's blog" href="https://pawansinha.com.au/blog/feed.xml">
+  <meta name="theme-color" content="#2557d6">
+  <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/chat.css">
+  <style>
+    .blog-hero { padding: 64px 16px 24px; }
+    .blog-hero h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.12; margin: 0 0 14px; }
+    .post-meta { color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+    .post-list { display: flex; flex-direction: column; gap: 14px; padding: 8px 16px 64px; max-width: 800px; }
+    .post-card { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; text-decoration: none; color: var(--text); box-shadow: var(--shadow); }
+    .post-card:hover { border-color: var(--accent); }
+    .post-card h2 { font-size: 20px; margin: 6px 0 8px; line-height: 1.3; }
+    .post-card p { margin: 0 0 10px; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .article { max-width: 720px; padding: 0 16px 48px; font-size: 17px; line-height: 1.75; }
+    .article h2 { font-size: 24px; margin: 36px 0 10px; line-height: 1.3; }
+    .article h3 { font-size: 19px; margin: 28px 0 8px; }
+    .article p, .article ul, .article ol { margin: 0 0 16px; }
+    .article pre { background: var(--alt); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; overflow-x: auto; font: 500 13.5px/1.6 "JetBrains Mono", monospace; }
+    .article code { font: 500 14px "JetBrains Mono", monospace; background: var(--alt); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+    .article pre code { background: none; padding: 0; font-size: inherit; overflow-wrap: normal; }
+    .article blockquote { margin: 0 0 16px; padding: 10px 16px; border-left: 3px solid var(--accent-2); background: var(--alt); border-radius: 0 10px 10px 0; }
+    .article table { border-collapse: collapse; width: 100%; margin: 0 0 16px; font-size: 15px; display: block; overflow-x: auto; }
+    .article th, .article td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    .article th { background: var(--alt); }
+    .post-cta { max-width: 720px; margin: 0 16px 64px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+    .post-cta h2 { margin: 0 0 6px; font-size: 20px; }
+    .post-cta p { margin: 0 0 14px; color: var(--muted); }
+    .empty { color: var(--muted); }
+    .post-sub { max-width: 720px; margin: 0 16px; }
+    .post-sub .subscribe { margin: 0 0 64px; }
+    .blog-index-sub { max-width: 800px; padding: 0 16px; }
+    .blog-index-sub .subscribe { margin: 0 0 64px; }
+    @media (max-width: 600px) { .blog-hero { padding-top: 40px; } .article { font-size: 16px; } }
+  </style>
+  <!-- AdSense (content pages only) -->
+  <meta name="google-adsense-account" content="ca-pub-8128510632378263">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8128510632378263" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/"><span class="logo" aria-hidden="true"></span>Pawan Sinha</a>
+      <nav id="site-menu" aria-label="Main">
+        <a href="/#services">Services</a>
+        <a href="/#work">Work</a>
+        <a href="/tools/">Tools</a>
+        <a href="/learn/">Learn</a>
+        <a href="/blog/" aria-current="page">Blog</a>
+        <a href="/#contact" class="btn btn-small">Hire me</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><span></span></button>
+    </div>
+  </header>
+  <main class="wrap" style="padding: 0;">
+    <article>
+      <header class="blog-hero">
+        <p class="eyebrow"><a href="/blog/" style="text-decoration:none">← Blog</a></p>
+        <h1>Linux performance triage in 60 seconds under load</h1>
+        <div class="post-meta"><span>13 December 2026</span><span>6 min read</span><div class="tags"><span class="tag">Performance</span><span class="tag">Linux</span><span class="tag">Observability</span></div></div>
+      </header>
+      <div class="article">
+<p>Your load test hits the target throughput. The error rate is zero. Then the p99 latency jumps from 40 milliseconds to 4 seconds. You have one minute before the stakeholder asks why. You open an SSH session and need signal not noise.</p>
+<p>The classic six-command checklist from Brendan Gregg's USE method gives you that signal. Each tool reads kernel counters so there is no instrumentation overhead. Run them in order and you see where the bottleneck lives across CPU scheduler memory disk and network. The columns below are the ones that change meaning under saturation.</p>
+<h2>uptime — load average context</h2>
+<p><code>uptime</code> prints three load averages over 1 5 and 15 minutes. Load average is the number of runnable plus uninterruptible tasks. A value above the CPU count means threads are queuing. The 1-minute figure reacts fast. The 15-minute figure shows sustained pressure. If the 1-minute average is double the CPU count and the 5-minute is still climbing the system is not catching up.</p>
+<pre><code> 10:15:23 up 14 days  3:42  2 users  load average: 48.2 31.7 18.4
+</code></pre>
+<p>On a 16-core box this says 48 threads want CPU. The run queue depth is roughly load minus cores so 32 tasks wait. That alone explains tail latency.</p>
+<h2>vmstat — r b si so us sy wa st</h2>
+<p>Run <code>vmstat 1 5</code> for five one-second samples. The first line is since boot so ignore it. Watch these columns.</p>
+<ul>
+<li><strong>r</strong> runnable tasks waiting for CPU. Same signal as load average but per second.</li>
+<li><strong>b</strong> tasks in uninterruptible sleep usually waiting on disk I/O. A non-zero b means the block layer is saturated.</li>
+<li><strong>si</strong> <strong>so</strong> swap in and out in kilobytes per second. Any sustained value means memory pressure. The OOM killer may fire soon.</li>
+<li><strong>us</strong> <strong>sy</strong> user and system CPU percentage. High sy often means lock contention or excessive system calls.</li>
+<li><strong>wa</strong> I/O wait. The CPU is idle but the run queue has tasks blocked on storage. This is not CPU saturation it is storage saturation.</li>
+<li><strong>st</strong> steal time. The hypervisor did not give the vCPU its entitled cycles. Common on burstable instances or oversubscribed hosts.</li>
+</ul>
+<pre><code>procs -----------memory---------- ---swap-- -----io---- -system-- ------cpu-----
+ r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st
+ 24  3      0  1.2G  200M  12G    0    0   500  1200  8000 12000 15 10 60 15 0
+</code></pre>
+<p>Here r=24 on 16 cores means 8 tasks queued. b=3 shows three threads stuck on disk. wa=15 confirms storage is the limiter.</p>
+<h2>mpstat — per CPU breakdown</h2>
+<p><code>mpstat -P ALL 1</code> shows each logical CPU. Look for imbalance. One core at 100 %sy while others idle means a single-threaded lock or interrupt affinity problem. High <strong>%irq</strong> or <strong>%soft</strong> on one CPU means network receive processing is not spread across queues. Enable RPS or RSS or move IRQ affinity.</p>
+<pre><code>09:45:12     CPU    %usr   %nice    %sys %iowait    %irq   %soft  %steal  %guest  %gnice   %idle
+09:45:13     all   12.5    0.0    8.2    15.3    0.5    1.2    0.0    0.0    0.0   62.3
+09:45:13       0   10.1    0.0   45.6     0.2    2.1    5.4    0.0    0.0    0.0   36.6
+09:45:13       1   13.2    0.0    5.1    20.4    0.1    0.3    0.0    0.0    0.0   60.9
+</code></pre>
+<p>CPU 0 spends 45 % in sys and 5 % in softirq. That is the network stack or a kernel lock. The other CPUs are fine. Fix by scaling receive queues or pinning the offending process.</p>
+<h2>pidstat — per process truth</h2>
+<p><code>pidstat -u -d -r -t 1</code> breaks down CPU disk and memory per thread. The <code>-t</code> flag shows threads. Sort by %CPU or kB_rd/s. A single thread at 100 %CPU on a multi-core box means the workload is not parallel. High <strong>kB_wr/s</strong> with low throughput means write amplification or fsync storms. <strong>Minflt/s</strong> and <strong>majflt/s</strong> show page faults. Major faults mean disk reads for memory pages.</p>
+<pre><code>UID       PID    %usr %system  %guest    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  kB_rd/s kB_wr/s kB_ccwr/s  Command
+1000    12345   45.2    2.1    0.0    47.3     3   1200      5        2.1G   1.8G   22.5   5000    20000     100  java
+</code></pre>
+<p>This JVM thread burns one core. The 20 MB/s write rate with modest throughput suggests synchronous logging or a checkpoint flush.</p>
+<h2>iostat — device saturation</h2>
+<p><code>iostat -xmt 1</code> gives extended stats in milliseconds. The columns that matter under load.</p>
+<ul>
+<li><strong>%util</strong> device busy percentage. Near 100 means the device queue is full. On NVMe this can exceed 100 because of parallel queues.</li>
+<li><strong>await</strong> average I/O completion time including queue time. If await is much larger than <strong>svctm</strong> the queue is deep.</li>
+<li><strong>aqu-sz</strong> average queue length. Little's Law applies: throughput times latency equals queue depth.</li>
+<li><strong>r_await</strong> <strong>w_await</strong> read and write latency split. Writes often stall on flush.</li>
+</ul>
+<pre><code>Device            r/s     w/s     rMB/s   wMB/s  rrqm/s  wrqm/s  %rrqm  %wrqm r_await w_await aqu-sz rareq-sz wareq-sz  svctm  %util
+nvme0n1         5000   2000    200.0    80.0     0.0    100.0   0.0   5.0    0.5    12.0   25.0     40      40     0.1   95
+</code></pre>
+<p>%util 95 with w_await 12 ms and aqu-sz 25. The device handles 7000 IOPS but write latency is 24x the service time. The queue is the problem. Check for fsync barriers or RAID write penalty.</p>
+<h2>free — available not free</h2>
+<p><code>free -h</code> shows total used free shared buff/cache available. <strong>Available</strong> is the memory the kernel can reclaim without swap. It includes page cache and slab that can be dropped. <strong>Free</strong> is truly unused. If available drops below 10 % of total the page cache thrashes and major faults rise. Swap used greater than zero with available memory means the kernel swapped proactively. That is fine. Swap increasing under load means memory is exhausted.</p>
+<pre><code>              total        used        free      shared  buff/cache   available
+Mem:           62Gi       45Gi       2.1Gi       500Mi       15Gi       14Gi
+Swap:          4.0Gi       1.2Gi       2.8Gi
+</code></pre>
+<p>Available 14 GiB on 62 GiB is 22 %. Healthy. If available was 4 GiB the system would scan pages aggressively and latency would spike.</p>
+<h2>sar -n DEV — network saturation</h2>
+<p><code>sar -n DEV 1</code> shows interface counters. <strong>rxpck/s</strong> <strong>txpck/s</strong> <strong>rxkB/s</strong> <strong>txkB/s</strong> give throughput. <strong>rxerr/s</strong> <strong>txerr/s</strong> <strong>coll/s</strong> show errors. <strong>rxdrop/s</strong> <strong>txdrop/s</strong> mean the kernel ring buffer overflowed. Increase <code>net.core.netdev_max_backlog</code> or enable XDP.</p>
+<pre><code>09:50:01     IFACE   rxpck/s   txpck/s    rxkB/s    txkB/s   rxcmp/s   txcmp/s  rxmcst/s   %ifutil
+09:50:02     eth0    120000    115000   180000    175000      0.0      0.0      0.0      85.0
+</code></pre>
+<p>85 % interface utilisation on a 10 GbE NIC means 8.5 Gbps. Close to saturation. Packet drops will follow.</p>
+<h2>sar -n TCP — retransmits and queue pressure</h2>
+<p><code>sar -n TCP,ETCP 1</code> exposes TCP stack health. <strong>retransmits/s</strong> is the gold signal. Any sustained value means the network or the receiver is dropping packets. <strong>tcpActiveOpens/s</strong> <strong>tcpPassiveOpens/s</strong> show connection churn. High <strong>tcpCurrEstab</strong> with low throughput means idle connections consuming file descriptors. <strong>tcpretrans/s</strong> from ETCP breaks down fast retransmit vs timeout. Timeout retransmits mean RTO expiry which adds 200 ms to 3 seconds per event.</p>
+<pre><code>09:55:01    active/s passive/s    iseg/s    oseg/s  atmptf/s  estres/s  retrans/s  isegerr/s   orsts/s
+09:55:02       500       450    120000   115000      10        5        200        0         2
+</code></pre>
+<p>200 retransmits per second on 120k segments in is 0.16 %. That is the tail latency source. Check switch buffers or receiver socket buffer sizing.</p>
+<h2>Putting it together — a decision flow</h2>
+<ol>
+<li><strong>uptime</strong> load &gt; 2x cores → go to vmstat r and mpstat.</li>
+<li><strong>vmstat</strong> wa &gt; 20 → go to iostat.</li>
+<li><strong>vmstat</strong> si so &gt; 0 → go to free.</li>
+<li><strong>vmstat</strong> sy high → go to mpstat per CPU then pidstat -t.</li>
+<li><strong>iostat</strong> %util &gt; 80 await &gt; 10x svctm → storage bottleneck.</li>
+<li><strong>sar -n DEV</strong> %ifutil &gt; 80 or rxdrop &gt; 0 → network bottleneck.</li>
+<li><strong>sar -n TCP</strong> retrans &gt; 1 % of segments → path or receiver problem.</li>
+</ol>
+<p>Each step either isolates the layer or tells you the bottleneck moved. Fix the top signal then re-run the checklist. The bottleneck shifts. That is normal.</p>
+<h2>60-second checklist</h2>
+<ul>
+<li><code>uptime</code> — load average vs cores</li>
+<li><code>vmstat 1 3</code> — r b si so us sy wa st</li>
+<li><code>mpstat -P ALL 1 3</code> — per CPU sys irq soft steal</li>
+<li><code>pidstat -u -d -r -t 1 3</code> — top offenders</li>
+<li><code>iostat -xmt 1 3</code> — %util await aqu-sz r_await w_await</li>
+<li><code>free -h</code> — available vs total swap trend</li>
+<li><code>sar -n DEV 1 3</code> — %ifutil rxdrop txdrop</li>
+<li><code>sar -n TCP,ETCP 1 3</code> — retransmits active passive</li>
+</ul>
+<p>Run them in a tmux pane or a script. Capture the output. Compare before and after each change. The kernel does not lie. The counters do not need agents. They only need you to read the right columns.</p>
+      </div>
+    </article>
+    <aside class="post-cta">
+      <h2>Need this done on your project?</h2>
+      <p>I help teams with testing, automation and performance engineering. Tell me what you're working on.</p>
+      <a class="btn btn-small" href="/#contact">Get in touch</a>
+      <a class="btn btn-ghost btn-small" href="/tools/">Performance calculators</a>
+    </aside>
+    <aside class="post-sub">
+      <form class="subscribe" data-endpoint="https://script.google.com/macros/s/AKfycbzvFENGzJ59oV9fx3Vc6CFzkjVpv5uFCx3Ob4zp_gfw0tNCXCI8TQYwJ9zQfkHQrARF/exec" hidden novalidate>
+        <div class="sub-text">
+          <h2>One performance deep dive a week</h2>
+          <p>Every Sunday: the week's posts and new calculators in one short email. Unsubscribe any time.</p>
+        </div>
+        <div class="sub-row">
+          <input type="email" name="email" required maxlength="200" placeholder="you@company.com" aria-label="Email address" autocomplete="email">
+          <button class="btn" type="submit">Subscribe</button>
+        </div>
+        <label class="hp" aria-hidden="true">Leave this empty<input name="company_site" tabindex="-1" autocomplete="off"></label>
+        <p class="sub-status" role="status" aria-live="polite"></p>
+      </form>
+    </aside>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Linux performance triage in 60 seconds under load", "description": "Linux performance triage with uptime vmstat mpstat pidstat iostat free sar under load", "datePublished": "2026-12-13", "url": "https://pawansinha.com.au/blog/linux-performance-triage-in-60-seconds-under-load/", "author": {"@type": "Person", "name": "Pawan Sinha", "url": "https://pawansinha.com.au/"}}</script>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="/"><span class="logo" aria-hidden="true"></span>Pawan Sinha</a>
+        <p>Software testing and performance engineering for teams that can't afford to ship bugs. Melbourne, Australia. Remote, hybrid or on-site.</p>
+        <p><a href="mailto:hello@pawansinha.com.au">hello@pawansinha.com.au</a> · <a href="https://www.linkedin.com/in/pawan-sinha-b5a356b6/" target="_blank" rel="noopener">LinkedIn</a></p>
+      </div>
+      <div>
+        <h2>Work with me</h2>
+        <a href="/#services">Services</a>
+        <a href="/#engage">Engagements</a>
+        <a href="/#work">Case studies</a>
+        <a href="/peak-readiness/">Peak-readiness load test</a>
+        <a href="/performance-testing-australia/">Performance testing in Australia</a>
+        <a href="/#contact">Book a free call</a>
+        <a href="/hire/">For recruiters</a>
+      </div>
+      <div>
+        <h2>Free resources</h2>
+        <a href="/interview-prep/">Interview prep</a>
+        <a href="/guides/">Guides</a>
+        <a href="/tools/">Calculators</a>
+        <a href="/interview-prep/practice/">Interview practice</a>
+        <a href="/course/k6/">k6 email course</a>
+        <a href="/peak-readiness/quiz/">Peak-readiness quiz</a>
+        <a href="/jobs/">Testing jobs</a>
+        <a href="/blog/">Blog</a>
+        <a href="/blog/feed.xml">RSS feed</a>
+      </div>
+      <div>
+        <h2>Built by me</h2>
+        <a href="/#projects">Projects</a>
+        <a href="/projects/deal-finder/">Melbourne Deal Finder</a>
+        <a href="/portfolio-template/">Portfolio Website Template</a>
+        <a href="/perf-advisor/">Perf Advisor</a>
+        <a href="/interview-prep/guide/">Interview Guide</a>
+        <a href="/templates/">Test templates</a>
+        <a href="/shop/">Shop</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© 2026 Pawan Sinha · Performance Testing Consultant</p>
+      <p><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · ABN 43 627 514 346</p>
+    </div>
+  </footer>
+  <script src="/chat.js" data-mode="services" data-endpoint="https://script.google.com/macros/s/AKfycbzvFENGzJ59oV9fx3Vc6CFzkjVpv5uFCx3Ob4zp_gfw0tNCXCI8TQYwJ9zQfkHQrARF/exec" data-booking-url="https://calendly.com/pawansinha4u/30min" defer></script>
+  <script src="/subscribe.js" defer></script>
+  <script src="/glow.js" defer></script>
+  <script src="/menu.js" defer></script>
+</body>
+</html>

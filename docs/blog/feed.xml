@@ -8,6 +8,13 @@
     <description>Deep dives on performance engineering, load testing and capacity planning.</description>
     <language>en-au</language>
     <item>
+      <title>Linux performance triage in 60 seconds under load</title>
+      <link>https://pawansinha.com.au/blog/linux-performance-triage-in-60-seconds-under-load/</link>
+      <guid>https://pawansinha.com.au/blog/linux-performance-triage-in-60-seconds-under-load/</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 +1100</pubDate>
+      <description>Six standard tools show you CPU, memory, disk and network saturation in one minute. Here is what each column actually means when the system is hot.</description>
+    </item>
+    <item>
       <title>Reading Postgres wait events when the database stalls</title>
       <link>https://pawansinha.com.au/blog/reading-postgres-wait-events-when-the-database-stalls/</link>
       <guid>https://pawansinha.com.au/blog/reading-postgres-wait-events-when-the-database-stalls/</guid>
@@ -209,13 +216,6 @@
       <guid>https://pawansinha.com.au/blog/your-fan-out-amplifies-p99-the-tail-at-scale/</guid>
       <pubDate>Sat, 14 Nov 2026 08:00:00 +1100</pubDate>
       <description>The maths of tail latency under fan-out from Dean and Barroso&#x27;s &quot;The Tail at Scale&quot;, why a back-end&#x27;s p99 stops being good enough, and the fixes that work: hedged and tied requests, deadlines, fewer sequential hops and load tests that report per-call percentiles.</description>
-    </item>
-    <item>
-      <title>Your iostat says fine but writes stall for 500 ms</title>
-      <link>https://pawansinha.com.au/blog/your-iostat-says-fine-but-writes-stall-for-500-ms/</link>
-      <guid>https://pawansinha.com.au/blog/your-iostat-says-fine-but-writes-stall-for-500-ms/</guid>
-      <pubDate>Fri, 13 Nov 2026 08:00:00 +1100</pubDate>
-      <description>Why %util lies on SSDs and cloud volumes, how to read await and aqu-sz with Little&#x27;s Law, why per-second averages hide stalls, what fsync and writeback really cost, and how gp2 burst credits make short load tests pass.</description>
     </item>
   </channel>
 </rss>
