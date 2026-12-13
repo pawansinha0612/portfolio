@@ -8,6 +8,13 @@
     <description>Deep dives on performance engineering, load testing and capacity planning.</description>
     <language>en-au</language>
     <item>
+      <title>Your Kafka lag metric is hiding the real queue length</title>
+      <link>https://pawansinha.com.au/blog/your-kafka-lag-metric-is-hiding-the-real-queue-length/</link>
+      <guid>https://pawansinha.com.au/blog/your-kafka-lag-metric-is-hiding-the-real-queue-length/</guid>
+      <pubDate>Mon, 14 Dec 2026 08:00:00 +1100</pubDate>
+      <description>Offset lag alone misleads. Use Little&#x27;s Law to convert lag to time lag, spot partition skew before rebalances, and tune max.poll.interval.ms so processing spikes don&#x27;t trigger cascading rebalances.</description>
+    </item>
+    <item>
       <title>Linux performance triage in 60 seconds under load</title>
       <link>https://pawansinha.com.au/blog/linux-performance-triage-in-60-seconds-under-load/</link>
       <guid>https://pawansinha.com.au/blog/linux-performance-triage-in-60-seconds-under-load/</guid>
@@ -209,13 +216,6 @@
       <guid>https://pawansinha.com.au/blog/your-five-user-demo-is-a-mirage-how-to-load-test-an-llm-feat/</guid>
       <pubDate>Sun, 15 Nov 2026 08:00:00 +1100</pubDate>
       <description>Why an LLM feature that feels instant for five people slows down at launch (batching, KV cache, prefill, rate limits), the four numbers to measure (TTFT, TPOT, total time, tokens per minute), and a k6 test that measures them with realistic prompts.</description>
-    </item>
-    <item>
-      <title>Your fan-out turns a 1% slow call into 63% slow requests</title>
-      <link>https://pawansinha.com.au/blog/your-fan-out-amplifies-p99-the-tail-at-scale/</link>
-      <guid>https://pawansinha.com.au/blog/your-fan-out-amplifies-p99-the-tail-at-scale/</guid>
-      <pubDate>Sat, 14 Nov 2026 08:00:00 +1100</pubDate>
-      <description>The maths of tail latency under fan-out from Dean and Barroso&#x27;s &quot;The Tail at Scale&quot;, why a back-end&#x27;s p99 stops being good enough, and the fixes that work: hedged and tied requests, deadlines, fewer sequential hops and load tests that report per-call percentiles.</description>
     </item>
   </channel>
 </rss>
