@@ -174,5 +174,9 @@
   "linux-performance-triage-in-60-seconds-under-load": {
     "date": "2026-12-13",
     "id": "urn:li:share:7537795873859125248"
+  },
+  "your-kafka-lag-metric-is-hiding-the-real-queue-length": {
+    "date": "2026-12-14",
+    "id": "urn:li:share:7538165469841702913"
   }
 }
