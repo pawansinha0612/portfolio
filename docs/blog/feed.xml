@@ -8,6 +8,20 @@
     <description>Deep dives on performance engineering, load testing and capacity planning.</description>
     <language>en-au</language>
     <item>
+      <title>Your AWR report shows high DB time but CPU is idle</title>
+      <link>https://pawansinha.com.au/blog/your-awr-report-shows-high-db-time-but-cpu-is-idle/</link>
+      <guid>https://pawansinha.com.au/blog/your-awr-report-shows-high-db-time-but-cpu-is-idle/</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +1100</pubDate>
+      <description>Decode the gap between DB time and DB CPU in Oracle AWR reports. Learn to read top wait events and SQL ordering to find the real bottleneck during load tests.</description>
+    </item>
+    <item>
+      <title>Your load test lies: eBPF reveals scheduler and disk latency</title>
+      <link>https://pawansinha.com.au/blog/your-load-test-lies-ebpf-reveals-scheduler-and-disk-latency/</link>
+      <guid>https://pawansinha.com.au/blog/your-load-test-lies-ebpf-reveals-scheduler-and-disk-latency/</guid>
+      <pubDate>Tue, 15 Dec 2026 08:00:00 +1100</pubDate>
+      <description>Use bpftrace and BCC tools like runqlat, biolatency, and tcpretrans to measure scheduler run-queue latency, block I/O latency, and TCP retransmissions without modifying application code.</description>
+    </item>
+    <item>
       <title>Your Kafka lag metric is hiding the real queue length</title>
       <link>https://pawansinha.com.au/blog/your-kafka-lag-metric-is-hiding-the-real-queue-length/</link>
       <guid>https://pawansinha.com.au/blog/your-kafka-lag-metric-is-hiding-the-real-queue-length/</guid>
@@ -202,20 +216,6 @@
       <guid>https://pawansinha.com.au/blog/your-ai-feature-will-hit-the-token-limit-before-the-request/</guid>
       <pubDate>Tue, 17 Nov 2026 08:00:00 +1100</pubDate>
       <description>How to budget tokens per minute for an LLM feature, why reserved max_tokens and agent loops break capacity plans, and how to measure, cap and load test token usage before launch.</description>
-    </item>
-    <item>
-      <title>Your cloud load test passed on credit</title>
-      <link>https://pawansinha.com.au/blog/burst-bandwidth-and-noisy-neighbours-cloud-performance-traps/</link>
-      <guid>https://pawansinha.com.au/blog/burst-bandwidth-and-noisy-neighbours-cloud-performance-traps/</guid>
-      <pubDate>Mon, 16 Nov 2026 08:00:00 +1100</pubDate>
-      <description>The cloud limits that let a short load test pass and production fail: T3 CPU credits, network burst and packet allowances, single-flow limits, NAT port exhaustion, cross-AZ hops, steal time and service quotas, with the metric that exposes each one.</description>
-    </item>
-    <item>
-      <title>Your five-user demo is a mirage: load testing an LLM feature</title>
-      <link>https://pawansinha.com.au/blog/your-five-user-demo-is-a-mirage-how-to-load-test-an-llm-feat/</link>
-      <guid>https://pawansinha.com.au/blog/your-five-user-demo-is-a-mirage-how-to-load-test-an-llm-feat/</guid>
-      <pubDate>Sun, 15 Nov 2026 08:00:00 +1100</pubDate>
-      <description>Why an LLM feature that feels instant for five people slows down at launch (batching, KV cache, prefill, rate limits), the four numbers to measure (TTFT, TPOT, total time, tokens per minute), and a k6 test that measures them with realistic prompts.</description>
     </item>
   </channel>
 </rss>
