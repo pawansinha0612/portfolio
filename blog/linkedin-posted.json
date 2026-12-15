@@ -178,5 +178,9 @@
   "your-kafka-lag-metric-is-hiding-the-real-queue-length": {
     "date": "2026-12-14",
     "id": "urn:li:share:7538165469841702913"
+  },
+  "your-awr-report-shows-high-db-time-but-cpu-is-idle": {
+    "date": "2026-12-16",
+    "id": "urn:li:share:7538618455550488578"
   }
 }
