@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T09:12:41+00:00",
+ "updated": "2026-12-15T15:08:44+00:00",
  "count": 150,
  "sources": {
   "himalayas": "ok",
@@ -63,19 +63,6 @@
    "first_seen": "2026-12-09T05:11:01+00:00"
   },
   {
-   "title": "Mobile Performance Test Engineer",
-   "company": "Bright Vision Technologies",
-   "location": "United States",
-   "url": "https://himalayas.app/companies/bright-vision-technologies/jobs/mobile-performance-test-engineer?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/bright-vision-technologies/jobs/mobile-performance-test-engineer",
-   "posted": "2026-11-23T18:59:57+00:00",
-   "group": "perf",
-   "region": "remote",
-   "score": 62,
-   "first_seen": "2026-11-24T05:01:38+00:00"
-  },
-  {
    "title": "Business Systems Analyst/Performance Testing",
    "company": "CACI International Inc",
    "location": "United States",
@@ -100,6 +87,19 @@
    "region": "remote",
    "score": 61,
    "first_seen": "2026-12-12T10:46:56+00:00"
+  },
+  {
+   "title": "Associate Director Engineering - Enterprise Performance Engineering",
+   "company": "Humana",
+   "location": "United States",
+   "url": "https://himalayas.app/companies/humana/jobs/associate-director-engineering-enterprise-performance-engineering?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/humana/jobs/associate-director-engineering-enterprise-performance-engineering",
+   "posted": "2026-12-13T16:27:29+00:00",
+   "group": "perf",
+   "region": "remote",
+   "score": 58,
+   "first_seen": "2026-12-15T15:08:44+00:00"
   },
   {
    "title": "SAP Performance Tester – LoadRunner (SAP Fiori / SAP GUI)",
@@ -295,19 +295,6 @@
    "region": "remote",
    "score": 37,
    "first_seen": "2026-11-27T03:19:16+00:00"
-  },
-  {
-   "title": "QA Engineer",
-   "company": "EdgeQ Technologies Private Limited",
-   "location": "Remote (worldwide)",
-   "url": "https://himalayas.app/companies/edgeq-technologies-private-limited/jobs/qa-engineer?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/edgeq-technologies-private-limited/jobs/qa-engineer",
-   "posted": "2026-11-24T04:24:09+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 36,
-   "first_seen": "2026-11-05T11:35:17+00:00"
   },
   {
    "title": "Senior QA Analyst | AI-Assisted QA - Remote",
@@ -531,32 +518,6 @@
    "first_seen": "2026-11-27T03:19:16+00:00"
   },
   {
-   "title": "Analista de Qualidade (QA) - Sênior",
-   "company": "FCamara",
-   "location": "Brazil",
-   "url": "https://himalayas.app/companies/fcamara/jobs/analista-de-qualidade-qa-senior?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/fcamara/jobs/analista-de-qualidade-qa-senior",
-   "posted": "2026-11-24T12:29:35+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 33,
-   "first_seen": "2026-11-25T03:50:10+00:00"
-  },
-  {
-   "title": "Orchestration Application Performance Engineer - Mid",
-   "company": "Leidos",
-   "location": "United States",
-   "url": "https://himalayas.app/companies/leidos/jobs/orchestration-application-performance-engineer-mid?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/leidos/jobs/orchestration-application-performance-engineer-mid",
-   "posted": "2026-11-23T22:27:51+00:00",
-   "group": "perf",
-   "region": "remote",
-   "score": 33,
-   "first_seen": "2026-11-24T05:01:38+00:00"
-  },
-  {
    "title": "QA Lead - Data Integration & ETL - English Required - LATAM",
    "company": "DaCodes",
    "location": "Anguilla, Antigua and Barbuda, Argentina, Aruba, Bahamas, Barbados, Belize, Bermuda, Bolivia, Bonaire, Sint Eustatius and Saba, Brazil, Cayman Islands, Chile, Colombia, Costa Rica, Cuba, Dominica, Dominican Republic, Ecuador, El Salvador, Falkland Islands (Malvinas), Grenada, Guatemala, Guyana, Haiti, Honduras, Jamaica, Mexico, Montserrat, Nicaragua, Panama, Paraguay, Peru, Puerto Rico, Saint Kitts and Nevis, Saint Lucia, Saint Vincent and the Grenadines, South Georgia and the South Sandwich Islands, Suriname, Trinidad and Tobago, Turks and Caicos Islands, Uruguay, Venezuela, Virgin Islands, British, Virgin Islands, U.S.",
@@ -752,19 +713,6 @@
    "first_seen": "2026-11-27T03:19:16+00:00"
   },
   {
-   "title": "Senior QA Engineer - Europe",
-   "company": "Storyblok",
-   "location": "Anywhere in the World",
-   "url": "https://weworkremotely.com/remote-jobs/storyblok-senior-qa-engineer-europe",
-   "source": "We Work Remotely",
-   "id": "We Work Remotely:https://weworkremotely.com/remote-jobs/storyblok-senior-qa-engineer-europe",
-   "posted": "2026-11-24T06:02:42+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 31,
-   "first_seen": "2026-11-25T03:50:10+00:00"
-  },
-  {
    "title": "QA Automation Engineer",
    "company": "Velocix Solutions USA Inc.",
    "location": "Portugal",
@@ -854,6 +802,19 @@
    "region": "onsite",
    "score": 30,
    "first_seen": "2026-11-29T01:43:11+00:00"
+  },
+  {
+   "title": "Software Test Engineer (PT) - Essex Management",
+   "company": "The Emmes Company, LLC",
+   "location": "United States",
+   "url": "https://himalayas.app/companies/emmes/jobs/software-test-engineer-pt-essex-management?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/emmes/jobs/software-test-engineer-pt-essex-management",
+   "posted": "2026-12-14T17:32:03+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 29,
+   "first_seen": "2026-12-15T15:08:44+00:00"
   },
   {
    "title": "QA Engineer",
@@ -999,19 +960,6 @@
    "first_seen": "2026-11-27T03:19:16+00:00"
   },
   {
-   "title": "Automation QA Engineer",
-   "company": "SkyCell AG",
-   "location": "India",
-   "url": "https://himalayas.app/companies/skycell-ag/jobs/automation-qa-engineer?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/skycell-ag/jobs/automation-qa-engineer",
-   "posted": "2026-11-24T00:12:31+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 28,
-   "first_seen": "2026-11-24T05:01:38+00:00"
-  },
-  {
    "title": "Software Test Engineer",
    "company": "Quantum Sky",
    "location": "United States",
@@ -1140,19 +1088,6 @@
    "region": "remote",
    "score": 26,
    "first_seen": "2026-12-05T02:42:40+00:00"
-  },
-  {
-   "title": "Principal Quality Engineer",
-   "company": "Humana",
-   "location": "United States",
-   "url": "https://himalayas.app/companies/humana/jobs/principal-quality-engineer?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/humana/jobs/principal-quality-engineer",
-   "posted": "2026-11-23T14:55:34+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 26,
-   "first_seen": "2026-11-24T05:01:38+00:00"
   },
   {
    "title": "Engenheiro(a) de Qualidade e Segurança de Aplicações (QA / AppSec)",
@@ -1623,6 +1558,19 @@
    "first_seen": "2026-12-11T10:40:25+00:00"
   },
   {
+   "title": "SDET (AI-Assisted)",
+   "company": "Productiv Team",
+   "location": "Poland",
+   "url": "https://himalayas.app/companies/productiv-team/jobs/sdet-ai-assisted?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/productiv-team/jobs/sdet-ai-assisted",
+   "posted": "2026-12-04T10:12:41+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 21,
+   "first_seen": "2026-12-15T15:08:44+00:00"
+  },
+  {
    "title": "Senior Lead QA Engineer",
    "company": "Lovehoney Group",
    "location": "Bath",
@@ -1805,6 +1753,45 @@
    "first_seen": "2026-12-11T10:40:25+00:00"
   },
   {
+   "title": "Pessoa Tester / QA (Automatizado)",
+   "company": "MJV INNOVATION",
+   "location": "Brazil",
+   "url": "https://himalayas.app/companies/mjv-innovation/jobs/pessoa-tester-qa-automatizado?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/mjv-innovation/jobs/pessoa-tester-qa-automatizado",
+   "posted": "2026-12-03T22:10:29+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 18,
+   "first_seen": "2026-12-15T15:08:44+00:00"
+  },
+  {
+   "title": "QA Engineer – Slot Game Content & Delivery",
+   "company": "High 5 Games",
+   "location": "Anguilla, Antigua and Barbuda, Argentina, Aruba, Bahamas, Barbados, Belize, Bermuda, Bolivia, Bonaire, Sint Eustatius and Saba, Brazil, Canada, Cayman Islands, Chile, Colombia, Costa Rica, Cuba, Dominica, Dominican Republic, Ecuador, El Salvador, Falkland Islands (Malvinas), Grenada, Guatemala, Guyana, Haiti, Honduras, Jamaica, Mexico, Montserrat, Nicaragua, Panama, Paraguay, Peru, Puerto Rico, Saint Kitts and Nevis, Saint Lucia, Saint Vincent and the Grenadines, South Georgia and the South Sandwich Islands, Suriname, Trinidad and Tobago, Turks and Caicos Islands, Uruguay, Venezuela, Virgin Islands, British, Virgin Islands, U.S.",
+   "url": "https://himalayas.app/companies/high-5-games/jobs/qa-engineer-slot-game-content-delivery?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/high-5-games/jobs/qa-engineer-slot-game-content-delivery",
+   "posted": "2026-12-15T02:58:01+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 17,
+   "first_seen": "2026-12-15T15:08:44+00:00"
+  },
+  {
+   "title": "Senior Quality Assurance Engineer",
+   "company": "Premier Inc.",
+   "location": "United States",
+   "url": "https://himalayas.app/companies/premier-inc/jobs/senior-quality-assurance-engineer?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/premier-inc/jobs/senior-quality-assurance-engineer",
+   "posted": "2026-12-14T12:37:19+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 17,
+   "first_seen": "2026-12-15T15:08:44+00:00"
+  },
+  {
    "title": "Senior Software Development Engineer in Test",
    "company": "Varicent",
    "location": "Canada",
@@ -1959,6 +1946,19 @@
    "region": "remote",
    "score": 17,
    "first_seen": "2026-12-11T10:40:25+00:00"
+  },
+  {
+   "title": "Staff Software Engineer in Test",
+   "company": "Natera",
+   "location": "United States",
+   "url": "https://himalayas.app/companies/natera/jobs/staff-software-engineer-in-test?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/natera/jobs/staff-software-engineer-in-test",
+   "posted": "2026-12-05T09:27:10+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 17,
+   "first_seen": "2026-12-15T15:08:44+00:00"
   }
  ]
 }
