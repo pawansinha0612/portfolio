@@ -182,5 +182,9 @@
   "your-awr-report-shows-high-db-time-but-cpu-is-idle": {
     "date": "2026-12-16",
     "id": "urn:li:share:7538618455550488578"
+  },
+  "your-load-test-lies-ebpf-reveals-scheduler-and-disk-latency": {
+    "date": "2026-12-16",
+    "id": "urn:li:share:7538629181899718656"
   }
 }
