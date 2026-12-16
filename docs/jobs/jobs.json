@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T15:08:44+00:00",
+ "updated": "2026-12-16T09:22:03+00:00",
  "count": 150,
  "sources": {
   "himalayas": "ok",
@@ -204,19 +204,6 @@
    "region": "remote",
    "score": 41,
    "first_seen": "2026-11-13T01:32:07+00:00"
-  },
-  {
-   "title": "Performance Engineer - Open Source",
-   "company": "Canonical",
-   "location": "Anywhere",
-   "url": "https://jobicy.com/jobs/149551-performance-engineer-open-source",
-   "source": "Jobicy",
-   "id": "Jobicy:149551",
-   "posted": "2026-11-25T03:05:32+00:00",
-   "group": "perf",
-   "region": "remote",
-   "score": 40,
-   "first_seen": "2026-11-26T03:14:27+00:00"
   },
   {
    "title": "System Performance Engineer - Staff/Principal",
@@ -438,6 +425,32 @@
    "region": "remote",
    "score": 34,
    "first_seen": "2026-11-08T00:02:04+00:00"
+  },
+  {
+   "title": "Senior Software Development Engineer in Test",
+   "company": "Miratech",
+   "location": "Canada",
+   "url": "https://himalayas.app/companies/miratech/jobs/senior-software-development-engineer-in-test?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/miratech/jobs/senior-software-development-engineer-in-test",
+   "posted": "2026-12-16T05:56:32+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 33,
+   "first_seen": "2026-12-16T09:22:03+00:00"
+  },
+  {
+   "title": "Test Engineer",
+   "company": "Guidehouse",
+   "location": "United States",
+   "url": "https://himalayas.app/companies/guidehouse/jobs/test-engineer?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/guidehouse/jobs/test-engineer",
+   "posted": "2026-12-16T01:55:07+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 33,
+   "first_seen": "2026-12-16T09:22:03+00:00"
   },
   {
    "title": "Senior OLAP Performance Engineer",
@@ -802,6 +815,19 @@
    "region": "onsite",
    "score": 30,
    "first_seen": "2026-11-29T01:43:11+00:00"
+  },
+  {
+   "title": "QA Tech Lead",
+   "company": "Xogene Services LLC",
+   "location": "India",
+   "url": "https://himalayas.app/companies/xogene-services-llc/jobs/qa-tech-lead?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/xogene-services-llc/jobs/qa-tech-lead",
+   "posted": "2026-12-15T16:46:16+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 29,
+   "first_seen": "2026-12-16T09:22:03+00:00"
   },
   {
    "title": "Software Test Engineer (PT) - Essex Management",
@@ -1298,6 +1324,32 @@
    "first_seen": "2026-11-27T03:19:16+00:00"
   },
   {
+   "title": "QA Engineer",
+   "company": "AIS (Applied Information Sciences)",
+   "location": "United States",
+   "url": "https://himalayas.app/companies/ais-applied-information-sciences/jobs/qa-engineer?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/ais-applied-information-sciences/jobs/qa-engineer",
+   "posted": "2026-12-15T21:35:45+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 23,
+   "first_seen": "2026-12-16T09:22:03+00:00"
+  },
+  {
+   "title": "Test Lead/QA Manager",
+   "company": "Guidehouse",
+   "location": "United States",
+   "url": "https://himalayas.app/companies/guidehouse/jobs/test-lead-qa-manager?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/guidehouse/jobs/test-lead-qa-manager",
+   "posted": "2026-12-15T20:24:08+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 23,
+   "first_seen": "2026-12-16T09:22:03+00:00"
+  },
+  {
    "title": "QA / 508 / Test Engineer",
    "company": "DecisionPoint Corporation",
    "location": "United States",
@@ -1701,6 +1753,19 @@
    "first_seen": "2026-12-11T10:40:25+00:00"
   },
   {
+   "title": "Senior Software Development Engineer in Test",
+   "company": "Akamai Technologies",
+   "location": "Canada",
+   "url": "https://himalayas.app/companies/akamai-technologies/jobs/senior-software-development-engineer-in-test-4596123014?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/akamai-technologies/jobs/senior-software-development-engineer-in-test-4596123014",
+   "posted": "2026-12-16T04:23:33+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 18,
+   "first_seen": "2026-12-16T09:22:03+00:00"
+  },
+  {
    "title": "AI-Driven QA | Remote in Mexico",
    "company": "GSB Solutions",
    "location": "Mexico",
@@ -1894,71 +1959,6 @@
    "region": "remote",
    "score": 17,
    "first_seen": "2026-12-12T10:46:56+00:00"
-  },
-  {
-   "title": "Middle Manual QA Engineer",
-   "company": "3 Oaks Gaming",
-   "location": "Hungary, Poland, Romania, Slovakia",
-   "url": "https://himalayas.app/companies/3-oaks-gaming/jobs/middle-manual-qa-engineer?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/3-oaks-gaming/jobs/middle-manual-qa-engineer",
-   "posted": "2026-12-11T08:03:39+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 17,
-   "first_seen": "2026-12-11T10:40:25+00:00"
-  },
-  {
-   "title": "QA Engineer – Junior to Senior (LATAM)",
-   "company": "NetForemost, Inc",
-   "location": "Anguilla, Antigua and Barbuda, Argentina, Aruba, Bahamas, Barbados, Belize, Bermuda, Bolivia, Bonaire, Sint Eustatius and Saba, Brazil, Cayman Islands, Chile, Colombia, Costa Rica, Cuba, Dominica, Dominican Republic, Ecuador, El Salvador, Falkland Islands (Malvinas), Grenada, Guatemala, Guyana, Haiti, Honduras, Jamaica, Mexico, Montserrat, Nicaragua, Panama, Paraguay, Peru, Puerto Rico, Saint Kitts and Nevis, Saint Lucia, Saint Vincent and the Grenadines, South Georgia and the South Sandwich Islands, Suriname, Trinidad and Tobago, Turks and Caicos Islands, Uruguay, Venezuela, Virgin Islands, British, Virgin Islands, U.S.",
-   "url": "https://himalayas.app/companies/netforemost-inc/jobs/qa-engineer-junior-to-senior-latam?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/netforemost-inc/jobs/qa-engineer-junior-to-senior-latam",
-   "posted": "2026-12-10T19:27:14+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 17,
-   "first_seen": "2026-12-11T10:40:25+00:00"
-  },
-  {
-   "title": "QA Tester Junior - Playwright. Remoto",
-   "company": "Experience IT",
-   "location": "Spain",
-   "url": "https://himalayas.app/companies/experience-it/jobs/qa-tester-junior-playwright-remoto?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/experience-it/jobs/qa-tester-junior-playwright-remoto",
-   "posted": "2026-12-10T10:43:08+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 17,
-   "first_seen": "2026-12-11T10:40:25+00:00"
-  },
-  {
-   "title": "Senior Quality Engineer",
-   "company": "StackAdapt",
-   "location": "Canada, USA",
-   "url": "https://jobicy.com/jobs/154871-senior-quality-engineer-3",
-   "source": "Jobicy",
-   "id": "Jobicy:154871",
-   "posted": "2026-12-09T03:23:37+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 17,
-   "first_seen": "2026-12-11T10:40:25+00:00"
-  },
-  {
-   "title": "Staff Software Engineer in Test",
-   "company": "Natera",
-   "location": "United States",
-   "url": "https://himalayas.app/companies/natera/jobs/staff-software-engineer-in-test?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/natera/jobs/staff-software-engineer-in-test",
-   "posted": "2026-12-05T09:27:10+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 17,
-   "first_seen": "2026-12-15T15:08:44+00:00"
   }
  ]
 }
