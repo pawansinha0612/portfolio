@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your load test misses HTTP/2 HOL blocking at the TCP layer — Pawan Sinha</title>
+  <meta name="description" content="Why HTTP/2 head-of-line blocking at TCP skews load tests and how HTTP/3 QUIC streams change the game.">
+  <meta property="og:title" content="Your load test misses HTTP/2 HOL blocking at the TCP layer — Pawan Sinha">
+  <meta property="og:description" content="Why HTTP/2 head-of-line blocking at TCP skews load tests and how HTTP/3 QUIC streams change the game.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://pawansinha.com.au/blog/your-load-test-misses-http-2-hol-blocking-at-the-tcp-layer/">
+  <meta property="og:image" content="https://pawansinha.com.au/blog/your-load-test-misses-http-2-hol-blocking-at-the-tcp-layer/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://pawansinha.com.au/blog/your-load-test-misses-http-2-hol-blocking-at-the-tcp-layer/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://pawansinha.com.au/blog/your-load-test-misses-http-2-hol-blocking-at-the-tcp-layer/">
+  <link rel="alternate" type="application/rss+xml" title="Pawan Sinha's blog" href="https://pawansinha.com.au/blog/feed.xml">
+  <meta name="theme-color" content="#2557d6">
+  <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/chat.css">
+  <style>
+    .blog-hero { padding: 64px 16px 24px; }
+    .blog-hero h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.12; margin: 0 0 14px; }
+    .post-meta { color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+    .post-list { display: flex; flex-direction: column; gap: 14px; padding: 8px 16px 64px; max-width: 800px; }
+    .post-card { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; text-decoration: none; color: var(--text); box-shadow: var(--shadow); }
+    .post-card:hover { border-color: var(--accent); }
+    .post-card h2 { font-size: 20px; margin: 6px 0 8px; line-height: 1.3; }
+    .post-card p { margin: 0 0 10px; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .article { max-width: 720px; padding: 0 16px 48px; font-size: 17px; line-height: 1.75; }
+    .article h2 { font-size: 24px; margin: 36px 0 10px; line-height: 1.3; }
+    .article h3 { font-size: 19px; margin: 28px 0 8px; }
+    .article p, .article ul, .article ol { margin: 0 0 16px; }
+    .article pre { background: var(--alt); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; overflow-x: auto; font: 500 13.5px/1.6 "JetBrains Mono", monospace; }
+    .article code { font: 500 14px "JetBrains Mono", monospace; background: var(--alt); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+    .article pre code { background: none; padding: 0; font-size: inherit; overflow-wrap: normal; }
+    .article blockquote { margin: 0 0 16px; padding: 10px 16px; border-left: 3px solid var(--accent-2); background: var(--alt); border-radius: 0 10px 10px 0; }
+    .article table { border-collapse: collapse; width: 100%; margin: 0 0 16px; font-size: 15px; display: block; overflow-x: auto; }
+    .article th, .article td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    .article th { background: var(--alt); }
+    .post-cta { max-width: 720px; margin: 0 16px 64px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+    .post-cta h2 { margin: 0 0 6px; font-size: 20px; }
+    .post-cta p { margin: 0 0 14px; color: var(--muted); }
+    .empty { color: var(--muted); }
+    .post-sub { max-width: 720px; margin: 0 16px; }
+    .post-sub .subscribe { margin: 0 0 64px; }
+    .blog-index-sub { max-width: 800px; padding: 0 16px; }
+    .blog-index-sub .subscribe { margin: 0 0 64px; }
+    @media (max-width: 600px) { .blog-hero { padding-top: 40px; } .article { font-size: 16px; } }
+  </style>
+  <!-- AdSense (content pages only) -->
+  <meta name="google-adsense-account" content="ca-pub-8128510632378263">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8128510632378263" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/"><span class="logo" aria-hidden="true"></span>Pawan Sinha</a>
+      <nav id="site-menu" aria-label="Main">
+        <a href="/#services">Services</a>
+        <a href="/#work">Work</a>
+        <a href="/tools/">Tools</a>
+        <a href="/learn/">Learn</a>
+        <a href="/blog/" aria-current="page">Blog</a>
+        <a href="/#contact" class="btn btn-small">Hire me</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><span></span></button>
+    </div>
+  </header>
+  <main class="wrap" style="padding: 0;">
+    <article>
+      <header class="blog-hero">
+        <p class="eyebrow"><a href="/blog/" style="text-decoration:none">← Blog</a></p>
+        <h1>Your load test misses HTTP/2 HOL blocking at the TCP layer</h1>
+        <div class="post-meta"><span>18 December 2026</span><span>5 min read</span><div class="tags"><span class="tag">Performance</span><span class="tag">HTTP/2</span><span class="tag">HTTP/3</span><span class="tag">k6</span></div></div>
+      </header>
+      <div class="article">
+<p>Your load test reports p99 latency of 45 ms. Production shows 2.3 seconds. The test used HTTP/1.1 with a new connection per request. Production runs HTTP/2 over a single reused connection. When a single packet drops, every multiplexed stream on that connection waits for retransmission. That is TCP head-of-line blocking and your test never saw it.</p>
+<h2>Multiplexing changes the failure domain</h2>
+<p>HTTP/2 lets one TCP connection carry dozens of concurrent streams. The client sends frames for stream 1, stream 3, stream 7 interleaved. The server processes them in parallel and replies the same way. Throughput goes up. Connection setup cost goes down. But the failure domain widens: one lost packet blocks every in-flight stream on that connection until the TCP stack retransmits and reassembles.</p>
+<p>TCP delivers bytes in order. If segment 4 arrives before segment 3, the receiver buffers segment 4 and waits. The application sees nothing until segment 3 arrives. In HTTP/1.1 each request uses its own connection so only that request stalls. In HTTP/2 every stream on the connection stalls. The more you multiplex, the more requests share the same fate.</p>
+<h2>QUIC moves streams out of the transport</h2>
+<p>HTTP/3 runs over QUIC which runs over UDP. QUIC implements its own stream layer. Each stream has independent flow control and retransmission. Losing a packet for stream 3 only blocks stream 3. Streams 1, 2, 4 and 7 keep moving. The transport no longer couples unrelated requests.</p>
+<p>This is not magic. QUIC still needs congestion control and loss recovery. But the unit of blocking is the stream not the connection. For load testing this means the tail latency distribution shifts. You stop seeing the long tail caused by one slow stream dragging down fifty others.</p>
+<h2>Connection reuse hides the problem</h2>
+<p>Most load tools default to connection reuse. k6 reuses connections per VU. JMeter's HTTP/2 sampler reuses by default. Playwright reuses the browser connection pool. If your test runs 100 VUs each with one connection you have 100 TCP connections. Production might run 10,000 clients each with one connection. The per-connection stream count is similar but the blast radius differs.</p>
+<p>When a packet drops in your test it affects maybe 100 streams across 100 connections. In production the same drop rate affects 10,000 streams across 10,000 connections. The aggregate impact looks similar. But if your test uses fewer connections with more streams per connection — say 10 connections with 100 streams each — one drop blocks 100 streams at once. The tail latency spikes harder.</p>
+<h2>Client config knobs that change results</h2>
+<p>Three settings decide whether your test reflects reality.</p>
+<p><strong>Max concurrent streams</strong> — HTTP/2 <code>SETTINGS_MAX_CONCURRENT_STREAMS</code> and QUIC <code>max_streams_bidi</code>. Browsers negotiate 100. Servers often allow 1000. If your test client caps at 10 you underutilise the connection and underestimate HOL impact. If you cap at 1000 you may exceed what the server allows and get <code>REFUSED_STREAM</code> errors that look like server overload.</p>
+<p><strong>Initial window sizes</strong> — HTTP/2 <code>SETTINGS_INITIAL_WINDOW_SIZE</code> (default 65,535 bytes) and QUIC <code>initial_max_data</code> / <code>initial_max_stream_data</code>. A small window forces frequent <code>WINDOW_UPDATE</code> frames adding RTT latency. A large window lets the sender blast data but risks bufferbloat in middleboxes. Match production values or you measure a different system.</p>
+<p><strong>Connection pooling limits</strong> — k6 <code>http2_max_concurrent_streams</code> per VU, JMeter <code>httpclient.socket.http.max-connections</code>, browser <code>network.http.max-persistent-connections-per-server</code>. If production clients open 6 connections per origin and your test opens 1 you change the multiplexing factor and the HOL blocking probability.</p>
+<h2>Detecting HOL blocking in your test data</h2>
+<p>Look for correlated latency spikes across streams on the same connection. In k6 export the <code>http2_stream_id</code> tag and plot latency by stream ID over time. A vertical band of high latency across many stream IDs at the same timestamp is a HOL event.</p>
+<p>In Wireshark filter <code>http2.streamid</code> and <code>tcp.analysis.retransmission</code>. Count how many distinct stream IDs have frames between the lost segment and its retransmission. That number is the blast radius.</p>
+<p>For HTTP/3 use <code>quic.stream_id</code> and <code>quic.packet_number</code>. Verify that a retransmission for stream 3 does not delay frames for stream 5. If it does your QUIC stack or server implementation has a bug.</p>
+<h2>Worked example: packet loss impact</h2>
+<p>Assume 10 ms RTT, 1% random packet loss, 100 concurrent streams per connection.</p>
+<p>HTTP/2: one lost packet triggers TCP retransmission timeout (RTO) of roughly 200 ms (Linux default min RTO). All 100 streams wait 200 ms. Expected added latency per request = 0.01 * 200 ms = 2 ms. But the 100 streams are correlated so the p99 sees the full 200 ms spike.</p>
+<p>HTTP/3: same loss affects one stream. That stream waits for QUIC loss recovery (typically 1-2 RTT = 10-20 ms with FACK or RACK). The other 99 streams proceed. Expected added latency per request = 0.01 * 15 ms = 0.15 ms. The p99 barely moves.</p>
+<p>If your test shows p99 45 ms on HTTP/2 and 44 ms on HTTP/3 you are not exercising enough loss or enough multiplexing. Dial loss to 2% and streams to 200. The gap should widen.</p>
+<h2>Checklist for protocol-aware load tests</h2>
+<ul>
+<li>[ ] Match production <code>SETTINGS_MAX_CONCURRENT_STREAMS</code> and QUIC <code>max_streams_bidi</code></li>
+<li>[ ] Match initial window sizes on client and server</li>
+<li>[ ] Use the same connection pool size per client as production browsers or API clients</li>
+<li>[ ] Inject packet loss at 0.5-2% using <code>tc qdisc netem loss</code> or a chaos proxy</li>
+<li>[ ] Capture per-stream latency tagged by connection ID and stream ID</li>
+<li>[ ] Plot latency heatmap by stream ID over time to spot correlated stalls</li>
+<li>[ ] Compare HTTP/2 and HTTP/3 runs with identical load shape and loss profile</li>
+<li>[ ] Verify server <code>SETTINGS</code> frame values in the handshake match expectations</li>
+</ul>
+<h2>When HTTP/2 still wins</h2>
+<p>If your traffic is low concurrency per client (under 10 streams) and loss is rare, HTTP/2 overhead is lower. QUIC adds crypto handshake cost (though 0-RTT helps) and user-space processing overhead. Some CDNs and load balancers still optimise HTTP/2 better. Test both. Do not assume HTTP/3 is faster for your workload.</p>
+<h2>Tool specifics</h2>
+<p>k6: set <code>http2: true</code> and <code>http2_max_concurrent_streams: 100</code> in options. Use <code>xk6-output-influxdb</code> to tag <code>http2_stream_id</code>. For HTTP/3 use the <code>http3</code> extension (experimental as of k6 0.53).</p>
+<p>JMeter: HTTP/2 sampler requires Java 11+. Set <code>httpclient.socket.http.max-connections</code> and <code>http2.maxStreams</code>. No native HTTP/3 support yet; use a QUIC-enabled reverse proxy in front.</p>
+<p>Playwright: launches real browser so it uses the browser's HTTP/2 and HTTP/3 stack. Control via <code>browserType.launch({ args: ['--enable-quic', '--quic-version=h3-29'] })</code>. Capture network timing via <code>page.on('response')</code> and correlate <code>request.timing</code>.</p>
+<h2>The trap of happy-path testing</h2>
+<p>A load test with zero loss and infinite bandwidth tells you nothing about protocol behaviour. The difference between HTTP/2 and HTTP/3 only appears under loss, reordering, or congestion. If your CI pipeline runs tests on a localhost loopback you will never see it. Run at least one test stage with <code>tc qdisc add dev eth0 root netem loss 1% delay 10ms</code> and compare.</p>
+<p>Your load test is not lying. It is just running a different protocol configuration than production. Fix the config and the numbers will align.</p>
+      </div>
+    </article>
+    <aside class="post-cta">
+      <h2>Need this done on your project?</h2>
+      <p>I help teams with testing, automation and performance engineering. Tell me what you're working on.</p>
+      <a class="btn btn-small" href="/#contact">Get in touch</a>
+      <a class="btn btn-ghost btn-small" href="/tools/">Performance calculators</a>
+    </aside>
+    <aside class="post-sub">
+      <form class="subscribe" data-endpoint="https://script.google.com/macros/s/AKfycbzvFENGzJ59oV9fx3Vc6CFzkjVpv5uFCx3Ob4zp_gfw0tNCXCI8TQYwJ9zQfkHQrARF/exec" hidden novalidate>
+        <div class="sub-text">
+          <h2>One performance deep dive a week</h2>
+          <p>Every Sunday: the week's posts and new calculators in one short email. Unsubscribe any time.</p>
+        </div>
+        <div class="sub-row">
+          <input type="email" name="email" required maxlength="200" placeholder="you@company.com" aria-label="Email address" autocomplete="email">
+          <button class="btn" type="submit">Subscribe</button>
+        </div>
+        <label class="hp" aria-hidden="true">Leave this empty<input name="company_site" tabindex="-1" autocomplete="off"></label>
+        <p class="sub-status" role="status" aria-live="polite"></p>
+      </form>
+    </aside>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Your load test misses HTTP/2 HOL blocking at the TCP layer", "description": "Why HTTP/2 head-of-line blocking at TCP skews load tests and how HTTP/3 QUIC streams change the game.", "datePublished": "2026-12-18", "url": "https://pawansinha.com.au/blog/your-load-test-misses-http-2-hol-blocking-at-the-tcp-layer/", "author": {"@type": "Person", "name": "Pawan Sinha", "url": "https://pawansinha.com.au/"}}</script>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="/"><span class="logo" aria-hidden="true"></span>Pawan Sinha</a>
+        <p>Software testing and performance engineering for teams that can't afford to ship bugs. Melbourne, Australia. Remote, hybrid or on-site.</p>
+        <p><a href="mailto:hello@pawansinha.com.au">hello@pawansinha.com.au</a> · <a href="https://www.linkedin.com/in/pawan-sinha-b5a356b6/" target="_blank" rel="noopener">LinkedIn</a></p>
+      </div>
+      <div>
+        <h2>Work with me</h2>
+        <a href="/#services">Services</a>
+        <a href="/#engage">Engagements</a>
+        <a href="/#work">Case studies</a>
+        <a href="/peak-readiness/">Peak-readiness load test</a>
+        <a href="/performance-testing-australia/">Performance testing in Australia</a>
+        <a href="/#contact">Book a free call</a>
+        <a href="/hire/">For recruiters</a>
+      </div>
+      <div>
+        <h2>Free resources</h2>
+        <a href="/interview-prep/">Interview prep</a>
+        <a href="/guides/">Guides</a>
+        <a href="/tools/">Calculators</a>
+        <a href="/interview-prep/practice/">Interview practice</a>
+        <a href="/course/k6/">k6 email course</a>
+        <a href="/peak-readiness/quiz/">Peak-readiness quiz</a>
+        <a href="/jobs/">Testing jobs</a>
+        <a href="/blog/">Blog</a>
+        <a href="/blog/feed.xml">RSS feed</a>
+      </div>
+      <div>
+        <h2>Built by me</h2>
+        <a href="/#projects">Projects</a>
+        <a href="/projects/deal-finder/">Melbourne Deal Finder</a>
+        <a href="/portfolio-template/">Portfolio Website Template</a>
+        <a href="/perf-advisor/">Perf Advisor</a>
+        <a href="/interview-prep/guide/">Interview Guide</a>
+        <a href="/templates/">Test templates</a>
+        <a href="/shop/">Shop</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© 2026 Pawan Sinha · Performance Testing Consultant</p>
+      <p><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · ABN 43 627 514 346</p>
+    </div>
+  </footer>
+  <script src="/chat.js" data-mode="services" data-endpoint="https://script.google.com/macros/s/AKfycbzvFENGzJ59oV9fx3Vc6CFzkjVpv5uFCx3Ob4zp_gfw0tNCXCI8TQYwJ9zQfkHQrARF/exec" data-booking-url="https://calendly.com/pawansinha4u/30min" defer></script>
+  <script src="/subscribe.js" defer></script>
+  <script src="/glow.js" defer></script>
+  <script src="/menu.js" defer></script>
+</body>
+</html>
