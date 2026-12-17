@@ -186,5 +186,9 @@
   "your-load-test-lies-ebpf-reveals-scheduler-and-disk-latency": {
     "date": "2026-12-16",
     "id": "urn:li:share:7538629181899718656"
+  },
+  "fixed-thresholds-miss-regressions-in-noisy-ci-runners": {
+    "date": "2026-12-17",
+    "id": "urn:li:share:7539138276738187266"
   }
 }
