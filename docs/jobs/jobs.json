@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T01:38:31+00:00",
+ "updated": "2026-12-17T23:58:01+00:00",
  "count": 150,
  "sources": {
   "himalayas": "ok",
@@ -271,19 +271,6 @@
    "first_seen": "2026-11-29T01:43:11+00:00"
   },
   {
-   "title": "Quality Engineer - Automation",
-   "company": "InfoTrust",
-   "location": "India",
-   "url": "https://himalayas.app/companies/infotrust/jobs/quality-engineer-automation?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/infotrust/jobs/quality-engineer-automation",
-   "posted": "2026-11-26T07:53:14+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 37,
-   "first_seen": "2026-11-27T03:19:16+00:00"
-  },
-  {
    "title": "Senior QA Analyst | AI-Assisted QA - Remote",
    "company": "McFadyen Digital",
    "location": "India",
@@ -334,19 +321,6 @@
    "region": "remote",
    "score": 35,
    "first_seen": "2026-11-29T01:43:11+00:00"
-  },
-  {
-   "title": "Software Development Engineer in Test",
-   "company": "Miratech",
-   "location": "Canada",
-   "url": "https://himalayas.app/companies/miratech/jobs/software-development-engineer-in-test?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/miratech/jobs/software-development-engineer-in-test",
-   "posted": "2026-11-26T08:53:04+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 35,
-   "first_seen": "2026-11-27T03:19:16+00:00"
   },
   {
    "title": "Workflow Developer & Tester",
@@ -425,6 +399,19 @@
    "region": "remote",
    "score": 34,
    "first_seen": "2026-11-08T00:02:04+00:00"
+  },
+  {
+   "title": "QA Automation Engineer",
+   "company": "Velocix Solutions USA Inc.",
+   "location": "India",
+   "url": "https://himalayas.app/companies/velocix-solutions-usa-inc/jobs/qa-automation-engineer-7422070892?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/velocix-solutions-usa-inc/jobs/qa-automation-engineer-7422070892",
+   "posted": "2026-12-17T12:04:42+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 33,
+   "first_seen": "2026-12-17T23:58:01+00:00"
   },
   {
    "title": "Senior Software Development Engineer in Test",
@@ -518,26 +505,13 @@
    "first_seen": "2026-11-28T02:58:48+00:00"
   },
   {
-   "title": "Lead QA Engineer",
-   "company": "CSC Generation",
-   "location": "Costa Rica",
-   "url": "https://himalayas.app/companies/csc-generation/jobs/lead-qa-engineer?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/csc-generation/jobs/lead-qa-engineer",
-   "posted": "2026-11-26T02:46:39+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 33,
-   "first_seen": "2026-11-27T03:19:16+00:00"
-  },
-  {
    "title": "QA Lead - Data Integration & ETL - English Required - LATAM",
    "company": "DaCodes",
-   "location": "Anguilla, Antigua and Barbuda, Argentina, Aruba, Bahamas, Barbados, Belize, Bermuda, Bolivia, Bonaire, Sint Eustatius and Saba, Brazil, Cayman Islands, Chile, Colombia, Costa Rica, Cuba, Dominica, Dominican Republic, Ecuador, El Salvador, Falkland Islands (Malvinas), Grenada, Guatemala, Guyana, Haiti, Honduras, Jamaica, Mexico, Montserrat, Nicaragua, Panama, Paraguay, Peru, Puerto Rico, Saint Kitts and Nevis, Saint Lucia, Saint Vincent and the Grenadines, South Georgia and the South Sandwich Islands, Suriname, Trinidad and Tobago, Turks and Caicos Islands, Uruguay, Venezuela, Virgin Islands, British, Virgin Islands, U.S.",
+   "location": "Mexico",
    "url": "https://himalayas.app/companies/dacodes/jobs/qa-lead-data-integration-etl-english-required-latam?utm_source=api",
    "source": "Himalayas",
    "id": "Himalayas:https://himalayas.app/companies/dacodes/jobs/qa-lead-data-integration-etl-english-required-latam",
-   "posted": "2026-12-09T18:40:50+00:00",
+   "posted": "2026-12-17T13:27:13+00:00",
    "group": "qa",
    "region": "remote",
    "score": 32,
@@ -594,6 +568,45 @@
    "region": "remote",
    "score": 32,
    "first_seen": "2026-12-02T16:27:39+00:00"
+  },
+  {
+   "title": "Senior Automation QA (JS) Engineer",
+   "company": "Description Ciklum",
+   "location": "Brazil",
+   "url": "https://himalayas.app/companies/description-ciklum/jobs/senior-automation-qa-js-engineer-7376289964?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/description-ciklum/jobs/senior-automation-qa-js-engineer-7376289964",
+   "posted": "2026-12-17T16:17:24+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 31,
+   "first_seen": "2026-12-17T23:58:01+00:00"
+  },
+  {
+   "title": "QA Automation Engineer",
+   "company": "Novara",
+   "location": "Canada",
+   "url": "https://himalayas.app/companies/novara/jobs/qa-automation-engineer?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/novara/jobs/qa-automation-engineer",
+   "posted": "2026-12-17T15:48:32+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 31,
+   "first_seen": "2026-12-17T23:58:01+00:00"
+  },
+  {
+   "title": "QA Automation Engineer -EviCore - Remote",
+   "company": "The Cigna Group",
+   "location": "United States",
+   "url": "https://himalayas.app/companies/the-cigna-group/jobs/qa-automation-engineer-evicore-remote?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/the-cigna-group/jobs/qa-automation-engineer-evicore-remote",
+   "posted": "2026-12-17T15:23:34+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 31,
+   "first_seen": "2026-12-17T23:58:01+00:00"
   },
   {
    "title": "Senior QA Test Engineer",
@@ -700,45 +713,6 @@
    "first_seen": "2026-11-05T01:07:09+00:00"
   },
   {
-   "title": "Senior Automation QA (JS) Engineer",
-   "company": "Description Ciklum",
-   "location": "India",
-   "url": "https://himalayas.app/companies/description-ciklum/jobs/senior-automation-qa-js-engineer?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/description-ciklum/jobs/senior-automation-qa-js-engineer",
-   "posted": "2026-11-27T13:11:56+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 31,
-   "first_seen": "2026-11-28T02:58:48+00:00"
-  },
-  {
-   "title": "Lead Test Automation Engineer",
-   "company": "Commencis (Commencis Teknoloji A.Ş.)",
-   "location": "Turkey",
-   "url": "https://himalayas.app/companies/commencis-commencis-teknoloji-a-s/jobs/lead-test-automation-engineer?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/commencis-commencis-teknoloji-a-s/jobs/lead-test-automation-engineer",
-   "posted": "2026-11-26T08:35:04+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 31,
-   "first_seen": "2026-11-27T03:19:16+00:00"
-  },
-  {
-   "title": "QA Automation Engineer",
-   "company": "Velocix Solutions USA Inc.",
-   "location": "Portugal",
-   "url": "https://himalayas.app/companies/velocix-solutions-usa-inc/jobs/qa-automation-engineer?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/velocix-solutions-usa-inc/jobs/qa-automation-engineer",
-   "posted": "2026-12-14T00:34:21+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 30,
-   "first_seen": "2026-12-14T09:12:41+00:00"
-  },
-  {
    "title": "Test Automation Engineer",
    "company": "Millennium Corporation",
    "location": "United States",
@@ -820,14 +794,14 @@
    "title": "QA Engineer",
    "company": "Newsweek",
    "location": "Argentina",
-   "url": "https://himalayas.app/companies/newsweek/jobs/qa-engineer?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/newsweek/jobs/qa-engineer",
-   "posted": "2026-12-16T20:51:33+00:00",
+   "url": "https://jobicy.com/jobs/169599-qa-engineer-7",
+   "source": "Jobicy",
+   "id": "Jobicy:169599",
+   "posted": "2026-12-17T11:39:54+00:00",
    "group": "qa",
    "region": "remote",
    "score": 29,
-   "first_seen": "2026-12-17T01:38:31+00:00"
+   "first_seen": "2026-12-17T23:58:01+00:00"
   },
   {
    "title": "Senior QA",
@@ -947,6 +921,19 @@
    "first_seen": "2026-11-01T13:08:02+00:00"
   },
   {
+   "title": "QA Automation Engineer (Senior)",
+   "company": "Digital Forms",
+   "location": "Poland",
+   "url": "https://himalayas.app/companies/digitalforms/jobs/qa-automation-engineer-senior?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/digitalforms/jobs/qa-automation-engineer-senior",
+   "posted": "2026-12-17T02:04:50+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 28,
+   "first_seen": "2026-12-17T23:58:01+00:00"
+  },
+  {
    "title": "[Job-32907] Senior SDET",
    "company": "CI&T",
    "location": "Brazil",
@@ -997,19 +984,6 @@
    "region": "remote",
    "score": 28,
    "first_seen": "2026-11-29T01:43:11+00:00"
-  },
-  {
-   "title": "[Job - 32255] Specialist SDET, Brazil",
-   "company": "CI&T",
-   "location": "Brazil",
-   "url": "https://himalayas.app/companies/ci-t/jobs/job-32255-specialist-sdet-brazil?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/ci-t/jobs/job-32255-specialist-sdet-brazil",
-   "posted": "2026-11-26T07:00:15+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 28,
-   "first_seen": "2026-11-27T03:19:16+00:00"
   },
   {
    "title": "Senior QA Engineer",
@@ -1259,19 +1233,6 @@
    "first_seen": "2026-12-01T09:36:50+00:00"
   },
   {
-   "title": "QA Automation Analyst",
-   "company": "J.D. Power",
-   "location": "Canada, United States",
-   "url": "https://himalayas.app/companies/j-d-power/jobs/qa-automation-analyst?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/j-d-power/jobs/qa-automation-analyst",
-   "posted": "2026-11-26T12:35:59+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 25,
-   "first_seen": "2026-11-27T03:19:16+00:00"
-  },
-  {
    "title": "QA Automation Engineer",
    "company": "Creatio",
    "location": "Ukraine",
@@ -1402,19 +1363,6 @@
    "first_seen": "2026-12-07T02:07:30+00:00"
   },
   {
-   "title": "Software Development Engineer in Test - Poland remote",
-   "company": "Akamai Technologies",
-   "location": "Poland",
-   "url": "https://himalayas.app/companies/akamai-technologies/jobs/software-development-engineer-in-test-poland-remote?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/akamai-technologies/jobs/software-development-engineer-in-test-poland-remote",
-   "posted": "2026-11-26T05:41:34+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 23,
-   "first_seen": "2026-11-27T03:19:16+00:00"
-  },
-  {
    "title": "[ISO] Senior Test Automation Engineer (.NET / C#, Playwright)",
    "company": "Software Mind",
    "location": "Poland",
@@ -1532,6 +1480,19 @@
    "first_seen": "2026-12-11T10:40:25+00:00"
   },
   {
+   "title": "ServiceNow Quality Assurance Engineer",
+   "company": "Evora IT Solutions",
+   "location": "Brazil",
+   "url": "https://himalayas.app/companies/evora-it-solutions/jobs/servicenow-quality-assurance-engineer?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/evora-it-solutions/jobs/servicenow-quality-assurance-engineer",
+   "posted": "2026-12-17T01:21:08+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 21,
+   "first_seen": "2026-12-17T23:58:01+00:00"
+  },
+  {
    "title": "Frontend Senior II Software Development Engineer in Test",
    "company": "Akamai Technologies",
    "location": "Czechia",
@@ -1647,6 +1608,32 @@
    "region": "remote",
    "score": 21,
    "first_seen": "2026-12-15T15:08:44+00:00"
+  },
+  {
+   "title": "Senior QA Engineer",
+   "company": "Dexory",
+   "location": "United Kingdom",
+   "url": "https://himalayas.app/companies/dexory/jobs/senior-qa-engineer?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/dexory/jobs/senior-qa-engineer",
+   "posted": "2026-12-17T15:32:50+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 20,
+   "first_seen": "2026-12-17T23:58:01+00:00"
+  },
+  {
+   "title": "Web Automation Test Engineer",
+   "company": "Caylent",
+   "location": "Mexico",
+   "url": "https://jobicy.com/jobs/169603-web-automation-test-engineer-3",
+   "source": "Jobicy",
+   "id": "Jobicy:169603",
+   "posted": "2026-12-17T11:40:02+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 20,
+   "first_seen": "2026-12-17T23:58:01+00:00"
   },
   {
    "title": "Senior Lead QA Engineer",
@@ -1790,6 +1777,19 @@
    "region": "remote",
    "score": 19,
    "first_seen": "2026-12-11T10:40:25+00:00"
+  },
+  {
+   "title": "QA Engineer / Tester",
+   "company": "3173 Company Limited",
+   "location": "United Kingdom",
+   "url": "https://himalayas.app/companies/3173-company-limited/jobs/qa-engineer-tester?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/3173-company-limited/jobs/qa-engineer-tester",
+   "posted": "2026-12-17T09:38:17+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 18,
+   "first_seen": "2026-12-17T23:58:01+00:00"
   },
   {
    "title": "Senior Data QA Engineer - Remote",
