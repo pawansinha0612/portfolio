@@ -8,6 +8,13 @@
     <description>Deep dives on performance engineering, load testing and capacity planning.</description>
     <language>en-au</language>
     <item>
+      <title>Fixed thresholds miss regressions in noisy CI runners</title>
+      <link>https://pawansinha.com.au/blog/fixed-thresholds-miss-regressions-in-noisy-ci-runners/</link>
+      <guid>https://pawansinha.com.au/blog/fixed-thresholds-miss-regressions-in-noisy-ci-runners/</guid>
+      <pubDate>Thu, 17 Dec 2026 08:00:00 +1100</pubDate>
+      <description>CI runners add noise that hides real regressions and triggers false alarms. Compare distributions with change-point detection instead of chasing single-run thresholds.</description>
+    </item>
+    <item>
       <title>Your AWR report shows high DB time but CPU is idle</title>
       <link>https://pawansinha.com.au/blog/your-awr-report-shows-high-db-time-but-cpu-is-idle/</link>
       <guid>https://pawansinha.com.au/blog/your-awr-report-shows-high-db-time-but-cpu-is-idle/</guid>
@@ -209,13 +216,6 @@
       <guid>https://pawansinha.com.au/blog/your-load-test-masking-concurrency-bugs/</guid>
       <pubDate>Wed, 18 Nov 2026 08:00:00 +1100</pubDate>
       <description>Why green load tests miss race conditions, lost updates, deadlocks and pool starvation, how to design tests that provoke them (hot keys, contention windows, invariants), and the exact signals that prove them in the JVM, the connection pool and the database.</description>
-    </item>
-    <item>
-      <title>Your AI feature will hit the token limit before the request limit</title>
-      <link>https://pawansinha.com.au/blog/your-ai-feature-will-hit-the-token-limit-before-the-request/</link>
-      <guid>https://pawansinha.com.au/blog/your-ai-feature-will-hit-the-token-limit-before-the-request/</guid>
-      <pubDate>Tue, 17 Nov 2026 08:00:00 +1100</pubDate>
-      <description>How to budget tokens per minute for an LLM feature, why reserved max_tokens and agent loops break capacity plans, and how to measure, cap and load test token usage before launch.</description>
     </item>
   </channel>
 </rss>
