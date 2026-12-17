@@ -190,5 +190,9 @@
   "fixed-thresholds-miss-regressions-in-noisy-ci-runners": {
     "date": "2026-12-17",
     "id": "urn:li:share:7539138276738187266"
+  },
+  "your-load-test-misses-http-2-hol-blocking-at-the-tcp-layer": {
+    "date": "2026-12-18",
+    "id": "urn:li:share:7539472450829393920"
   }
 }
