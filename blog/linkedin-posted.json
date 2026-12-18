@@ -194,5 +194,9 @@
   "your-load-test-misses-http-2-hol-blocking-at-the-tcp-layer": {
     "date": "2026-12-18",
     "id": "urn:li:share:7539472450829393920"
+  },
+  "your-serverless-cold-start-is-not-the-init-phase": {
+    "date": "2026-12-19",
+    "id": "urn:li:share:7539835183160770560"
   }
 }
