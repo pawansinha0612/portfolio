@@ -8,6 +8,13 @@
     <description>Deep dives on performance engineering, load testing and capacity planning.</description>
     <language>en-au</language>
     <item>
+      <title>Your serverless cold start is not the init phase</title>
+      <link>https://pawansinha.com.au/blog/your-serverless-cold-start-is-not-the-init-phase/</link>
+      <guid>https://pawansinha.com.au/blog/your-serverless-cold-start-is-not-the-init-phase/</guid>
+      <pubDate>Sat, 19 Dec 2026 08:00:00 +1100</pubDate>
+      <description>Cold starts hide in downstream connection pools, concurrency limits and snapshot restore latency. Measure each layer before you optimise the wrong one.</description>
+    </item>
+    <item>
       <title>Your load test misses HTTP/2 HOL blocking at the TCP layer</title>
       <link>https://pawansinha.com.au/blog/your-load-test-misses-http-2-hol-blocking-at-the-tcp-layer/</link>
       <guid>https://pawansinha.com.au/blog/your-load-test-misses-http-2-hol-blocking-at-the-tcp-layer/</guid>
@@ -209,13 +216,6 @@
       <guid>https://pawansinha.com.au/blog/your-p99-is-a-lie-when-you-average-across-pods/</guid>
       <pubDate>Fri, 20 Nov 2026 08:00:00 +1100</pubDate>
       <description>Why averaging p99 across pods, load generators or time windows gives a latency no request had, how to merge histograms in Prometheus, how big histogram_quantile&#x27;s bucket error really is, and what native histograms change.</description>
-    </item>
-    <item>
-      <title>One retry turned a 6% 429 rate into 25%</title>
-      <link>https://pawansinha.com.au/blog/your-429s-turn-6-into-25-why-naive-retries-fail/</link>
-      <guid>https://pawansinha.com.au/blog/your-429s-turn-6-into-25-why-naive-retries-fail/</guid>
-      <pubDate>Thu, 19 Nov 2026 08:00:00 +1100</pubDate>
-      <description>Why immediate retries against a rate limit multiply rejections without helping a single extra user, the maths behind it, and the retry design that works: Retry-After, jittered backoff, retry budgets, client-side rate limiting and queues.</description>
     </item>
   </channel>
 </rss>

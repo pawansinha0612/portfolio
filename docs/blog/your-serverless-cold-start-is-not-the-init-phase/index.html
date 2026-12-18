@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your serverless cold start is not the init phase — Pawan Sinha</title>
+  <meta name="description" content="Deep dive on serverless cold starts: init phase, provisioned concurrency, SnapStart, concurrency limits and downstream exhaustion.">
+  <meta property="og:title" content="Your serverless cold start is not the init phase — Pawan Sinha">
+  <meta property="og:description" content="Deep dive on serverless cold starts: init phase, provisioned concurrency, SnapStart, concurrency limits and downstream exhaustion.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://pawansinha.com.au/blog/your-serverless-cold-start-is-not-the-init-phase/">
+  <meta property="og:image" content="https://pawansinha.com.au/blog/your-serverless-cold-start-is-not-the-init-phase/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://pawansinha.com.au/blog/your-serverless-cold-start-is-not-the-init-phase/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://pawansinha.com.au/blog/your-serverless-cold-start-is-not-the-init-phase/">
+  <link rel="alternate" type="application/rss+xml" title="Pawan Sinha's blog" href="https://pawansinha.com.au/blog/feed.xml">
+  <meta name="theme-color" content="#2557d6">
+  <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/chat.css">
+  <style>
+    .blog-hero { padding: 64px 16px 24px; }
+    .blog-hero h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.12; margin: 0 0 14px; }
+    .post-meta { color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+    .post-list { display: flex; flex-direction: column; gap: 14px; padding: 8px 16px 64px; max-width: 800px; }
+    .post-card { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; text-decoration: none; color: var(--text); box-shadow: var(--shadow); }
+    .post-card:hover { border-color: var(--accent); }
+    .post-card h2 { font-size: 20px; margin: 6px 0 8px; line-height: 1.3; }
+    .post-card p { margin: 0 0 10px; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .article { max-width: 720px; padding: 0 16px 48px; font-size: 17px; line-height: 1.75; }
+    .article h2 { font-size: 24px; margin: 36px 0 10px; line-height: 1.3; }
+    .article h3 { font-size: 19px; margin: 28px 0 8px; }
+    .article p, .article ul, .article ol { margin: 0 0 16px; }
+    .article pre { background: var(--alt); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; overflow-x: auto; font: 500 13.5px/1.6 "JetBrains Mono", monospace; }
+    .article code { font: 500 14px "JetBrains Mono", monospace; background: var(--alt); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+    .article pre code { background: none; padding: 0; font-size: inherit; overflow-wrap: normal; }
+    .article blockquote { margin: 0 0 16px; padding: 10px 16px; border-left: 3px solid var(--accent-2); background: var(--alt); border-radius: 0 10px 10px 0; }
+    .article table { border-collapse: collapse; width: 100%; margin: 0 0 16px; font-size: 15px; display: block; overflow-x: auto; }
+    .article th, .article td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    .article th { background: var(--alt); }
+    .post-cta { max-width: 720px; margin: 0 16px 64px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+    .post-cta h2 { margin: 0 0 6px; font-size: 20px; }
+    .post-cta p { margin: 0 0 14px; color: var(--muted); }
+    .empty { color: var(--muted); }
+    .post-sub { max-width: 720px; margin: 0 16px; }
+    .post-sub .subscribe { margin: 0 0 64px; }
+    .blog-index-sub { max-width: 800px; padding: 0 16px; }
+    .blog-index-sub .subscribe { margin: 0 0 64px; }
+    @media (max-width: 600px) { .blog-hero { padding-top: 40px; } .article { font-size: 16px; } }
+  </style>
+  <!-- AdSense (content pages only) -->
+  <meta name="google-adsense-account" content="ca-pub-8128510632378263">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8128510632378263" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/"><span class="logo" aria-hidden="true"></span>Pawan Sinha</a>
+      <nav id="site-menu" aria-label="Main">
+        <a href="/#services">Services</a>
+        <a href="/#work">Work</a>
+        <a href="/tools/">Tools</a>
+        <a href="/learn/">Learn</a>
+        <a href="/blog/" aria-current="page">Blog</a>
+        <a href="/#contact" class="btn btn-small">Hire me</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><span></span></button>
+    </div>
+  </header>
+  <main class="wrap" style="padding: 0;">
+    <article>
+      <header class="blog-hero">
+        <p class="eyebrow"><a href="/blog/" style="text-decoration:none">← Blog</a></p>
+        <h1>Your serverless cold start is not the init phase</h1>
+        <div class="post-meta"><span>19 December 2026</span><span>6 min read</span><div class="tags"><span class="tag">Performance</span><span class="tag">Serverless</span><span class="tag">AWS Lambda</span><span class="tag">Observability</span></div></div>
+      </header>
+      <div class="article">
+<p>Your load test shows p99 latency at 200 ms. The same endpoint in production hits 8 seconds at 3 am when traffic wakes up. The function code has not changed. The init duration metric reports 120 ms. Something else is adding 7.8 seconds and it is not the runtime initialisation.</p>
+<p>Cold start is a label applied to several distinct latency sources. The init phase — runtime bootstrap, dependency loading, static initialisation — is only the first. Provisioned concurrency and SnapStart move or hide that phase. Concurrency limits queue invocations before they reach your code. Downstream connection pools exhaust when hundreds of microVMs wake simultaneously. Each layer has a different signature and a different fix.</p>
+<h2>The init phase is measurable and bounded</h2>
+<p>Init duration is the time from microVM start to the first instruction of your handler. AWS reports it as <code>InitDuration</code> in the platform logs. For a typical Node.js function with 15 MB of dependencies it is 80 to 200 ms. For a 120 MB Java uber-jar it can exceed 2 seconds. The distribution is tight because the work is deterministic: file system reads, module parsing, class loading.</p>
+<p>You can see the exact breakdown with AWS Lambda Extensions or by instrumenting the runtime yourself. A common pattern is to log timestamps at module load, at database client construction, at the first query. The gap between the last import and the first handler line is your real init cost.</p>
+<p>Provisioned concurrency keeps microVMs warm so init runs before traffic arrives. You pay for the warm instances whether they serve requests or not. The trade-off is cost versus tail latency. If your traffic pattern has predictable ramps — batch jobs at 2 am, marketing push at 9 am — schedule provisioned concurrency to scale up 10 minutes before the ramp. The <code>GetProvisionedConcurrencyConfig</code> API returns <code>Status: READY</code> when the pool is fully initialised.</p>
+<h2>SnapStart moves init to publish time</h2>
+<p>SnapStart (Java 11+, 17, 21) snapshots the memory state after init completes. On first invoke the microVM restores from that snapshot. Restore latency is typically 100 to 300 ms versus 1 to 3 seconds for full init. The mechanism uses Firecracker snapshots and a copy-on-write memory file. The restored process continues from the snapshot point with the same heap, same JIT compiled code, same open file descriptors.</p>
+<p>Two caveats. First, any state captured in the snapshot becomes shared across invocations. Random seeds, connection objects, cached credentials — all are duplicated. You must register a <code>beforeSnapshot</code> hook to close connections and a <code>afterRestore</code> hook to reopen them. Second, SnapStart does not eliminate cold starts. It replaces init latency with restore latency. If your p99 target is 50 ms the restore tail still breaks it.</p>
+<h2>Concurrency limits queue before your code runs</h2>
+<p>AWS enforces two limits. Account concurrency limit (default 1000) caps simultaneous invocations across all functions. Reserved concurrency dedicates a slice to a specific function. When either limit is hit new invocations are throttled and return 429. The caller sees a <code>TooManyRequestsException</code>. The invocation never reaches your handler so <code>InitDuration</code> and <code>Duration</code> are not recorded.</p>
+<p>Burst concurrency allows a function to exceed its reserved limit by up to 500 instances per minute in most regions. After the burst the function is rate limited to the reserved concurrency. If your traffic spike is faster than 500 new instances per minute the excess queues at the service frontend. The queue time is invisible to CloudWatch metrics. You detect it by correlating <code>Throttles</code> with upstream latency — API Gateway <code>Latency</code> or ALB <code>TargetResponseTime</code> will show the wait.</p>
+<p>A typical case: reserved concurrency set to 50. Traffic jumps from 10 to 200 req/s. The first 50 execute. The next 450 burst over 60 seconds. The remaining 100 req/s are throttled. Upstream latency grows linearly as the queue backs up. The fix is either raise reserved concurrency or implement client-side retry with jitter and a circuit breaker.</p>
+<h2>Downstream connection exhaustion is the silent killer</h2>
+<p>This is the layer most teams miss. Each microVM that cold starts creates its own connection pool to RDS, ElastiCache, DocumentDB, or an external API. If 200 microVMs wake in the same second and each opens a 10 connection pool you demand 2000 connections instantly. RDS <code>max_connections</code> defaults to a few thousand. The database rejects new connections. Your function retries. Latency spikes.</p>
+<p>The signature is distinct from init latency. <code>InitDuration</code> is low. <code>Duration</code> is high. Database <code>DatabaseConnections</code> metric spikes then flatlines at the limit. Application logs show <code>connection timeout</code> or <code>pool exhausted</code>. The fix is not more Lambda concurrency. It is connection pooling architecture.</p>
+<p>Use RDS Proxy for MySQL and PostgreSQL. It multiplexes thousands of Lambda connections onto a few hundred database connections. For Redis use a sidecar proxy like <code>redis-proxy</code> or move to ElastiCache serverless which handles connection scaling. For HTTP dependencies configure a shared HTTP client with connection limits and timeouts. In Node.js <code>undici</code> with <code>Pool</code> options. In Java <code>HttpClient</code> with <code>connectionPool</code>. In Go <code>http.DefaultTransport</code> with <code>MaxIdleConnsPerHost</code>.</p>
+<h2>How to attribute latency to the right layer</h2>
+<p>Add structured logging with these fields on every invocation:</p>
+<pre><code class="language-json">{
+  &quot;requestId&quot;: &quot;$AWS_LAMBDA_REQUEST_ID&quot;,
+  &quot;initDurationMs&quot;: 120,
+  &quot;restoreDurationMs&quot;: 0,
+  &quot;handlerStartEpochMs&quot;: 1725000000123,
+  &quot;dbPoolAcquireMs&quot;: 45,
+  &quot;dbQueryMs&quot;: 12,
+  &quot;httpClientAcquireMs&quot;: 8,
+  &quot;totalDurationMs&quot;: 195
+}
+</code></pre>
+<p><code>restoreDurationMs</code> is non-zero only for SnapStart. Capture it in the <code>afterRestore</code> hook. <code>handlerStartEpochMs</code> lets you compute queue time: <code>handlerStartEpochMs - requestArrivalEpochMs</code>. If queue time is high you have a concurrency limit problem. If <code>dbPoolAcquireMs</code> spikes when <code>initDurationMs</code> is low you have connection exhaustion.</p>
+<p>Build a dashboard that splits p99 by these components. A typical breakdown for a Java function with SnapStart at 3 am wake-up:</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>p50 (ms)</th>
+<th>p99 (ms)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Queue (throttle)</td>
+<td>0</td>
+<td>4200</td>
+</tr>
+<tr>
+<td>Restore</td>
+<td>180</td>
+<td>320</td>
+</tr>
+<tr>
+<td>Handler (excl downstream)</td>
+<td>15</td>
+<td>40</td>
+</tr>
+<tr>
+<td>DB pool acquire</td>
+<td>5</td>
+<td>3800</td>
+</tr>
+<tr>
+<td>DB query</td>
+<td>8</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Total</td>
+<td>208</td>
+<td>8385</td>
+</tr>
+</tbody>
+</table>
+<p>The p99 is dominated by queue time and DB pool acquire. Optimising the handler or adding provisioned concurrency would not move the needle.</p>
+<h2>Decision checklist</h2>
+<ul>
+<li><strong>Init &gt; 500 ms and traffic unpredictable</strong> → Provisioned concurrency with scheduled scaling</li>
+<li><strong>Init &gt; 1 s, Java runtime, predictable publish cadence</strong> → SnapStart with before/after hooks</li>
+<li><strong>Throttles &gt; 0 at peak</strong> → Raise reserved concurrency or request account limit increase</li>
+<li><strong>DB connections spike at cold start</strong> → RDS Proxy or connection pool sizing (max 5 per microVM)</li>
+<li><strong>External API timeouts at cold start</strong> → Shared HTTP client with circuit breaker</li>
+<li><strong>p99 queue time &gt; 1 s</strong> → Client-side retry with exponential backoff and jitter</li>
+</ul>
+<h2>The maths of burst scaling</h2>
+<p>Burst allowance is 500 instances per minute per function per region. That is 8.33 instances per second. If your cold start rate exceeds this the service frontend queues. Little's Law applies: <code>L = λ × W</code>. Queue length <code>L</code> equals arrival rate <code>λ</code> times wait time <code>W</code>. If 100 req/s arrive and only 8.33/s can start, <code>L</code> grows by 91.67 per second. After 10 seconds the queue holds 917 requests. Average wait <code>W = L / λ = 9.17 s</code>. The p99 wait is higher because the queue is not FIFO at the microVM level.</p>
+<p>Provisioned concurrency bypasses the burst limit because instances are already running. The cost is <code>provisioned_concurrency × duration × memory_GB × $0.0000000167</code> per GB-second (US-East-1). For 100 provisioned instances at 1 GB for a full month: <code>100 × 2,592,000 × 1 × 0.0000000167 = $4.33</code> per month plus request charges. Compare to the revenue loss of 8 second p99.</p>
+<h2>What not to do</h2>
+<p>Do not increase function memory solely to speed up init. Memory scales CPU proportionally. A 128 MB function gets 1/64 vCPU. A 10,240 MB function gets 6 vCPU. Init is often I/O bound (loading JARs, node_modules) not CPU bound. The speedup plateaus at 2 to 3 GB. Measure first.</p>
+<p>Do not set reserved concurrency to the account limit. One misbehaving function starves the others. Use per-function reserved concurrency and monitor <code>ConcurrentExecutions</code> per function.</p>
+<p>Do not rely on <code>InitDuration</code> alone. It misses queue time, restore time, and downstream contention. The only complete view is end-to-end tracing with the breakdown fields above.</p>
+<p>Cold start is a systems problem not a function problem. The init phase is the easiest to measure and the easiest to fix. The downstream effects are where the real latency lives. Instrument each layer. Attribute the p99. Fix the component that actually owns the tail.</p>
+      </div>
+    </article>
+    <aside class="post-cta">
+      <h2>Need this done on your project?</h2>
+      <p>I help teams with testing, automation and performance engineering. Tell me what you're working on.</p>
+      <a class="btn btn-small" href="/#contact">Get in touch</a>
+      <a class="btn btn-ghost btn-small" href="/tools/">Performance calculators</a>
+    </aside>
+    <aside class="post-sub">
+      <form class="subscribe" data-endpoint="https://script.google.com/macros/s/AKfycbzvFENGzJ59oV9fx3Vc6CFzkjVpv5uFCx3Ob4zp_gfw0tNCXCI8TQYwJ9zQfkHQrARF/exec" hidden novalidate>
+        <div class="sub-text">
+          <h2>One performance deep dive a week</h2>
+          <p>Every Sunday: the week's posts and new calculators in one short email. Unsubscribe any time.</p>
+        </div>
+        <div class="sub-row">
+          <input type="email" name="email" required maxlength="200" placeholder="you@company.com" aria-label="Email address" autocomplete="email">
+          <button class="btn" type="submit">Subscribe</button>
+        </div>
+        <label class="hp" aria-hidden="true">Leave this empty<input name="company_site" tabindex="-1" autocomplete="off"></label>
+        <p class="sub-status" role="status" aria-live="polite"></p>
+      </form>
+    </aside>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Your serverless cold start is not the init phase", "description": "Deep dive on serverless cold starts: init phase, provisioned concurrency, SnapStart, concurrency limits and downstream exhaustion.", "datePublished": "2026-12-19", "url": "https://pawansinha.com.au/blog/your-serverless-cold-start-is-not-the-init-phase/", "author": {"@type": "Person", "name": "Pawan Sinha", "url": "https://pawansinha.com.au/"}}</script>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="/"><span class="logo" aria-hidden="true"></span>Pawan Sinha</a>
+        <p>Software testing and performance engineering for teams that can't afford to ship bugs. Melbourne, Australia. Remote, hybrid or on-site.</p>
+        <p><a href="mailto:hello@pawansinha.com.au">hello@pawansinha.com.au</a> · <a href="https://www.linkedin.com/in/pawan-sinha-b5a356b6/" target="_blank" rel="noopener">LinkedIn</a></p>
+      </div>
+      <div>
+        <h2>Work with me</h2>
+        <a href="/#services">Services</a>
+        <a href="/#engage">Engagements</a>
+        <a href="/#work">Case studies</a>
+        <a href="/peak-readiness/">Peak-readiness load test</a>
+        <a href="/performance-testing-australia/">Performance testing in Australia</a>
+        <a href="/#contact">Book a free call</a>
+        <a href="/hire/">For recruiters</a>
+      </div>
+      <div>
+        <h2>Free resources</h2>
+        <a href="/interview-prep/">Interview prep</a>
+        <a href="/guides/">Guides</a>
+        <a href="/tools/">Calculators</a>
+        <a href="/interview-prep/practice/">Interview practice</a>
+        <a href="/course/k6/">k6 email course</a>
+        <a href="/peak-readiness/quiz/">Peak-readiness quiz</a>
+        <a href="/jobs/">Testing jobs</a>
+        <a href="/blog/">Blog</a>
+        <a href="/blog/feed.xml">RSS feed</a>
+      </div>
+      <div>
+        <h2>Built by me</h2>
+        <a href="/#projects">Projects</a>
+        <a href="/projects/deal-finder/">Melbourne Deal Finder</a>
+        <a href="/portfolio-template/">Portfolio Website Template</a>
+        <a href="/perf-advisor/">Perf Advisor</a>
+        <a href="/interview-prep/guide/">Interview Guide</a>
+        <a href="/templates/">Test templates</a>
+        <a href="/shop/">Shop</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© 2026 Pawan Sinha · Performance Testing Consultant</p>
+      <p><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · ABN 43 627 514 346</p>
+    </div>
+  </footer>
+  <script src="/chat.js" data-mode="services" data-endpoint="https://script.google.com/macros/s/AKfycbzvFENGzJ59oV9fx3Vc6CFzkjVpv5uFCx3Ob4zp_gfw0tNCXCI8TQYwJ9zQfkHQrARF/exec" data-booking-url="https://calendly.com/pawansinha4u/30min" defer></script>
+  <script src="/subscribe.js" defer></script>
+  <script src="/glow.js" defer></script>
+  <script src="/menu.js" defer></script>
+</body>
+</html>
