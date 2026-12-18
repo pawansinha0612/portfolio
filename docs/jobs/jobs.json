@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T23:58:01+00:00",
+ "updated": "2026-12-18T23:56:57+00:00",
  "count": 150,
  "sources": {
   "himalayas": "ok",
@@ -492,19 +492,6 @@
    "first_seen": "2026-12-01T09:36:50+00:00"
   },
   {
-   "title": "Lead QA Automation Engineer (FT/REMOTE) (Perm. work status req'd.)",
-   "company": "CorroHealth",
-   "location": "United States",
-   "url": "https://himalayas.app/companies/corrohealth/jobs/lead-qa-automation-engineer-ft-remote-perm-work-status-req-d?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/corrohealth/jobs/lead-qa-automation-engineer-ft-remote-perm-work-status-req-d",
-   "posted": "2026-11-27T23:16:29+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 33,
-   "first_seen": "2026-11-28T02:58:48+00:00"
-  },
-  {
    "title": "QA Lead - Data Integration & ETL - English Required - LATAM",
    "company": "DaCodes",
    "location": "Mexico",
@@ -713,6 +700,32 @@
    "first_seen": "2026-11-05T01:07:09+00:00"
   },
   {
+   "title": "(Senior) Business Performance Analyst (all genders)",
+   "company": "Foodji GmbH",
+   "location": "München, Bayern, Deutschland",
+   "url": "https://www.arbeitnow.com/jobs/companies/foodji-gmbh/senior-business-performance-analyst-all-genders-munchen-39560",
+   "source": "Arbeitnow",
+   "id": "Arbeitnow:senior-business-performance-analyst-all-genders-munchen-39560",
+   "posted": "2026-12-18T18:51:59+00:00",
+   "group": "perf",
+   "region": "onsite",
+   "score": 30,
+   "first_seen": "2026-12-18T23:56:57+00:00"
+  },
+  {
+   "title": "Test Automation Engineer",
+   "company": "Markon Solutions",
+   "location": "United States",
+   "url": "https://himalayas.app/companies/markon-solutions/jobs/test-automation-engineer?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/markon-solutions/jobs/test-automation-engineer",
+   "posted": "2026-12-18T00:27:05+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 30,
+   "first_seen": "2026-12-18T23:56:57+00:00"
+  },
+  {
    "title": "Test Automation Engineer",
    "company": "Millennium Corporation",
    "location": "United States",
@@ -724,19 +737,6 @@
    "region": "remote",
    "score": 30,
    "first_seen": "2026-12-13T08:55:22+00:00"
-  },
-  {
-   "title": "(Senior) Business Performance Analyst (all genders)",
-   "company": "Foodji GmbH",
-   "location": "München, Bayern, Deutschland",
-   "url": "https://www.arbeitnow.com/jobs/companies/foodji-gmbh/senior-business-performance-analyst-all-genders-munchen-25135",
-   "source": "Arbeitnow",
-   "id": "Arbeitnow:senior-business-performance-analyst-all-genders-munchen-25135",
-   "posted": "2026-12-10T00:31:27+00:00",
-   "group": "perf",
-   "region": "onsite",
-   "score": 30,
-   "first_seen": "2026-12-10T09:04:50+00:00"
   },
   {
    "title": "Senior Test Engineer (m/w/d) für Brandenburg, Braunschweig, Berlin",
@@ -793,15 +793,15 @@
   {
    "title": "QA Engineer",
    "company": "Newsweek",
-   "location": "Argentina",
-   "url": "https://jobicy.com/jobs/169599-qa-engineer-7",
-   "source": "Jobicy",
-   "id": "Jobicy:169599",
-   "posted": "2026-12-17T11:39:54+00:00",
+   "location": "Uruguay",
+   "url": "https://himalayas.app/companies/newsweek/jobs/qa-engineer-3902481470?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/newsweek/jobs/qa-engineer-3902481470",
+   "posted": "2026-12-18T10:10:09+00:00",
    "group": "qa",
    "region": "remote",
    "score": 29,
-   "first_seen": "2026-12-17T23:58:01+00:00"
+   "first_seen": "2026-12-18T23:56:57+00:00"
   },
   {
    "title": "Senior QA",
@@ -1272,32 +1272,6 @@
    "first_seen": "2026-11-28T02:58:48+00:00"
   },
   {
-   "title": "Automation Test Engineer (f/m/d)",
-   "company": "Black Semiconductor GmbH",
-   "location": "Aachen, Germany",
-   "url": "https://www.arbeitnow.com/jobs/companies/black-semiconductor-gmbh/automation-test-engineer-aachen-225432",
-   "source": "Arbeitnow",
-   "id": "Arbeitnow:automation-test-engineer-aachen-225432",
-   "posted": "2026-11-27T12:40:15+00:00",
-   "group": "qa",
-   "region": "onsite",
-   "score": 24,
-   "first_seen": "2026-11-28T02:58:48+00:00"
-  },
-  {
-   "title": "Automation Test Engineer (f/m/d)",
-   "company": "Black Semiconductor",
-   "location": "Germany",
-   "url": "https://himalayas.app/companies/blacksemi/jobs/automation-test-engineer-f-m-d?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/blacksemi/jobs/automation-test-engineer-f-m-d",
-   "posted": "2026-11-27T00:38:32+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 24,
-   "first_seen": "2026-11-27T03:19:16+00:00"
-  },
-  {
    "title": "QA Engineer",
    "company": "AIS (Applied Information Sciences)",
    "location": "United States",
@@ -1478,6 +1452,32 @@
    "region": "remote",
    "score": 22,
    "first_seen": "2026-12-11T10:40:25+00:00"
+  },
+  {
+   "title": "2003 -Software QA Engineer",
+   "company": "Softgic",
+   "location": "Guatemala",
+   "url": "https://himalayas.app/companies/softgic/jobs/2003-software-qa-engineer?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/softgic/jobs/2003-software-qa-engineer",
+   "posted": "2026-12-18T20:03:53+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 21,
+   "first_seen": "2026-12-18T23:56:57+00:00"
+  },
+  {
+   "title": "Lead Product Quality Engineer & Test Automation",
+   "company": "Neuralconcept",
+   "location": "Lausanne",
+   "url": "https://www.arbeitnow.ch/jobs/companies/neuralconcept/lead-product-quality-engineer-test-automation-lausanne-253847",
+   "source": "Arbeitnow",
+   "id": "Arbeitnow:lead-product-quality-engineer-test-automation-lausanne-253847",
+   "posted": "2026-12-18T09:40:11+00:00",
+   "group": "qa",
+   "region": "onsite",
+   "score": 21,
+   "first_seen": "2026-12-18T23:56:57+00:00"
   },
   {
    "title": "ServiceNow Quality Assurance Engineer",
@@ -1896,6 +1896,19 @@
    "first_seen": "2026-12-15T15:08:44+00:00"
   },
   {
+   "title": "Senior Quality Assurance Automation Engineer - Lima, Peru",
+   "company": "Stellus Rx",
+   "location": "Peru",
+   "url": "https://himalayas.app/companies/stellus-rx/jobs/senior-quality-assurance-automation-engineer-lima-peru?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/stellus-rx/jobs/senior-quality-assurance-automation-engineer-lima-peru",
+   "posted": "2026-12-18T09:10:21+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 17,
+   "first_seen": "2026-12-18T23:56:57+00:00"
+  },
+  {
    "title": "Senior Tester- Test Automation & Data Analytics (Full-time, Remote)",
    "company": "Integrity Management Services, Inc.",
    "location": "United States",
@@ -1942,19 +1955,6 @@
    "source": "Jobicy",
    "id": "Jobicy:162052",
    "posted": "2026-12-14T03:23:18+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 17,
-   "first_seen": "2026-12-14T09:12:41+00:00"
-  },
-  {
-   "title": "Quality Assurance Lead",
-   "company": "ServBeyond Solutions LLC",
-   "location": "United States",
-   "url": "https://himalayas.app/companies/servbeyond-solutions-llc/jobs/quality-assurance-lead?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/servbeyond-solutions-llc/jobs/quality-assurance-lead",
-   "posted": "2026-12-13T12:00:23+00:00",
    "group": "qa",
    "region": "remote",
    "score": 17,
