@@ -8,6 +8,13 @@
     <description>Deep dives on performance engineering, load testing and capacity planning.</description>
     <language>en-au</language>
     <item>
+      <title>Your latency spike is a cache line away</title>
+      <link>https://pawansinha.com.au/blog/your-latency-spike-is-a-cache-line-away/</link>
+      <guid>https://pawansinha.com.au/blog/your-latency-spike-is-a-cache-line-away/</guid>
+      <pubDate>Sun, 20 Dec 2026 08:00:00 +1100</pubDate>
+      <description>False sharing and NUMA effects silently add microseconds to tail latency. Learn to read perf counters, pad data structures, and pin threads so memory layout stops hurting performance.</description>
+    </item>
+    <item>
       <title>Your serverless cold start is not the init phase</title>
       <link>https://pawansinha.com.au/blog/your-serverless-cold-start-is-not-the-init-phase/</link>
       <guid>https://pawansinha.com.au/blog/your-serverless-cold-start-is-not-the-init-phase/</guid>
@@ -209,13 +216,6 @@
       <guid>https://pawansinha.com.au/blog/why-ttft-collapses-before-throughput-drops/</guid>
       <pubDate>Sat, 21 Nov 2026 08:00:00 +1100</pubDate>
       <description>TTFT spikes while throughput looks healthy because queueing hits the prefill phase first. Streaming responses make k6 TTFB a poor proxy. Here is how to measure and fix it.</description>
-    </item>
-    <item>
-      <title>Your p99 is a lie when you average across pods</title>
-      <link>https://pawansinha.com.au/blog/your-p99-is-a-lie-when-you-average-across-pods/</link>
-      <guid>https://pawansinha.com.au/blog/your-p99-is-a-lie-when-you-average-across-pods/</guid>
-      <pubDate>Fri, 20 Nov 2026 08:00:00 +1100</pubDate>
-      <description>Why averaging p99 across pods, load generators or time windows gives a latency no request had, how to merge histograms in Prometheus, how big histogram_quantile&#x27;s bucket error really is, and what native histograms change.</description>
     </item>
   </channel>
 </rss>

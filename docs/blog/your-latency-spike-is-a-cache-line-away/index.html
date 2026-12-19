@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your latency spike is a cache line away — Pawan Sinha</title>
+  <meta name="description" content="Fix false sharing and NUMA latency with perf stat, cache-line padding, and thread pinning.">
+  <meta property="og:title" content="Your latency spike is a cache line away — Pawan Sinha">
+  <meta property="og:description" content="Fix false sharing and NUMA latency with perf stat, cache-line padding, and thread pinning.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://pawansinha.com.au/blog/your-latency-spike-is-a-cache-line-away/">
+  <meta property="og:image" content="https://pawansinha.com.au/blog/your-latency-spike-is-a-cache-line-away/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://pawansinha.com.au/blog/your-latency-spike-is-a-cache-line-away/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://pawansinha.com.au/blog/your-latency-spike-is-a-cache-line-away/">
+  <link rel="alternate" type="application/rss+xml" title="Pawan Sinha's blog" href="https://pawansinha.com.au/blog/feed.xml">
+  <meta name="theme-color" content="#2557d6">
+  <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/chat.css">
+  <style>
+    .blog-hero { padding: 64px 16px 24px; }
+    .blog-hero h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.12; margin: 0 0 14px; }
+    .post-meta { color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+    .post-list { display: flex; flex-direction: column; gap: 14px; padding: 8px 16px 64px; max-width: 800px; }
+    .post-card { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; text-decoration: none; color: var(--text); box-shadow: var(--shadow); }
+    .post-card:hover { border-color: var(--accent); }
+    .post-card h2 { font-size: 20px; margin: 6px 0 8px; line-height: 1.3; }
+    .post-card p { margin: 0 0 10px; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .article { max-width: 720px; padding: 0 16px 48px; font-size: 17px; line-height: 1.75; }
+    .article h2 { font-size: 24px; margin: 36px 0 10px; line-height: 1.3; }
+    .article h3 { font-size: 19px; margin: 28px 0 8px; }
+    .article p, .article ul, .article ol { margin: 0 0 16px; }
+    .article pre { background: var(--alt); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; overflow-x: auto; font: 500 13.5px/1.6 "JetBrains Mono", monospace; }
+    .article code { font: 500 14px "JetBrains Mono", monospace; background: var(--alt); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+    .article pre code { background: none; padding: 0; font-size: inherit; overflow-wrap: normal; }
+    .article blockquote { margin: 0 0 16px; padding: 10px 16px; border-left: 3px solid var(--accent-2); background: var(--alt); border-radius: 0 10px 10px 0; }
+    .article table { border-collapse: collapse; width: 100%; margin: 0 0 16px; font-size: 15px; display: block; overflow-x: auto; }
+    .article th, .article td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    .article th { background: var(--alt); }
+    .post-cta { max-width: 720px; margin: 0 16px 64px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+    .post-cta h2 { margin: 0 0 6px; font-size: 20px; }
+    .post-cta p { margin: 0 0 14px; color: var(--muted); }
+    .empty { color: var(--muted); }
+    .post-sub { max-width: 720px; margin: 0 16px; }
+    .post-sub .subscribe { margin: 0 0 64px; }
+    .blog-index-sub { max-width: 800px; padding: 0 16px; }
+    .blog-index-sub .subscribe { margin: 0 0 64px; }
+    @media (max-width: 600px) { .blog-hero { padding-top: 40px; } .article { font-size: 16px; } }
+  </style>
+  <!-- AdSense (content pages only) -->
+  <meta name="google-adsense-account" content="ca-pub-8128510632378263">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8128510632378263" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/"><span class="logo" aria-hidden="true"></span>Pawan Sinha</a>
+      <nav id="site-menu" aria-label="Main">
+        <a href="/#services">Services</a>
+        <a href="/#work">Work</a>
+        <a href="/tools/">Tools</a>
+        <a href="/learn/">Learn</a>
+        <a href="/blog/" aria-current="page">Blog</a>
+        <a href="/#contact" class="btn btn-small">Hire me</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><span></span></button>
+    </div>
+  </header>
+  <main class="wrap" style="padding: 0;">
+    <article>
+      <header class="blog-hero">
+        <p class="eyebrow"><a href="/blog/" style="text-decoration:none">← Blog</a></p>
+        <h1>Your latency spike is a cache line away</h1>
+        <div class="post-meta"><span>20 December 2026</span><span>5 min read</span><div class="tags"><span class="tag">Performance</span><span class="tag">Linux</span><span class="tag">Profiling</span><span class="tag">CPU</span></div></div>
+      </header>
+      <div class="article">
+<p>Your load test shows p99 latency at 2 ms. You add a counter per worker thread to track requests and the p99 jumps to 15 ms. The code change is trivial. The hardware cost is not.</p>
+<p>Modern CPUs move data in 64-byte cache lines. When two threads on different cores write to variables that sit on the same line the hardware must bounce that line between L1 caches. This is false sharing. The cores are not sharing data logically but the cache coherence protocol treats them as if they are. Each write invalidates the line in the other core forcing a reload from L3 or main memory. The latency shows up as cycles stalled on memory not as CPU utilisation.</p>
+<p>A second silent killer is NUMA. On a dual-socket server each socket has local memory. Accessing remote memory across the interconnect adds 80 to 120 nanoseconds per hop. If your allocator hands out pages from the wrong node or your threads migrate across sockets the tail latency grows without any change in application logic.</p>
+<p>Both problems are invisible in high-level metrics. You need hardware counters to see them.</p>
+<h2>Reading the right counters</h2>
+<p>Run <code>perf stat</code> on your workload for ten seconds. Focus on these fields.</p>
+<pre><code>perf stat -e cycles,instructions,cache-references,cache-misses,
+  branch-misses,context-switches,cpu-migrations,stalled-cycles-frontend,
+  stalled-cycles-backend -a -- sleep 10
+</code></pre>
+<p><strong>IPC</strong> (instructions per cycle) is <code>instructions / cycles</code>. A healthy server workload on recent x86 runs at 1.5 to 2.5 IPC. Below 1.0 means the core is starving for data or waiting on memory.</p>
+<p><strong>Cache miss rate</strong> is <code>cache-misses / cache-references</code>. Above 5 percent in a hot path usually points to capacity misses or false sharing. Below 1 percent is typical for cache-friendly code.</p>
+<p><strong>Stalled cycles backend</strong> / <code>cycles</code> shows the fraction of cycles the pipeline could not retire instructions because of memory subsystem pressure. Above 30 percent warrants investigation.</p>
+<p><strong>cpu-migrations</strong> and <strong>context-switches</strong> rising under load suggest the scheduler is moving threads across sockets breaking NUMA locality.</p>
+<h2>Detecting false sharing</h2>
+<p>False sharing inflates <code>cache-misses</code> without increasing <code>cache-references</code> proportionally because the line ping-pongs in L3. The signature is high <code>cache-misses</code> with low <code>LLC-load-misses</code> (last level cache) relative to <code>LLC-store-misses</code>.</p>
+<p>Add the LLC detail counters:</p>
+<pre><code>perf stat -e LLC-loads,LLC-load-misses,LLC-stores,LLC-store-misses \
+  -e cycles,instructions -a -- ./your_binary
+</code></pre>
+<p>If <code>LLC-store-misses</code> dominates the line is bouncing on writes. Map the hot addresses with <code>perf record -e mem:load,mem:store -a -- ./your_binary</code> then <code>perf report --stdio</code> to see which cache lines take the most misses.</p>
+<h2>Fixing the data layout</h2>
+<p>The canonical fix is padding each thread's counter to a full cache line.</p>
+<pre><code class="language-c">// before: 8 bytes per thread, 8 threads share one line
+uint64_t counters[8];
+
+// after: 64 bytes per thread, each on its own line
+struct aligned_counter {
+    uint64_t value;
+    char pad[56];
+} counters[8];
+</code></pre>
+<p>In Go use <code>//go:align 64</code> on a struct field or embed a <code>[56]byte</code> pad. In Java annotate with <code>@Contended</code> (requires <code>-XX:-RestrictContended</code>). In Rust <code>#[repr(align(64))] struct Aligned(u64);</code>.</p>
+<p>The trade-off is memory. Eight counters go from 64 bytes to 512 bytes. For thousands of threads the overhead matters. A middle ground is grouping counters by socket so threads on the same socket share a line but sockets do not. This reduces remote traffic while keeping the footprint smaller.</p>
+<h2>Struct of arrays vs array of structs</h2>
+<p>When you iterate over a slice of structs the CPU fetches every field even if you only read one. Reorganise to struct of arrays so the hot field is contiguous.</p>
+<pre><code class="language-go">// array of structs: stride 40 bytes, only reading Status
+// 1.6 cache lines per element
+records := make([]Record, n)
+for i := range records {
+    _ = records[i].Status
+}
+
+// struct of arrays: stride 1 byte for Status
+// 64 elements per cache line
+statuses := make([]byte, n)
+for i := range statuses {
+    _ = statuses[i]
+}
+</code></pre>
+<p>The second form can improve throughput by 2x to 4x when the working set exceeds L2.</p>
+<h2>NUMA awareness</h2>
+<p>Check your topology first.</p>
+<pre><code>numactl --hardware
+</code></pre>
+<p>Typical output shows node distances. Local distance 10. Remote distance 20 or higher.</p>
+<p>Bind the process to a node and allocate local memory.</p>
+<pre><code>numactl --cpunodebind=0 --membind=0 ./your_binary
+</code></pre>
+<p>For multi-threaded services run one process per socket with its own listener. Use <code>SO_REUSEPORT</code> so the kernel distributes connections across the processes. Each process stays on its node and touches only local memory.</p>
+<p>If you must run a single process pin threads explicitly.</p>
+<pre><code class="language-go">runtime.LockOSThread()
+// pin to logical CPU 0-15 on node 0
+unix.SchedSetaffinity(0, cpuSet{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15})
+</code></pre>
+<p>In Java use <code>-XX:ActiveProcessorCount</code> and container CPU quotas to limit the JVM to one socket. In C++ <code>pthread_setaffinity_np</code>.</p>
+<h2>Verifying the fix</h2>
+<p>Re-run the same <code>perf stat</code> command. Expect:</p>
+<ul>
+<li>IPC up 20 to 40 percent</li>
+<li><code>cache-misses</code> down 50 to 80 percent</li>
+<li><code>stalled-cycles-backend</code> fraction halved</li>
+<li><code>cpu-migrations</code> near zero</li>
+</ul>
+<p>Run a latency histogram before and after. The p99 should drop toward the p95. If the tail stays long the bottleneck moved elsewhere — lock contention, GC pauses, or kernel lock contention. Use <code>perf record -g</code> to find the next hot spot.</p>
+<h2>Checklist for the next deploy</h2>
+<ul>
+<li>[ ] Run <code>perf stat</code> baseline on staging with production-like load</li>
+<li>[ ] Identify any <code>cache-misses</code> rate above 3 percent in hot paths</li>
+<li>[ ] Pad per-thread counters to 64 bytes</li>
+<li>[ ] Convert hot array-of-structs to struct-of-arrays</li>
+<li>[ ] Pin worker threads to cores on a single socket</li>
+<li>[ ] Use <code>numactl --membind</code> for the process</li>
+<li>[ ] Verify <code>cpu-migrations</code> stays at zero under load</li>
+<li>[ ] Compare p99 latency and IPC before and after</li>
+</ul>
+<h2>When the hardware lies</h2>
+<p>Coordinated omission in your load generator can hide the true tail. If the generator waits for a response before sending the next request the measured latency excludes the queueing time during GC or cache storms. Use a constant-rate generator like <code>wrk2</code> or <code>k6</code> with <code>scenarios.executor: constant-arrival-rate</code> and capture the service time separately from the response time.</p>
+<p>Also watch for safepoint bias in JVM profiles. The JIT only samples at safepoints so time spent in tight loops without allocation is invisible. Use <code>-XX:+UnlockDiagnosticVMOptions -XX:+DebugNonSafepoints</code> or async-profiler with <code>--event cpu</code> to see the real on-CPU time.</p>
+<p>Mechanical sympathy is not about micro-optimising every line. It is about knowing which lines the hardware cares about. The cache line is the quantum of data movement. The NUMA node is the quantum of memory latency. Align your data structures to those quanta and the tail latency takes care of itself.</p>
+      </div>
+    </article>
+    <aside class="post-cta">
+      <h2>Need this done on your project?</h2>
+      <p>I help teams with testing, automation and performance engineering. Tell me what you're working on.</p>
+      <a class="btn btn-small" href="/#contact">Get in touch</a>
+      <a class="btn btn-ghost btn-small" href="/tools/">Performance calculators</a>
+    </aside>
+    <aside class="post-sub">
+      <form class="subscribe" data-endpoint="https://script.google.com/macros/s/AKfycbzvFENGzJ59oV9fx3Vc6CFzkjVpv5uFCx3Ob4zp_gfw0tNCXCI8TQYwJ9zQfkHQrARF/exec" hidden novalidate>
+        <div class="sub-text">
+          <h2>One performance deep dive a week</h2>
+          <p>Every Sunday: the week's posts and new calculators in one short email. Unsubscribe any time.</p>
+        </div>
+        <div class="sub-row">
+          <input type="email" name="email" required maxlength="200" placeholder="you@company.com" aria-label="Email address" autocomplete="email">
+          <button class="btn" type="submit">Subscribe</button>
+        </div>
+        <label class="hp" aria-hidden="true">Leave this empty<input name="company_site" tabindex="-1" autocomplete="off"></label>
+        <p class="sub-status" role="status" aria-live="polite"></p>
+      </form>
+    </aside>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Your latency spike is a cache line away", "description": "Fix false sharing and NUMA latency with perf stat, cache-line padding, and thread pinning.", "datePublished": "2026-12-20", "url": "https://pawansinha.com.au/blog/your-latency-spike-is-a-cache-line-away/", "author": {"@type": "Person", "name": "Pawan Sinha", "url": "https://pawansinha.com.au/"}}</script>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="/"><span class="logo" aria-hidden="true"></span>Pawan Sinha</a>
+        <p>Software testing and performance engineering for teams that can't afford to ship bugs. Melbourne, Australia. Remote, hybrid or on-site.</p>
+        <p><a href="mailto:hello@pawansinha.com.au">hello@pawansinha.com.au</a> · <a href="https://www.linkedin.com/in/pawan-sinha-b5a356b6/" target="_blank" rel="noopener">LinkedIn</a></p>
+      </div>
+      <div>
+        <h2>Work with me</h2>
+        <a href="/#services">Services</a>
+        <a href="/#engage">Engagements</a>
+        <a href="/#work">Case studies</a>
+        <a href="/peak-readiness/">Peak-readiness load test</a>
+        <a href="/performance-testing-australia/">Performance testing in Australia</a>
+        <a href="/#contact">Book a free call</a>
+        <a href="/hire/">For recruiters</a>
+      </div>
+      <div>
+        <h2>Free resources</h2>
+        <a href="/interview-prep/">Interview prep</a>
+        <a href="/guides/">Guides</a>
+        <a href="/tools/">Calculators</a>
+        <a href="/interview-prep/practice/">Interview practice</a>
+        <a href="/course/k6/">k6 email course</a>
+        <a href="/peak-readiness/quiz/">Peak-readiness quiz</a>
+        <a href="/jobs/">Testing jobs</a>
+        <a href="/blog/">Blog</a>
+        <a href="/blog/feed.xml">RSS feed</a>
+      </div>
+      <div>
+        <h2>Built by me</h2>
+        <a href="/#projects">Projects</a>
+        <a href="/projects/deal-finder/">Melbourne Deal Finder</a>
+        <a href="/portfolio-template/">Portfolio Website Template</a>
+        <a href="/perf-advisor/">Perf Advisor</a>
+        <a href="/interview-prep/guide/">Interview Guide</a>
+        <a href="/templates/">Test templates</a>
+        <a href="/shop/">Shop</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© 2026 Pawan Sinha · Performance Testing Consultant</p>
+      <p><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · ABN 43 627 514 346</p>
+    </div>
+  </footer>
+  <script src="/chat.js" data-mode="services" data-endpoint="https://script.google.com/macros/s/AKfycbzvFENGzJ59oV9fx3Vc6CFzkjVpv5uFCx3Ob4zp_gfw0tNCXCI8TQYwJ9zQfkHQrARF/exec" data-booking-url="https://calendly.com/pawansinha4u/30min" defer></script>
+  <script src="/subscribe.js" defer></script>
+  <script src="/glow.js" defer></script>
+  <script src="/menu.js" defer></script>
+</body>
+</html>
