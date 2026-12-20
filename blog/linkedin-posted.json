@@ -202,5 +202,9 @@
   "your-latency-spike-is-a-cache-line-away": {
     "date": "2026-12-20",
     "id": "urn:li:share:7540188450877190144"
+  },
+  "your-jmh-benchmark-is-lying-to-you": {
+    "date": "2026-12-21",
+    "id": "urn:li:share:7540557306942636033"
   }
 }
