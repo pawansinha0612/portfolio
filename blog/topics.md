@@ -62,7 +62,7 @@ Lines under "Parked" use a plain `- ` so the job skips them; change one to `- [ 
 - [x] Amdahl's Law vs Gustafson's Law — the serial fraction limits speed-up; what it means for horizontal scaling
 - [x] Breakpoint tests that find the real limit — ramping-arrival-rate until failure, thresholds with abortOnFail, telling the knee from the cliff, recording which resource saturated at each step
 - [x] JIT tiers decoded: why your JVM is slow for the first five minutes — tiered compilation levels 0 to 4, C1 vs C2, reading -XX:+PrintCompilation output, deoptimisation when a newly loaded class breaks an inlining assumption
-- [ ] Autovacuum is losing and nobody noticed — autovacuum_vacuum_scale_factor on big tables, autovacuum_vacuum_cost_limit throttling, n_dead_tup in pg_stat_user_tables, per-table storage parameters
+- [x] Autovacuum is losing and nobody noticed — autovacuum_vacuum_scale_factor on big tables, autovacuum_vacuum_cost_limit throttling, n_dead_tup in pg_stat_user_tables, per-table storage parameters
 - [ ] Chatty APIs: death by a thousand round trips — N+1 calls between services, batch endpoints and DataLoader-style request coalescing, counting calls per request from trace span counts
 - [ ] Your LLM eval set is quietly lying to you — golden sets drift from production: sample real traffic, stratify by intent and risk, version the set alongside the prompt, report per-slice scores instead of one average
 - [ ] Soak tests that catch slow leaks — 8 to 24 hour runs, heap and RSS slope vs a flat line, file descriptor and connection counts, log volume and disk fill as hidden failure modes
