@@ -8,6 +8,13 @@
     <description>Deep dives on performance engineering, load testing and capacity planning.</description>
     <language>en-au</language>
     <item>
+      <title>Your JMH benchmark is lying to you</title>
+      <link>https://pawansinha.com.au/blog/your-jmh-benchmark-is-lying-to-you/</link>
+      <guid>https://pawansinha.com.au/blog/your-jmh-benchmark-is-lying-to-you/</guid>
+      <pubDate>Mon, 21 Dec 2026 08:00:00 +1100</pubDate>
+      <description>Warm-up, JIT tiers, dead-code elimination and constant folding silently corrupt microbenchmarks. Here is how to detect each one and what to change.</description>
+    </item>
+    <item>
       <title>Your latency spike is a cache line away</title>
       <link>https://pawansinha.com.au/blog/your-latency-spike-is-a-cache-line-away/</link>
       <guid>https://pawansinha.com.au/blog/your-latency-spike-is-a-cache-line-away/</guid>
@@ -209,13 +216,6 @@
       <guid>https://pawansinha.com.au/blog/your-connection-pool-is-starving-the-database/</guid>
       <pubDate>Sun, 22 Nov 2026 08:00:00 +1100</pubDate>
       <description>Pool sizing is a queueing problem not a configuration guess. Learn why pool wait time beats throughput as a signal and how to size pods × pool against max_connections without raising latency.</description>
-    </item>
-    <item>
-      <title>Why TTFT collapses before throughput drops</title>
-      <link>https://pawansinha.com.au/blog/why-ttft-collapses-before-throughput-drops/</link>
-      <guid>https://pawansinha.com.au/blog/why-ttft-collapses-before-throughput-drops/</guid>
-      <pubDate>Sat, 21 Nov 2026 08:00:00 +1100</pubDate>
-      <description>TTFT spikes while throughput looks healthy because queueing hits the prefill phase first. Streaming responses make k6 TTFB a poor proxy. Here is how to measure and fix it.</description>
     </item>
   </channel>
 </rss>
