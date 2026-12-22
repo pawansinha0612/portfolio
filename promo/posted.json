@@ -46,5 +46,9 @@
  "openapi-to-k6": {
   "date": "2026-12-17",
   "id": "urn:li:share:7539229135509020672"
+ },
+ "llm-load-test": {
+  "date": "2026-12-22",
+  "id": "urn:li:share:7541044465503784960"
  }
 }
