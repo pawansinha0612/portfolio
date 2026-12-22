@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Little&#x27;s Law is your pool sizing calculator — Pawan Sinha</title>
+  <meta name="description" content="Apply Little&#x27;s Law to size pools and validate load test consistency with worked examples.">
+  <meta property="og:title" content="Little&#x27;s Law is your pool sizing calculator — Pawan Sinha">
+  <meta property="og:description" content="Apply Little&#x27;s Law to size pools and validate load test consistency with worked examples.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://pawansinha.com.au/blog/little-s-law-is-your-pool-sizing-calculator/">
+  <meta property="og:image" content="https://pawansinha.com.au/blog/little-s-law-is-your-pool-sizing-calculator/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://pawansinha.com.au/blog/little-s-law-is-your-pool-sizing-calculator/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://pawansinha.com.au/blog/little-s-law-is-your-pool-sizing-calculator/">
+  <link rel="alternate" type="application/rss+xml" title="Pawan Sinha's blog" href="https://pawansinha.com.au/blog/feed.xml">
+  <meta name="theme-color" content="#2557d6">
+  <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/chat.css">
+  <style>
+    .blog-hero { padding: 64px 16px 24px; }
+    .blog-hero h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.12; margin: 0 0 14px; }
+    .post-meta { color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+    .post-list { display: flex; flex-direction: column; gap: 14px; padding: 8px 16px 64px; max-width: 800px; }
+    .post-card { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; text-decoration: none; color: var(--text); box-shadow: var(--shadow); }
+    .post-card:hover { border-color: var(--accent); }
+    .post-card h2 { font-size: 20px; margin: 6px 0 8px; line-height: 1.3; }
+    .post-card p { margin: 0 0 10px; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .article { max-width: 720px; padding: 0 16px 48px; font-size: 17px; line-height: 1.75; }
+    .article h2 { font-size: 24px; margin: 36px 0 10px; line-height: 1.3; }
+    .article h3 { font-size: 19px; margin: 28px 0 8px; }
+    .article p, .article ul, .article ol { margin: 0 0 16px; }
+    .article pre { background: var(--alt); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; overflow-x: auto; font: 500 13.5px/1.6 "JetBrains Mono", monospace; }
+    .article code { font: 500 14px "JetBrains Mono", monospace; background: var(--alt); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+    .article pre code { background: none; padding: 0; font-size: inherit; overflow-wrap: normal; }
+    .article blockquote { margin: 0 0 16px; padding: 10px 16px; border-left: 3px solid var(--accent-2); background: var(--alt); border-radius: 0 10px 10px 0; }
+    .article table { border-collapse: collapse; width: 100%; margin: 0 0 16px; font-size: 15px; display: block; overflow-x: auto; }
+    .article th, .article td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    .article th { background: var(--alt); }
+    .post-cta { max-width: 720px; margin: 0 16px 64px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+    .post-cta h2 { margin: 0 0 6px; font-size: 20px; }
+    .post-cta p { margin: 0 0 14px; color: var(--muted); }
+    .empty { color: var(--muted); }
+    .post-sub { max-width: 720px; margin: 0 16px; }
+    .post-sub .subscribe { margin: 0 0 64px; }
+    .blog-index-sub { max-width: 800px; padding: 0 16px; }
+    .blog-index-sub .subscribe { margin: 0 0 64px; }
+    @media (max-width: 600px) { .blog-hero { padding-top: 40px; } .article { font-size: 16px; } }
+  </style>
+  <!-- AdSense (content pages only) -->
+  <meta name="google-adsense-account" content="ca-pub-8128510632378263">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8128510632378263" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/"><span class="logo" aria-hidden="true"></span>Pawan Sinha</a>
+      <nav id="site-menu" aria-label="Main">
+        <a href="/#services">Services</a>
+        <a href="/#work">Work</a>
+        <a href="/tools/">Tools</a>
+        <a href="/learn/">Learn</a>
+        <a href="/blog/" aria-current="page">Blog</a>
+        <a href="/#contact" class="btn btn-small">Hire me</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><span></span></button>
+    </div>
+  </header>
+  <main class="wrap" style="padding: 0;">
+    <article>
+      <header class="blog-hero">
+        <p class="eyebrow"><a href="/blog/" style="text-decoration:none">← Blog</a></p>
+        <h1>Little&#x27;s Law is your pool sizing calculator</h1>
+        <div class="post-meta"><span>22 December 2026</span><span>5 min read</span><div class="tags"><span class="tag">Performance</span><span class="tag">Capacity Planning</span><span class="tag">k6</span><span class="tag">JMeter</span></div></div>
+      </header>
+      <div class="article">
+<p>Your load test reports 2000 requests per second with a p99 latency of 50 ms. The thread pool is set to 200. The maths says you need 100 threads. Something is wrong and the test will pass while production fails.</p>
+<p>Little's Law (L = λW) is the most underused tool in performance engineering. Everyone knows it for virtual user calculations. Few apply it to thread pools, connection pools, or in-flight request limits. Even fewer use it to catch coordinated omission or configuration drift inside their own load tests. This post shows how to do both.</p>
+<h2>The law in three forms</h2>
+<p>Little's Law states that the long-term average number of items in a stable system (L) equals the long-term average arrival rate (λ) multiplied by the average time an item spends in the system (W). For performance engineering we care about three specific forms:</p>
+<ul>
+<li><strong>Concurrency form</strong>: L = λ × W where L is in-flight requests, λ is throughput (requests/second), W is response time (seconds)</li>
+<li><strong>Thread pool form</strong>: threads = throughput × (service time + queue wait)</li>
+<li><strong>Connection pool form</strong>: connections = throughput × (borrow time + return overhead)</li>
+</ul>
+<p>The law assumes a stable system — arrival rate equals departure rate, no requests dropped, work conservation. Your load test violates this constantly. That is the point.</p>
+<h2>Sizing a thread pool with real numbers</h2>
+<p>Say a service handles 500 requests per second at steady state. The p50 service time is 40 ms. The p99 is 180 ms. You want the thread pool to absorb the p99 without queuing.</p>
+<p>Threads needed = 500 × 0.180 = 90 threads.</p>
+<p>Round up to 100 for headroom. If you configure 200 threads you waste memory and context switches. If you configure 50 you queue requests and latency balloons.</p>
+<p>Now add the queue. If the thread pool has a bounded queue of 50 and you keep 100 threads, the maximum in-flight work is 150. At 500 rps the average wait before rejection is 150 / 500 = 300 ms. That is your tail latency floor.</p>
+<h2>Sizing a database connection pool</h2>
+<p>A typical pattern: application borrows a connection, runs a query, returns it. Borrow time includes network round-trip, authentication, and statement preparation. Say:</p>
+<ul>
+<li>Throughput: 300 queries/second</li>
+<li>Average borrow-to-return time: 25 ms (p50)</li>
+<li>p99 borrow-to-return: 80 ms</li>
+</ul>
+<p>Connections = 300 × 0.080 = 24. Set the pool to 30. Monitor <code>HikariPool-1 - Pool stats</code> or equivalent. If <code>activeConnections</code> hits the max and <code>awaitingConnections</code> grows, the pool is undersized.</p>
+<p>Do not size by <code>maxPoolSize = CPU cores × 2</code>. That rule of thumb ignores latency. A slow query at 500 ms needs 150 connections at 300 rps. The CPU rule gives you 32. You will exhaust the pool.</p>
+<h2>In-flight limits on the client side</h2>
+<p>k6, JMeter, and Gatling all let you limit virtual users or concurrent iterations. That limit is L. If you set 1000 VUs and each iteration takes 2 seconds, your maximum throughput is 1000 / 2 = 500 rps. You cannot exceed it no matter how many VUs you add.</p>
+<p>Conversely, if you need 2000 rps and the p99 latency is 1.5 seconds, you need at least 2000 × 1.5 = 3000 in-flight slots. If your tool caps at 1000 VUs, the test is physically incapable of reaching the target. The tool will report success while throttling itself.</p>
+<p>Check this before every run:</p>
+<pre><code>required_in_flight = target_throughput × p99_latency_seconds
+if configured_vus &lt; required_in_flight:
+    fail(&quot;VU cap below Little's Law minimum&quot;)
+</code></pre>
+<h2>Detecting coordinated omission with Little's Law</h2>
+<p>Coordinated omission (Gil Tene) happens when the load generator waits for a response before sending the next request, but the measurement only records completed requests. The arrival rate λ drops during latency spikes, so L = λW stays deceptively low.</p>
+<p>You catch it by comparing two measurements of L:</p>
+<ol>
+<li><strong>Observed concurrency</strong>: average in-flight requests recorded by the load tool</li>
+<li><strong>Calculated concurrency</strong>: reported_throughput × reported_average_latency</li>
+</ol>
+<p>If observed &gt; calculated by more than 10%, the tool is hiding time. The missing time is the coordinated omission gap.</p>
+<p>Example: k6 reports 1000 rps, avg latency 100 ms. Calculated L = 100. But the VU count shows 200 active VUs. The extra 100 VUs are stuck waiting. The real throughput during the spike was lower. The real latency was higher. The test lies.</p>
+<p>Fix: use open-model arrival rates (k6 <code>ramping-arrival-rate</code>, JMeter <code>Constant Throughput Timer</code>) and record latency with <code>http_req_duration</code> including wait time. Or run a separate closed-model test and compare.</p>
+<h2>Checking load test internal consistency</h2>
+<p>Every load test report should pass a Little's Law sanity check. Pull three numbers from the summary:</p>
+<ul>
+<li>Throughput (requests/second)</li>
+<li>Average latency (seconds)</li>
+<li>Average concurrent users or threads (in-flight)</li>
+</ul>
+<p>Compute: <code>throughput × latency</code>. Compare to reported concurrency.</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Throughput</td>
+<td>1200 rps</td>
+</tr>
+<tr>
+<td>Avg latency</td>
+<td>0.085 s</td>
+</tr>
+<tr>
+<td>Calculated L</td>
+<td>102</td>
+</tr>
+<tr>
+<td>Reported VUs</td>
+<td>100</td>
+</tr>
+<tr>
+<td>Difference</td>
+<td>2%</td>
+</tr>
+</tbody>
+</table>
+<p>A 2% difference is noise. A 40% difference means one of three things:</p>
+<ol>
+<li>The test used closed model with think time — concurrency includes think time, latency does not</li>
+<li>Coordinated omission — latency undercounts wait time</li>
+<li>The tool reports peak concurrency but average throughput</li>
+</ol>
+<p>Identify which. Do not publish the report until you know.</p>
+<h2>Queueing theory context: when the law bends</h2>
+<p>Little's Law holds for any stable system. It does not require Poisson arrivals or exponential service times. But it breaks when:</p>
+<ul>
+<li><strong>System is not stable</strong>: ramp-up, ramp-down, or step changes. Only apply it to the steady-state window.</li>
+<li><strong>Work is not conserved</strong>: requests dropped, rejected, or timed out before measurement. The departure rate λ is lower than arrival rate.</li>
+<li><strong>Multiple classes mixed</strong>: read and write paths with different latencies. Apply per class.</li>
+</ul>
+<p>For metastable failure analysis (the system enters a degraded mode where latency grows and throughput collapses), Little's Law explains the collapse: as W grows, L grows. If L hits a hard limit (thread pool, connection pool, file descriptors), new work queues or rejects. Throughput λ drops. The system stabilises at a lower throughput with higher latency — a metastable state.</p>
+<h2>Practical checklist for your next test</h2>
+<ul>
+<li>[ ] Calculate required in-flight = target_throughput × p99_latency</li>
+<li>[ ] Verify thread pool size ≥ required_in_flight (or queue + threads ≥ required_in_flight)</li>
+<li>[ ] Verify connection pool size ≥ throughput × p99_borrow_time</li>
+<li>[ ] Verify load tool VU/iteration cap ≥ required_in_flight</li>
+<li>[ ] Run steady state for at least 10 × p99_latency</li>
+<li>[ ] Extract throughput, avg latency, avg concurrency from steady window</li>
+<li>[ ] Assert |reported_concurrency - (throughput × latency)| / reported_concurrency &lt; 0.15</li>
+<li>[ ] If failed, classify: think time, coordinated omission, or measurement mismatch</li>
+<li>[ ] Fix the test configuration, not the application</li>
+</ul>
+<h2>One formula, three decisions</h2>
+<p>Little's Law is not a capacity planning model. It is a consistency check. Use it to:</p>
+<ol>
+<li>Size pools before you deploy</li>
+<li>Size load generator capacity before you run</li>
+<li>Validate the test after you run</li>
+</ol>
+<p>If the numbers do not close, the test is wrong. Fix the test. Then fix the system.</p>
+      </div>
+    </article>
+    <aside class="post-cta">
+      <h2>Need this done on your project?</h2>
+      <p>I help teams with testing, automation and performance engineering. Tell me what you're working on.</p>
+      <a class="btn btn-small" href="/#contact">Get in touch</a>
+      <a class="btn btn-ghost btn-small" href="/tools/">Performance calculators</a>
+    </aside>
+    <aside class="post-sub">
+      <form class="subscribe" data-endpoint="https://script.google.com/macros/s/AKfycbzvFENGzJ59oV9fx3Vc6CFzkjVpv5uFCx3Ob4zp_gfw0tNCXCI8TQYwJ9zQfkHQrARF/exec" hidden novalidate>
+        <div class="sub-text">
+          <h2>One performance deep dive a week</h2>
+          <p>Every Sunday: the week's posts and new calculators in one short email. Unsubscribe any time.</p>
+        </div>
+        <div class="sub-row">
+          <input type="email" name="email" required maxlength="200" placeholder="you@company.com" aria-label="Email address" autocomplete="email">
+          <button class="btn" type="submit">Subscribe</button>
+        </div>
+        <label class="hp" aria-hidden="true">Leave this empty<input name="company_site" tabindex="-1" autocomplete="off"></label>
+        <p class="sub-status" role="status" aria-live="polite"></p>
+      </form>
+    </aside>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Little's Law is your pool sizing calculator", "description": "Apply Little's Law to size pools and validate load test consistency with worked examples.", "datePublished": "2026-12-22", "url": "https://pawansinha.com.au/blog/little-s-law-is-your-pool-sizing-calculator/", "author": {"@type": "Person", "name": "Pawan Sinha", "url": "https://pawansinha.com.au/"}}</script>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="/"><span class="logo" aria-hidden="true"></span>Pawan Sinha</a>
+        <p>Software testing and performance engineering for teams that can't afford to ship bugs. Melbourne, Australia. Remote, hybrid or on-site.</p>
+        <p><a href="mailto:hello@pawansinha.com.au">hello@pawansinha.com.au</a> · <a href="https://www.linkedin.com/in/pawan-sinha-b5a356b6/" target="_blank" rel="noopener">LinkedIn</a></p>
+      </div>
+      <div>
+        <h2>Work with me</h2>
+        <a href="/#services">Services</a>
+        <a href="/#engage">Engagements</a>
+        <a href="/#work">Case studies</a>
+        <a href="/peak-readiness/">Peak-readiness load test</a>
+        <a href="/performance-testing-australia/">Performance testing in Australia</a>
+        <a href="/#contact">Book a free call</a>
+        <a href="/hire/">For recruiters</a>
+      </div>
+      <div>
+        <h2>Free resources</h2>
+        <a href="/interview-prep/">Interview prep</a>
+        <a href="/guides/">Guides</a>
+        <a href="/tools/">Calculators</a>
+        <a href="/interview-prep/practice/">Interview practice</a>
+        <a href="/course/k6/">k6 email course</a>
+        <a href="/peak-readiness/quiz/">Peak-readiness quiz</a>
+        <a href="/jobs/">Testing jobs</a>
+        <a href="/blog/">Blog</a>
+        <a href="/blog/feed.xml">RSS feed</a>
+      </div>
+      <div>
+        <h2>Built by me</h2>
+        <a href="/#projects">Projects</a>
+        <a href="/projects/deal-finder/">Melbourne Deal Finder</a>
+        <a href="/portfolio-template/">Portfolio Website Template</a>
+        <a href="/perf-advisor/">Perf Advisor</a>
+        <a href="/interview-prep/guide/">Interview Guide</a>
+        <a href="/templates/">Test templates</a>
+        <a href="/shop/">Shop</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© 2026 Pawan Sinha · Performance Testing Consultant</p>
+      <p><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · ABN 43 627 514 346</p>
+    </div>
+  </footer>
+  <script src="/chat.js" data-mode="services" data-endpoint="https://script.google.com/macros/s/AKfycbzvFENGzJ59oV9fx3Vc6CFzkjVpv5uFCx3Ob4zp_gfw0tNCXCI8TQYwJ9zQfkHQrARF/exec" data-booking-url="https://calendly.com/pawansinha4u/30min" defer></script>
+  <script src="/subscribe.js" defer></script>
+  <script src="/glow.js" defer></script>
+  <script src="/menu.js" defer></script>
+</body>
+</html>

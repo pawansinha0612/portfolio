@@ -8,6 +8,13 @@
     <description>Deep dives on performance engineering, load testing and capacity planning.</description>
     <language>en-au</language>
     <item>
+      <title>Little&#x27;s Law is your pool sizing calculator</title>
+      <link>https://pawansinha.com.au/blog/little-s-law-is-your-pool-sizing-calculator/</link>
+      <guid>https://pawansinha.com.au/blog/little-s-law-is-your-pool-sizing-calculator/</guid>
+      <pubDate>Tue, 22 Dec 2026 08:00:00 +1100</pubDate>
+      <description>Use L = λW to size thread pools, connection pools and in-flight limits, then verify your load test isn&#x27;t lying to you.</description>
+    </item>
+    <item>
       <title>Your JMH benchmark is lying to you</title>
       <link>https://pawansinha.com.au/blog/your-jmh-benchmark-is-lying-to-you/</link>
       <guid>https://pawansinha.com.au/blog/your-jmh-benchmark-is-lying-to-you/</guid>
@@ -209,13 +216,6 @@
       <guid>https://pawansinha.com.au/blog/your-self-hosted-llm-slows-down-when-more-users-arrive/</guid>
       <pubDate>Mon, 23 Nov 2026 08:00:00 +1100</pubDate>
       <description>Continuous batching in vLLM raises aggregate throughput but starves individual requests. Here is how KV cache pressure moves the concurrency knee and how to find it with a load test.</description>
-    </item>
-    <item>
-      <title>Your connection pool is starving the database</title>
-      <link>https://pawansinha.com.au/blog/your-connection-pool-is-starving-the-database/</link>
-      <guid>https://pawansinha.com.au/blog/your-connection-pool-is-starving-the-database/</guid>
-      <pubDate>Sun, 22 Nov 2026 08:00:00 +1100</pubDate>
-      <description>Pool sizing is a queueing problem not a configuration guess. Learn why pool wait time beats throughput as a signal and how to size pods × pool against max_connections without raising latency.</description>
     </item>
   </channel>
 </rss>
