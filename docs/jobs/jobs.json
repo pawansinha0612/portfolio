@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T23:58:29+00:00",
+ "updated": "2026-12-22T02:27:10+00:00",
  "count": 150,
  "sources": {
   "himalayas": "ok",
@@ -1077,19 +1077,6 @@
    "first_seen": "2026-12-02T16:27:39+00:00"
   },
   {
-   "title": "QA Automatizador",
-   "company": "Inetum",
-   "location": "Peru",
-   "url": "https://himalayas.app/companies/inetum/jobs/qa-automatizador?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/inetum/jobs/qa-automatizador",
-   "posted": "2026-11-30T17:10:24+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 25,
-   "first_seen": "2026-12-01T09:36:50+00:00"
-  },
-  {
    "title": "Senior Manager, Quality Engineering",
    "company": "Penn Mutual",
    "location": "United States",
@@ -1779,6 +1766,19 @@
    "first_seen": "2026-12-11T10:40:25+00:00"
   },
   {
+   "title": "SDET, Agentic AI (Desktop Apps)",
+   "company": "Deepgram",
+   "location": "USA",
+   "url": "https://jobicy.com/jobs/170290-sdet-agentic-ai-desktop-apps",
+   "source": "Jobicy",
+   "id": "Jobicy:170290",
+   "posted": "2026-12-21T10:47:32+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 18,
+   "first_seen": "2026-12-22T02:27:10+00:00"
+  },
+  {
    "title": "Tester/QA Lead",
    "company": "Capio Group",
    "location": "United States",
@@ -1909,6 +1909,19 @@
    "first_seen": "2026-12-15T15:08:44+00:00"
   },
   {
+   "title": "Quality Engineering Lead",
+   "company": "SGS",
+   "location": "Canada",
+   "url": "https://himalayas.app/companies/sgs/jobs/quality-engineering-lead?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/sgs/jobs/quality-engineering-lead",
+   "posted": "2026-12-21T18:29:58+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 17,
+   "first_seen": "2026-12-22T02:27:10+00:00"
+  },
+  {
    "title": "Senior QA Automation Engineer – RPA & Application Testing (PL9149)",
    "company": "Paralucent",
    "location": "India",
@@ -1946,19 +1959,6 @@
    "region": "remote",
    "score": 17,
    "first_seen": "2026-12-20T23:58:29+00:00"
-  },
-  {
-   "title": "Sr Software Engineer - QA Automation",
-   "company": "MoneyGram",
-   "location": "India",
-   "url": "https://himalayas.app/companies/moneygram/jobs/sr-software-engineer-qa-automation?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/moneygram/jobs/sr-software-engineer-qa-automation",
-   "posted": "2026-12-19T14:41:34+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 17,
-   "first_seen": "2026-12-19T23:36:54+00:00"
   }
  ]
 }
