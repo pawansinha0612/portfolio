@@ -8,6 +8,13 @@
     <description>Deep dives on performance engineering, load testing and capacity planning.</description>
     <language>en-au</language>
     <item>
+      <title>Your horizontal scaling hits a wall — Amdahl and Gustafson explain why</title>
+      <link>https://pawansinha.com.au/blog/your-horizontal-scaling-hits-a-wall-amdahl-and-gustafson-exp/</link>
+      <guid>https://pawansinha.com.au/blog/your-horizontal-scaling-hits-a-wall-amdahl-and-gustafson-exp/</guid>
+      <pubDate>Wed, 23 Dec 2026 08:00:00 +1100</pubDate>
+      <description>Amdahl&#x27;s Law caps speed-up by the serial fraction. Gustafson&#x27;s Law shows how problem growth changes the math. Here is how to read both for real systems.</description>
+    </item>
+    <item>
       <title>Little&#x27;s Law is your pool sizing calculator</title>
       <link>https://pawansinha.com.au/blog/little-s-law-is-your-pool-sizing-calculator/</link>
       <guid>https://pawansinha.com.au/blog/little-s-law-is-your-pool-sizing-calculator/</guid>
@@ -209,13 +216,6 @@
       <guid>https://pawansinha.com.au/blog/your-load-test-is-failing-at-the-tcp-layer/</guid>
       <pubDate>Tue, 24 Nov 2026 08:00:00 +1100</pubDate>
       <description>Load tests often hit OS network limits before the application breaks. Here&#x27;s how to tune somaxconn, SYN backlog, TIME_WAIT and ephemeral ports so the test actually reaches your code.</description>
-    </item>
-    <item>
-      <title>Your self-hosted LLM slows down when more users arrive</title>
-      <link>https://pawansinha.com.au/blog/your-self-hosted-llm-slows-down-when-more-users-arrive/</link>
-      <guid>https://pawansinha.com.au/blog/your-self-hosted-llm-slows-down-when-more-users-arrive/</guid>
-      <pubDate>Mon, 23 Nov 2026 08:00:00 +1100</pubDate>
-      <description>Continuous batching in vLLM raises aggregate throughput but starves individual requests. Here is how KV cache pressure moves the concurrency knee and how to find it with a load test.</description>
     </item>
   </channel>
 </rss>

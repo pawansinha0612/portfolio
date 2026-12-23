@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your horizontal scaling hits a wall — Amdahl and Gustafson explain why — Pawan Sinha</title>
+  <meta name="description" content="Amdahl vs Gustafson laws for horizontal scaling limits and serial fraction impact">
+  <meta property="og:title" content="Your horizontal scaling hits a wall — Amdahl and Gustafson explain why — Pawan Sinha">
+  <meta property="og:description" content="Amdahl vs Gustafson laws for horizontal scaling limits and serial fraction impact">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://pawansinha.com.au/blog/your-horizontal-scaling-hits-a-wall-amdahl-and-gustafson-exp/">
+  <meta property="og:image" content="https://pawansinha.com.au/blog/your-horizontal-scaling-hits-a-wall-amdahl-and-gustafson-exp/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://pawansinha.com.au/blog/your-horizontal-scaling-hits-a-wall-amdahl-and-gustafson-exp/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://pawansinha.com.au/blog/your-horizontal-scaling-hits-a-wall-amdahl-and-gustafson-exp/">
+  <link rel="alternate" type="application/rss+xml" title="Pawan Sinha's blog" href="https://pawansinha.com.au/blog/feed.xml">
+  <meta name="theme-color" content="#2557d6">
+  <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/chat.css">
+  <style>
+    .blog-hero { padding: 64px 16px 24px; }
+    .blog-hero h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.12; margin: 0 0 14px; }
+    .post-meta { color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+    .post-list { display: flex; flex-direction: column; gap: 14px; padding: 8px 16px 64px; max-width: 800px; }
+    .post-card { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; text-decoration: none; color: var(--text); box-shadow: var(--shadow); }
+    .post-card:hover { border-color: var(--accent); }
+    .post-card h2 { font-size: 20px; margin: 6px 0 8px; line-height: 1.3; }
+    .post-card p { margin: 0 0 10px; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .article { max-width: 720px; padding: 0 16px 48px; font-size: 17px; line-height: 1.75; }
+    .article h2 { font-size: 24px; margin: 36px 0 10px; line-height: 1.3; }
+    .article h3 { font-size: 19px; margin: 28px 0 8px; }
+    .article p, .article ul, .article ol { margin: 0 0 16px; }
+    .article pre { background: var(--alt); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; overflow-x: auto; font: 500 13.5px/1.6 "JetBrains Mono", monospace; }
+    .article code { font: 500 14px "JetBrains Mono", monospace; background: var(--alt); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+    .article pre code { background: none; padding: 0; font-size: inherit; overflow-wrap: normal; }
+    .article blockquote { margin: 0 0 16px; padding: 10px 16px; border-left: 3px solid var(--accent-2); background: var(--alt); border-radius: 0 10px 10px 0; }
+    .article table { border-collapse: collapse; width: 100%; margin: 0 0 16px; font-size: 15px; display: block; overflow-x: auto; }
+    .article th, .article td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    .article th { background: var(--alt); }
+    .post-cta { max-width: 720px; margin: 0 16px 64px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+    .post-cta h2 { margin: 0 0 6px; font-size: 20px; }
+    .post-cta p { margin: 0 0 14px; color: var(--muted); }
+    .empty { color: var(--muted); }
+    .post-sub { max-width: 720px; margin: 0 16px; }
+    .post-sub .subscribe { margin: 0 0 64px; }
+    .blog-index-sub { max-width: 800px; padding: 0 16px; }
+    .blog-index-sub .subscribe { margin: 0 0 64px; }
+    @media (max-width: 600px) { .blog-hero { padding-top: 40px; } .article { font-size: 16px; } }
+  </style>
+  <!-- AdSense (content pages only) -->
+  <meta name="google-adsense-account" content="ca-pub-8128510632378263">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8128510632378263" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/"><span class="logo" aria-hidden="true"></span>Pawan Sinha</a>
+      <nav id="site-menu" aria-label="Main">
+        <a href="/#services">Services</a>
+        <a href="/#work">Work</a>
+        <a href="/tools/">Tools</a>
+        <a href="/learn/">Learn</a>
+        <a href="/blog/" aria-current="page">Blog</a>
+        <a href="/#contact" class="btn btn-small">Hire me</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><span></span></button>
+    </div>
+  </header>
+  <main class="wrap" style="padding: 0;">
+    <article>
+      <header class="blog-hero">
+        <p class="eyebrow"><a href="/blog/" style="text-decoration:none">← Blog</a></p>
+        <h1>Your horizontal scaling hits a wall — Amdahl and Gustafson explain why</h1>
+        <div class="post-meta"><span>23 December 2026</span><span>5 min read</span><div class="tags"><span class="tag">Performance</span><span class="tag">Scaling</span><span class="tag">Architecture</span></div></div>
+      </header>
+      <div class="article">
+<p>Your load test shows linear scaling to 32 cores. You push to 64 and throughput barely moves. The CPU utilisation graph flattens while the run queue grows. You have hit the serial fraction.</p>
+<p>Amdahl's Law and Gustafson's Law are the two mental models that explain this. Most engineers quote Amdahl and stop there. That is a mistake. The difference between them changes how you design for scale.</p>
+<h2>Amdahl's Law: the hard ceiling</h2>
+<p>Amdahl's Law states that the maximum speed-up of a program with a fixed problem size is bounded by the serial fraction. The formula is:</p>
+<pre><code>Speed-up = 1 / (S + (1 - S) / N)
+</code></pre>
+<p>Where S is the serial fraction (0 to 1) and N is the number of processors. If 10 percent of your work cannot be parallelised (S = 0.1) the theoretical maximum speed-up is 10x no matter how many cores you throw at it. At N = 64 the speed-up is 1 / (0.1 + 0.9/64) ≈ 9.1x. At N = 256 it is 1 / (0.1 + 0.9/256) ≈ 9.9x. You are asymptotically stuck at 10x.</p>
+<p>The serial fraction includes more than obvious locks. It includes:
+- Global initialisation that runs once per process
+- Contended data structures (a single queue, a central cache)
+- Synchronous RPC chains where each hop waits for the previous
+- Garbage collection stop-the-world pauses
+- Database schema migrations that lock tables
+- Leader election in consensus protocols</p>
+<p>A common pattern is a request that acquires a distributed lock, calls three services sequentially, then releases the lock. Even if each service scales horizontally the lock and the chain are serial. The speed-up limit is set by that chain.</p>
+<h2>Gustafson's Law: the problem grows</h2>
+<p>Gustafson observed that in practice we do not keep the problem size fixed. We use more cores to solve bigger problems in the same wall-clock time. His law reframes the equation:</p>
+<pre><code>Scaled Speed-up = S + (1 - S) * N
+</code></pre>
+<p>With the same S = 0.1 and N = 64 the scaled speed-up is 0.1 + 0.9 * 64 = 58.6x. The serial part stays constant in absolute time while the parallel part grows with N. This matches how real systems behave: you add shards to handle more traffic not to make a single request faster.</p>
+<p>The catch is that Gustafson assumes the serial fraction stays constant as the problem grows. In many systems it does not. A global lock contention probability rises with throughput. A leader election takes longer as the cluster grows. A single writer database becomes a bottleneck at higher write volume. The serial fraction S becomes a function of load: S(load).</p>
+<h2>Where the bottleneck moves</h2>
+<p>Fix the obvious serial section and the bottleneck moves. This is the universal scalability law in action (Gunther's USL). You optimise the lock. Throughput rises. Now the network serialisation path is the new serial fraction. You batch requests. Throughput rises. Now the garbage collector stop-the-world pause dominates. Each fix reveals the next serial fraction.</p>
+<p>A typical case: a payment gateway processes 10k requests per second on 8 nodes. The profile shows 15 percent of CPU time in a global rate-limiter lock. You shard the rate limiter by customer ID. Throughput jumps to 40k on 32 nodes. Now the profile shows 20 percent in the database connection pool exhaustion. You increase the pool. Throughput hits 80k on 64 nodes. Now 25 percent is in the leader election of the consensus layer. The serial fraction did not shrink. It shifted.</p>
+<h2>Measuring the serial fraction in production</h2>
+<p>You cannot rely on code inspection. Measure it.</p>
+<ol>
+<li>Run a fixed-load test at increasing concurrency levels (N = 1, 2, 4, 8, 16, 32).</li>
+<li>Record throughput X(N) at each level.</li>
+<li>Compute observed speed-up: X(N) / X(1).</li>
+<li>Fit Amdahl's model to find S. Use non-linear least squares on 1 / (S + (1-S)/N).</li>
+<li>Plot observed vs predicted. The divergence at high N shows where Gustafson assumptions break.</li>
+</ol>
+<p>A quick k6 script to gather the data:</p>
+<pre><code class="language-javascript">import http from 'k6/http';
+import { sleep } from 'k6';
+
+export const options = {
+  scenarios: {
+    scaling: {
+      executor: 'per-vu-iterations',
+      vus: 32,
+      iterations: 1000,
+      maxDuration: '10m',
+    },
+  },
+};
+
+export default function () {
+  http.post('https://api.example.com/process', JSON.stringify({ id: __VU }));
+  sleep(0.01);
+}
+</code></pre>
+<p>Run this against a staging deployment with 1, 2, 4, 8, 16, 32 VUs. Extract the throughput from the summary. Fit the curve. If the fitted S is 0.08 but the observed speed-up at 32 VUs is only 12x instead of the predicted 11.5x you have a measurement error. If observed is 8x you have a hidden serial fraction that grows with load (coherency delay in USL terms).</p>
+<h2>Decision rules for horizontal scaling</h2>
+<p>Use this checklist when a service claims to scale horizontally:</p>
+<ul>
+<li>[ ] Identify every global lock, single writer, leader election, and synchronous chain.</li>
+<li>[ ] Measure the serial fraction at current load using the method above.</li>
+<li>[ ] Project the Amdahl limit: max throughput = current_throughput / S.</li>
+<li>[ ] Ask: does the problem size grow with traffic (Gustafson) or stay fixed (Amdahl)?</li>
+<li>[ ] If Gustafson, verify S does not increase with load. Run the scaling test at 2x, 4x, 8x target load.</li>
+<li>[ ] If S grows, the system has a coherency bottleneck. Look for broadcast invalidations, distributed consensus, shared caches with high write ratios.</li>
+<li>[ ] Plan the next architectural change to attack the largest current serial fraction, not the one that was largest last quarter.</li>
+</ul>
+<h2>When to stop adding nodes</h2>
+<p>Amdahl gives you a hard stop. Gustafson gives you a cost curve. The economic stop is where the marginal cost of a node exceeds the marginal revenue of the throughput it adds. That point is usually well before the Amdahl asymptote.</p>
+<p>For a service with S = 0.05 the Amdahl limit is 20x. At N = 20 you get 13.3x. At N = 40 you get 16x. The last 20 nodes bought you only 2.7x more throughput. If each node costs $200/month and each 1x throughput is worth $500/month the 21st node loses money.</p>
+<h2>The trap of "embarrassingly parallel"</h2>
+<p>Teams love to say their workload is embarrassingly parallel. Often it is not. A map-reduce job looks parallel until the reduce phase serialises on a single node. A sharded database looks parallel until a cross-shard transaction appears. A stateless API looks parallel until it calls a stateful downstream service.</p>
+<p>The serial fraction is a system property not a code property. It includes the infrastructure, the deployment topology, the data model, and the consistency requirements. Changing any of those can shift S up or down.</p>
+<h2>Summary</h2>
+<p>Amdahl's Law tells you the ceiling for a fixed workload. Gustafson's Law tells you the scaling potential if the workload grows with the hardware. Real systems live between them. The serial fraction is not a constant. It is a function of load, architecture, and data access patterns. Measure it. Track it. Attack the largest component. Then measure again because the bottleneck moved.</p>
+<p>Your horizontal scaling wall is not a hardware limit. It is a serial fraction you have not found yet.</p>
+      </div>
+    </article>
+    <aside class="post-cta">
+      <h2>Need this done on your project?</h2>
+      <p>I help teams with testing, automation and performance engineering. Tell me what you're working on.</p>
+      <a class="btn btn-small" href="/#contact">Get in touch</a>
+      <a class="btn btn-ghost btn-small" href="/tools/">Performance calculators</a>
+    </aside>
+    <aside class="post-sub">
+      <form class="subscribe" data-endpoint="https://script.google.com/macros/s/AKfycbzvFENGzJ59oV9fx3Vc6CFzkjVpv5uFCx3Ob4zp_gfw0tNCXCI8TQYwJ9zQfkHQrARF/exec" hidden novalidate>
+        <div class="sub-text">
+          <h2>One performance deep dive a week</h2>
+          <p>Every Sunday: the week's posts and new calculators in one short email. Unsubscribe any time.</p>
+        </div>
+        <div class="sub-row">
+          <input type="email" name="email" required maxlength="200" placeholder="you@company.com" aria-label="Email address" autocomplete="email">
+          <button class="btn" type="submit">Subscribe</button>
+        </div>
+        <label class="hp" aria-hidden="true">Leave this empty<input name="company_site" tabindex="-1" autocomplete="off"></label>
+        <p class="sub-status" role="status" aria-live="polite"></p>
+      </form>
+    </aside>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Your horizontal scaling hits a wall \u2014 Amdahl and Gustafson explain why", "description": "Amdahl vs Gustafson laws for horizontal scaling limits and serial fraction impact", "datePublished": "2026-12-23", "url": "https://pawansinha.com.au/blog/your-horizontal-scaling-hits-a-wall-amdahl-and-gustafson-exp/", "author": {"@type": "Person", "name": "Pawan Sinha", "url": "https://pawansinha.com.au/"}}</script>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="/"><span class="logo" aria-hidden="true"></span>Pawan Sinha</a>
+        <p>Software testing and performance engineering for teams that can't afford to ship bugs. Melbourne, Australia. Remote, hybrid or on-site.</p>
+        <p><a href="mailto:hello@pawansinha.com.au">hello@pawansinha.com.au</a> · <a href="https://www.linkedin.com/in/pawan-sinha-b5a356b6/" target="_blank" rel="noopener">LinkedIn</a></p>
+      </div>
+      <div>
+        <h2>Work with me</h2>
+        <a href="/#services">Services</a>
+        <a href="/#engage">Engagements</a>
+        <a href="/#work">Case studies</a>
+        <a href="/peak-readiness/">Peak-readiness load test</a>
+        <a href="/performance-testing-australia/">Performance testing in Australia</a>
+        <a href="/#contact">Book a free call</a>
+        <a href="/hire/">For recruiters</a>
+      </div>
+      <div>
+        <h2>Free resources</h2>
+        <a href="/interview-prep/">Interview prep</a>
+        <a href="/guides/">Guides</a>
+        <a href="/tools/">Calculators</a>
+        <a href="/interview-prep/practice/">Interview practice</a>
+        <a href="/course/k6/">k6 email course</a>
+        <a href="/peak-readiness/quiz/">Peak-readiness quiz</a>
+        <a href="/jobs/">Testing jobs</a>
+        <a href="/blog/">Blog</a>
+        <a href="/blog/feed.xml">RSS feed</a>
+      </div>
+      <div>
+        <h2>Built by me</h2>
+        <a href="/#projects">Projects</a>
+        <a href="/projects/deal-finder/">Melbourne Deal Finder</a>
+        <a href="/portfolio-template/">Portfolio Website Template</a>
+        <a href="/perf-advisor/">Perf Advisor</a>
+        <a href="/interview-prep/guide/">Interview Guide</a>
+        <a href="/templates/">Test templates</a>
+        <a href="/shop/">Shop</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© 2026 Pawan Sinha · Performance Testing Consultant</p>
+      <p><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · ABN 43 627 514 346</p>
+    </div>
+  </footer>
+  <script src="/chat.js" data-mode="services" data-endpoint="https://script.google.com/macros/s/AKfycbzvFENGzJ59oV9fx3Vc6CFzkjVpv5uFCx3Ob4zp_gfw0tNCXCI8TQYwJ9zQfkHQrARF/exec" data-booking-url="https://calendly.com/pawansinha4u/30min" defer></script>
+  <script src="/subscribe.js" defer></script>
+  <script src="/glow.js" defer></script>
+  <script src="/menu.js" defer></script>
+</body>
+</html>
