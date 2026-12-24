@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T00:50:07+00:00",
+ "updated": "2026-12-24T00:57:24+00:00",
  "count": 150,
  "sources": {
   "himalayas": "ok",
@@ -22,19 +22,6 @@
    "region": "australia",
    "score": 35,
    "first_seen": "2026-12-10T09:04:50+00:00"
-  },
-  {
-   "title": "Senior QA Engineer (Rust/Java), Margin",
-   "company": "Binance",
-   "location": "Australia, Hong Kong, Singapore, Taiwan, Thailand",
-   "url": "https://himalayas.app/companies/binance/jobs/senior-qa-engineer-rust-java-margin?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/binance/jobs/senior-qa-engineer-rust-java-margin",
-   "posted": "2026-12-02T16:54:22+00:00",
-   "group": "qa",
-   "region": "australia",
-   "score": 28,
-   "first_seen": "2026-12-03T20:46:07+00:00"
   },
   {
    "title": "Ubuntu Linux Kernel Test Engineer",
@@ -87,6 +74,19 @@
    "region": "remote",
    "score": 63,
    "first_seen": "2026-12-09T05:11:01+00:00"
+  },
+  {
+   "title": "Senior Performance QA",
+   "company": "FinAccel",
+   "location": "Indonesia",
+   "url": "https://himalayas.app/companies/finaccel/jobs/senior-performance-qa?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/finaccel/jobs/senior-performance-qa",
+   "posted": "2026-12-19T19:32:29+00:00",
+   "group": "perf",
+   "region": "remote",
+   "score": 61,
+   "first_seen": "2026-12-24T00:57:24+00:00"
   },
   {
    "title": "Business Systems Analyst/Performance Testing",
@@ -180,6 +180,19 @@
    "first_seen": "2026-12-04T10:27:16+00:00"
   },
   {
+   "title": "Senior Perfomance Tester",
+   "company": "SavageOne",
+   "location": "South Africa",
+   "url": "https://himalayas.app/companies/savageone/jobs/senior-perfomance-tester?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/savageone/jobs/senior-perfomance-tester",
+   "posted": "2026-12-19T19:32:35+00:00",
+   "group": "perf",
+   "region": "remote",
+   "score": 40,
+   "first_seen": "2026-12-24T00:57:24+00:00"
+  },
+  {
    "title": "System Performance Engineer - Staff/Principal",
    "company": "Seeq",
    "location": "United States",
@@ -191,19 +204,6 @@
    "region": "remote",
    "score": 39,
    "first_seen": "2026-12-08T06:55:13+00:00"
-  },
-  {
-   "title": "Senior Database Performance Engineer - Remote",
-   "company": "PayNearMe",
-   "location": "United States",
-   "url": "https://himalayas.app/companies/paynearme/jobs/senior-database-performance-engineer-remote?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/paynearme/jobs/senior-database-performance-engineer-remote",
-   "posted": "2026-12-02T19:30:19+00:00",
-   "group": "perf",
-   "region": "remote",
-   "score": 39,
-   "first_seen": "2026-12-06T01:56:38+00:00"
   },
   {
    "title": "Performance Engineer",
@@ -334,19 +334,6 @@
    "region": "remote",
    "score": 34,
    "first_seen": "2026-12-06T01:56:38+00:00"
-  },
-  {
-   "title": "Senior Quality Assurance Engineer",
-   "company": "Pearson",
-   "location": "United States",
-   "url": "https://himalayas.app/companies/pearson/jobs/senior-quality-assurance-engineer?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/pearson/jobs/senior-quality-assurance-engineer",
-   "posted": "2026-12-02T02:27:26+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 34,
-   "first_seen": "2026-11-08T00:02:04+00:00"
   },
   {
    "title": "QA Automation Engineer",
@@ -492,19 +479,6 @@
    "first_seen": "2026-12-07T02:07:30+00:00"
   },
   {
-   "title": "Senior QA Engineer",
-   "company": "Trax",
-   "location": "United States",
-   "url": "https://himalayas.app/companies/trax-aero/jobs/senior-qa-engineer?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/trax-aero/jobs/senior-qa-engineer",
-   "posted": "2026-12-02T13:04:55+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 32,
-   "first_seen": "2026-12-02T16:27:39+00:00"
-  },
-  {
    "title": "Senior Propulsion & Performance Engineer (m/f/d)",
    "company": "TYTAN Technologies GmbH",
    "location": "Munich, Bayern, Germany",
@@ -625,14 +599,14 @@
    "title": "(Senior) Business Performance Analyst (all genders)",
    "company": "Foodji GmbH",
    "location": "München, Bayern, Deutschland",
-   "url": "https://www.arbeitnow.com/jobs/companies/foodji-gmbh/senior-business-performance-analyst-all-genders-munchen-39560",
+   "url": "https://www.arbeitnow.com/jobs/companies/foodji-gmbh/senior-business-performance-analyst-all-genders-munchen-23214",
    "source": "Arbeitnow",
-   "id": "Arbeitnow:senior-business-performance-analyst-all-genders-munchen-39560",
-   "posted": "2026-12-18T18:51:59+00:00",
+   "id": "Arbeitnow:senior-business-performance-analyst-all-genders-munchen-23214",
+   "posted": "2026-12-23T12:31:46+00:00",
    "group": "perf",
    "region": "onsite",
    "score": 30,
-   "first_seen": "2026-12-18T23:56:57+00:00"
+   "first_seen": "2026-12-24T00:57:24+00:00"
   },
   {
    "title": "Test Automation Engineer",
@@ -830,6 +804,19 @@
    "first_seen": "2026-12-17T23:58:01+00:00"
   },
   {
+   "title": "Director, SDET",
+   "company": "HighLevel",
+   "location": "India",
+   "url": "https://himalayas.app/companies/highlevel/jobs/director-sdet?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/highlevel/jobs/director-sdet",
+   "posted": "2026-12-16T23:01:26+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 28,
+   "first_seen": "2026-12-24T00:57:24+00:00"
+  },
+  {
    "title": "[Job-32907] Senior SDET",
    "company": "CI&T",
    "location": "Brazil",
@@ -893,19 +880,6 @@
    "region": "remote",
    "score": 27,
    "first_seen": "2026-12-12T10:46:56+00:00"
-  },
-  {
-   "title": "1207 - QA Automation",
-   "company": "GoFasti",
-   "location": "LATAM",
-   "url": "https://jobicy.com/jobs/165497-1207-qa-automation",
-   "source": "Jobicy",
-   "id": "Jobicy:165497",
-   "posted": "2026-12-02T14:16:57+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 27,
-   "first_seen": "2026-12-03T20:46:07+00:00"
   },
   {
    "title": "Senior Software Engineer, Quality Engineering",
@@ -1064,19 +1038,6 @@
    "first_seen": "2026-12-06T01:56:38+00:00"
   },
   {
-   "title": "QA Engineer",
-   "company": "Tendril",
-   "location": "Mexico",
-   "url": "https://himalayas.app/companies/tendril/jobs/qa-engineer?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/tendril/jobs/qa-engineer",
-   "posted": "2026-12-02T07:02:21+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 25,
-   "first_seen": "2026-12-02T16:27:39+00:00"
-  },
-  {
    "title": "Senior Manager, Quality Engineering",
    "company": "Penn Mutual",
    "location": "United States",
@@ -1101,19 +1062,6 @@
    "region": "remote",
    "score": 24,
    "first_seen": "2026-12-08T06:55:13+00:00"
-  },
-  {
-   "title": "EU - QA Manager (Hands-on Test Automation), Remote - EU Public Organisations",
-   "company": "Twtspain",
-   "location": "Austria, Belgium, Bulgaria, Croatia, Cyprus, Czechia, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Ireland, Italy, Latvia, Lithuania, Luxembourg, Malta, Netherlands, Poland, Portugal, Romania, Slovakia, Slovenia, Spain, Sweden",
-   "url": "https://himalayas.app/companies/twtspain/jobs/eu-qa-manager-hands-on-test-automation-remote-eu-public-organisations?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/twtspain/jobs/eu-qa-manager-hands-on-test-automation-remote-eu-public-organisations",
-   "posted": "2026-12-02T05:49:31+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 24,
-   "first_seen": "2026-12-02T16:27:39+00:00"
   },
   {
    "title": "Senior QA Automation Engineer",
@@ -1870,6 +1818,32 @@
    "first_seen": "2026-12-11T10:40:25+00:00"
   },
   {
+   "title": "Mobile QA Engineer",
+   "company": "ART2HIRE",
+   "location": "Ukraine",
+   "url": "https://himalayas.app/companies/art2hire/jobs/mobile-qa-engineer?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/art2hire/jobs/mobile-qa-engineer",
+   "posted": "2026-12-23T18:51:50+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 18,
+   "first_seen": "2026-12-24T00:57:24+00:00"
+  },
+  {
+   "title": "Software Tester",
+   "company": "Trinzic",
+   "location": "United States",
+   "url": "https://himalayas.app/companies/trinzic/jobs/software-tester?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/trinzic/jobs/software-tester",
+   "posted": "2026-12-23T13:25:54+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 18,
+   "first_seen": "2026-12-24T00:57:24+00:00"
+  },
+  {
    "title": "Research & Development Engineer - QA",
    "company": "Motive",
    "location": "India",
@@ -1907,6 +1881,19 @@
    "region": "remote",
    "score": 18,
    "first_seen": "2026-12-20T23:58:29+00:00"
+  },
+  {
+   "title": "Senior QA Automation Engineer",
+   "company": "Kashio Perú",
+   "location": "Anguilla, Antigua and Barbuda, Argentina, Aruba, Bahamas, Barbados, Belize, Bermuda, Bolivia, Bonaire, Sint Eustatius and Saba, Brazil, Cayman Islands, Chile, Colombia, Costa Rica, Cuba, Dominica, Dominican Republic, Ecuador, El Salvador, Falkland Islands (Malvinas), Grenada, Guatemala, Guyana, Haiti, Honduras, Jamaica, Mexico, Montserrat, Nicaragua, Panama, Paraguay, Peru, Puerto Rico, Saint Kitts and Nevis, Saint Lucia, Saint Vincent and the Grenadines, South Georgia and the South Sandwich Islands, Suriname, Trinidad and Tobago, Turks and Caicos Islands, Uruguay, Venezuela, Virgin Islands, British, Virgin Islands, U.S.",
+   "url": "https://himalayas.app/companies/kashio-peru/jobs/senior-qa-automation-engineer?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/kashio-peru/jobs/senior-qa-automation-engineer",
+   "posted": "2026-12-20T00:38:25+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 18,
+   "first_seen": "2026-12-24T00:57:24+00:00"
   },
   {
    "title": "QA Engineer / Tester",
@@ -1959,6 +1946,19 @@
    "region": "remote",
    "score": 18,
    "first_seen": "2026-12-16T09:22:03+00:00"
+  },
+  {
+   "title": "QA Engineer (Mid-level) Philippines",
+   "company": "Burt Intelligence",
+   "location": "Philippines",
+   "url": "https://himalayas.app/companies/burtcorp/jobs/qa-engineer-mid-level-philippines?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/burtcorp/jobs/qa-engineer-mid-level-philippines",
+   "posted": "2026-12-23T05:28:03+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 17,
+   "first_seen": "2026-12-24T00:57:24+00:00"
   }
  ]
 }
