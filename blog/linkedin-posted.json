@@ -214,5 +214,9 @@
   "your-horizontal-scaling-hits-a-wall-amdahl-and-gustafson-exp": {
     "date": "2026-12-23",
     "id": "urn:li:share:7541297013947211776"
+  },
+  "your-breakpoint-test-stops-before-the-real-limit": {
+    "date": "2026-12-24",
+    "id": "urn:li:share:7541656830121533440"
   }
 }
