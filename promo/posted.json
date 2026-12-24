@@ -50,5 +50,9 @@
  "llm-load-test": {
   "date": "2026-12-22",
   "id": "urn:li:share:7541044465503784960"
+ },
+ "llm-capacity": {
+  "date": "2026-12-24",
+  "id": "urn:li:share:7541767383934361600"
  }
 }
