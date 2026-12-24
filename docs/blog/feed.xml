@@ -8,6 +8,13 @@
     <description>Deep dives on performance engineering, load testing and capacity planning.</description>
     <language>en-au</language>
     <item>
+      <title>Your breakpoint test stops before the real limit</title>
+      <link>https://pawansinha.com.au/blog/your-breakpoint-test-stops-before-the-real-limit/</link>
+      <guid>https://pawansinha.com.au/blog/your-breakpoint-test-stops-before-the-real-limit/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:00:00 +1100</pubDate>
+      <description>Most breakpoint tests abort at the first threshold breach. That&#x27;s the knee, not the cliff. Here&#x27;s how to push ramping-arrival-rate until saturation, correlate k6 metrics with system telemetry, and find the actual capacity boundary.</description>
+    </item>
+    <item>
       <title>Your horizontal scaling hits a wall — Amdahl and Gustafson explain why</title>
       <link>https://pawansinha.com.au/blog/your-horizontal-scaling-hits-a-wall-amdahl-and-gustafson-exp/</link>
       <guid>https://pawansinha.com.au/blog/your-horizontal-scaling-hits-a-wall-amdahl-and-gustafson-exp/</guid>
@@ -209,13 +216,6 @@
       <guid>https://pawansinha.com.au/blog/your-chatbot-bill-is-4x-forecast-peak-token-maths-you-missed/</guid>
       <pubDate>Wed, 25 Nov 2026 08:00:00 +1100</pubDate>
       <description>Convert DAU to peak RPS, model context growth and max_tokens, apply prompt caching and batch discounts, and build a cost model that survives finance review.</description>
-    </item>
-    <item>
-      <title>Your load test is failing at the TCP layer</title>
-      <link>https://pawansinha.com.au/blog/your-load-test-is-failing-at-the-tcp-layer/</link>
-      <guid>https://pawansinha.com.au/blog/your-load-test-is-failing-at-the-tcp-layer/</guid>
-      <pubDate>Tue, 24 Nov 2026 08:00:00 +1100</pubDate>
-      <description>Load tests often hit OS network limits before the application breaks. Here&#x27;s how to tune somaxconn, SYN backlog, TIME_WAIT and ephemeral ports so the test actually reaches your code.</description>
     </item>
   </channel>
 </rss>
