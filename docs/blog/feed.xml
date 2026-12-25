@@ -8,6 +8,13 @@
     <description>Deep dives on performance engineering, load testing and capacity planning.</description>
     <language>en-au</language>
     <item>
+      <title>Your JVM is slow for five minutes — tiered compilation explained</title>
+      <link>https://pawansinha.com.au/blog/your-jvm-is-slow-for-five-minutes-tiered-compilation-explain/</link>
+      <guid>https://pawansinha.com.au/blog/your-jvm-is-slow-for-five-minutes-tiered-compilation-explain/</guid>
+      <pubDate>Fri, 25 Dec 2026 08:00:00 +1100</pubDate>
+      <description>Tiered compilation moves code through five levels before peak speed. Understand each tier, read PrintCompilation output, and spot deoptimisation when new classes invalidate inlining assumptions.</description>
+    </item>
+    <item>
       <title>Your breakpoint test stops before the real limit</title>
       <link>https://pawansinha.com.au/blog/your-breakpoint-test-stops-before-the-real-limit/</link>
       <guid>https://pawansinha.com.au/blog/your-breakpoint-test-stops-before-the-real-limit/</guid>
@@ -209,13 +216,6 @@
       <guid>https://pawansinha.com.au/blog/your-throughput-curve-is-lying-about-the-peak/</guid>
       <pubDate>Thu, 26 Nov 2026 08:00:00 +1100</pubDate>
       <description>USL reveals why throughput collapses before you expect it. Learn to fit contention and coherency parameters from real data and predict the true scaling limit.</description>
-    </item>
-    <item>
-      <title>Your chatbot bill is 4x forecast — peak token maths you missed</title>
-      <link>https://pawansinha.com.au/blog/your-chatbot-bill-is-4x-forecast-peak-token-maths-you-missed/</link>
-      <guid>https://pawansinha.com.au/blog/your-chatbot-bill-is-4x-forecast-peak-token-maths-you-missed/</guid>
-      <pubDate>Wed, 25 Nov 2026 08:00:00 +1100</pubDate>
-      <description>Convert DAU to peak RPS, model context growth and max_tokens, apply prompt caching and batch discounts, and build a cost model that survives finance review.</description>
     </item>
   </channel>
 </rss>
