@@ -8,6 +8,13 @@
     <description>Deep dives on performance engineering, load testing and capacity planning.</description>
     <language>en-au</language>
     <item>
+      <title>Your autovacuum is losing and nobody noticed</title>
+      <link>https://pawansinha.com.au/blog/your-autovacuum-is-losing-and-nobody-noticed/</link>
+      <guid>https://pawansinha.com.au/blog/your-autovacuum-is-losing-and-nobody-noticed/</guid>
+      <pubDate>Sat, 26 Dec 2026 08:00:00 +1100</pubDate>
+      <description>Autovacuum defaults trigger too late on large tables. Learn to read n_dead_tup, tune per-table scale factors, and avoid cost throttling before bloat kills p99.</description>
+    </item>
+    <item>
       <title>Your JVM is slow for five minutes — tiered compilation explained</title>
       <link>https://pawansinha.com.au/blog/your-jvm-is-slow-for-five-minutes-tiered-compilation-explain/</link>
       <guid>https://pawansinha.com.au/blog/your-jvm-is-slow-for-five-minutes-tiered-compilation-explain/</guid>
@@ -209,13 +216,6 @@
       <guid>https://pawansinha.com.au/blog/your-rag-pipeline-p99-is-hiding-in-the-reranker/</guid>
       <pubDate>Fri, 27 Nov 2026 08:00:00 +1100</pubDate>
       <description>RAG latency budgets break down when embedding, vector search, reranking and LLM calls share one load test. Here is how to isolate each hop and find the real bottleneck.</description>
-    </item>
-    <item>
-      <title>Your throughput curve is lying about the peak</title>
-      <link>https://pawansinha.com.au/blog/your-throughput-curve-is-lying-about-the-peak/</link>
-      <guid>https://pawansinha.com.au/blog/your-throughput-curve-is-lying-about-the-peak/</guid>
-      <pubDate>Thu, 26 Nov 2026 08:00:00 +1100</pubDate>
-      <description>USL reveals why throughput collapses before you expect it. Learn to fit contention and coherency parameters from real data and predict the true scaling limit.</description>
     </item>
   </channel>
 </rss>

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your autovacuum is losing and nobody noticed — Pawan Sinha</title>
+  <meta name="description" content="PostgreSQL autovacuum: n_dead_tup, scale factor, cost limit and per-table tuning for big tables">
+  <meta property="og:title" content="Your autovacuum is losing and nobody noticed — Pawan Sinha">
+  <meta property="og:description" content="PostgreSQL autovacuum: n_dead_tup, scale factor, cost limit and per-table tuning for big tables">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://pawansinha.com.au/blog/your-autovacuum-is-losing-and-nobody-noticed/">
+  <meta property="og:image" content="https://pawansinha.com.au/blog/your-autovacuum-is-losing-and-nobody-noticed/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://pawansinha.com.au/blog/your-autovacuum-is-losing-and-nobody-noticed/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://pawansinha.com.au/blog/your-autovacuum-is-losing-and-nobody-noticed/">
+  <link rel="alternate" type="application/rss+xml" title="Pawan Sinha's blog" href="https://pawansinha.com.au/blog/feed.xml">
+  <meta name="theme-color" content="#2557d6">
+  <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/chat.css">
+  <style>
+    .blog-hero { padding: 64px 16px 24px; }
+    .blog-hero h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.12; margin: 0 0 14px; }
+    .post-meta { color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+    .post-list { display: flex; flex-direction: column; gap: 14px; padding: 8px 16px 64px; max-width: 800px; }
+    .post-card { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; text-decoration: none; color: var(--text); box-shadow: var(--shadow); }
+    .post-card:hover { border-color: var(--accent); }
+    .post-card h2 { font-size: 20px; margin: 6px 0 8px; line-height: 1.3; }
+    .post-card p { margin: 0 0 10px; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .article { max-width: 720px; padding: 0 16px 48px; font-size: 17px; line-height: 1.75; }
+    .article h2 { font-size: 24px; margin: 36px 0 10px; line-height: 1.3; }
+    .article h3 { font-size: 19px; margin: 28px 0 8px; }
+    .article p, .article ul, .article ol { margin: 0 0 16px; }
+    .article pre { background: var(--alt); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; overflow-x: auto; font: 500 13.5px/1.6 "JetBrains Mono", monospace; }
+    .article code { font: 500 14px "JetBrains Mono", monospace; background: var(--alt); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+    .article pre code { background: none; padding: 0; font-size: inherit; overflow-wrap: normal; }
+    .article blockquote { margin: 0 0 16px; padding: 10px 16px; border-left: 3px solid var(--accent-2); background: var(--alt); border-radius: 0 10px 10px 0; }
+    .article table { border-collapse: collapse; width: 100%; margin: 0 0 16px; font-size: 15px; display: block; overflow-x: auto; }
+    .article th, .article td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    .article th { background: var(--alt); }
+    .post-cta { max-width: 720px; margin: 0 16px 64px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+    .post-cta h2 { margin: 0 0 6px; font-size: 20px; }
+    .post-cta p { margin: 0 0 14px; color: var(--muted); }
+    .empty { color: var(--muted); }
+    .post-sub { max-width: 720px; margin: 0 16px; }
+    .post-sub .subscribe { margin: 0 0 64px; }
+    .blog-index-sub { max-width: 800px; padding: 0 16px; }
+    .blog-index-sub .subscribe { margin: 0 0 64px; }
+    @media (max-width: 600px) { .blog-hero { padding-top: 40px; } .article { font-size: 16px; } }
+  </style>
+  <!-- AdSense (content pages only) -->
+  <meta name="google-adsense-account" content="ca-pub-8128510632378263">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8128510632378263" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/"><span class="logo" aria-hidden="true"></span>Pawan Sinha</a>
+      <nav id="site-menu" aria-label="Main">
+        <a href="/#services">Services</a>
+        <a href="/#work">Work</a>
+        <a href="/tools/">Tools</a>
+        <a href="/learn/">Learn</a>
+        <a href="/blog/" aria-current="page">Blog</a>
+        <a href="/#contact" class="btn btn-small">Hire me</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><span></span></button>
+    </div>
+  </header>
+  <main class="wrap" style="padding: 0;">
+    <article>
+      <header class="blog-hero">
+        <p class="eyebrow"><a href="/blog/" style="text-decoration:none">← Blog</a></p>
+        <h1>Your autovacuum is losing and nobody noticed</h1>
+        <div class="post-meta"><span>26 December 2026</span><span>4 min read</span><div class="tags"><span class="tag">PostgreSQL</span><span class="tag">Performance</span><span class="tag">Autovacuum</span></div></div>
+      </header>
+      <div class="article">
+<p>Your monitoring shows CPU at 30 percent and no slow queries. Then p99 latency on the orders table jumps from 40 ms to 4 seconds. You check the application logs and nothing changed. The table has 600 million rows and autovacuum has not run on it for three days.</p>
+<p>PostgreSQL uses MVCC, which keeps multiple versions of a row so concurrent transactions can read a consistent snapshot. Every update or delete leaves the old row version behind until vacuum removes it. Those dead row versions are tracked as n_dead_tup in pg_stat_user_tables. Autovacuum is supposed to start when n_dead_tup crosses a threshold, but the default threshold is proportional to table size. On big tables that proportional trigger is too late.</p>
+<h2>The default scale factor is a trap on big tables</h2>
+<p>The global setting autovacuum_vacuum_scale_factor defaults to 0.2. Autovacuum starts a table vacuum when:</p>
+<p>dead tuples &gt; reltuples * autovacuum_vacuum_scale_factor + autovacuum_vacuum_threshold</p>
+<p>The default threshold is 50 tuples. Say a table holds 600 million rows. The trigger is 600,000,000 * 0.2 + 50, which equals 120,000,050 dead tuples. If your application creates 800,000 dead tuples per hour through updates and deletes, autovacuum does not start for 120,000,050 divided by 800,000, about 150 hours. That is just over six days of bloat before the first vacuum even begins.</p>
+<p>During those six days, indexes still point to dead tuples. Heap fetches skip over more and more dead space. The p99 latency you saw is the cost of scanning through bloat, not a query regression.</p>
+<h2>n_dead_tup is your early warning</h2>
+<p>You can see this coming in pg_stat_user_tables before users notice. Run this query:</p>
+<pre><code class="language-sql">SELECT
+  schemaname,
+  relname,
+  n_dead_tup,
+  n_live_tup,
+  last_autovacuum,
+  last_vacuum,
+  autovacuum_count,
+  vacuum_count
+FROM pg_stat_user_tables
+WHERE n_dead_tup &gt; 0
+ORDER BY n_dead_tup DESC;
+</code></pre>
+<p>Compare n_dead_tup against the calculated trigger for each table. If n_dead_tup is climbing and last_autovacuum is NULL or days old, autovacuum is losing. A table with 600 million live rows and 100 million dead tuples is not vacuuming under the defaults, even though it is carrying 14 percent dead rows.</p>
+<p>Bloat is dead tuples and unused space that remain in table files because vacuum has not removed them.</p>
+<h2>Cost throttling makes it worse</h2>
+<p>Even when autovacuum runs, it is throttled by cost. Autovacuum charges a cost for each page and tuple it touches. When the accumulated cost reaches autovacuum_vacuum_cost_limit, the worker sleeps for autovacuum_vacuum_cost_delay before continuing. The default cost limit is 200 and the default delay is 20 milliseconds. This is intentional throttling: the vacuum slows down so it does not starve user transactions, but on a busy system the worker spends more time sleeping than cleaning.</p>
+<p>The result is a vacuum that starts late and runs slowly. It can never catch up with a high-write table. Fixing the scale factor helps it start sooner. Fixing the cost limit helps it finish sooner.</p>
+<h2>Fix the table, not just the cluster</h2>
+<p>You can override the scale factor and threshold per table with ALTER TABLE. This lets you optimise vacuum frequency for your biggest tables without changing the defaults for everything else. For the orders table:</p>
+<pre><code class="language-sql">ALTER TABLE orders SET (
+  autovacuum_vacuum_scale_factor = 0.01,
+  autovacuum_vacuum_threshold = 1000
+);
+</code></pre>
+<p>The new trigger is 600,000,000 * 0.01 + 1000, which equals 6,001,000 dead tuples. At 800,000 dead tuples per hour, vacuum starts after about 7.5 hours instead of six days.</p>
+<p>Raising autovacuum_vacuum_cost_limit globally lets each worker do more work before it sleeps. Moving it from 200 to 1000 means roughly five times the work per burst, at the cost of more I/O and CPU competition with user queries. Set autovacuum_vacuum_cost_delay to 0 only if you can spare the I/O and your storage can absorb it.</p>
+<p>Do not reach for VACUUM FULL as the first fix. VACUUM FULL rewrites the whole table and holds an exclusive lock, so reads and writes block until it finishes. It also needs free disk space roughly equal to the table size. Use it only when you must reclaim disk and can schedule the lock.</p>
+<h2>Checklist: prove it before you tune it</h2>
+<ul>
+<li>Query pg_stat_user_tables for n_dead_tup, n_live_tup and last_autovacuum on your largest tables.</li>
+<li>Calculate the trigger: reltuples * autovacuum_vacuum_scale_factor + autovacuum_vacuum_threshold.</li>
+<li>If n_dead_tup is within 20 percent of the trigger and last_autovacuum is stale, lower the scale factor on that table.</li>
+<li>Monitor n_dead_tup after the change. It should stay well below the trigger and last_autovacuum should update regularly.</li>
+<li>Watch disk I/O and CPU after raising cost limits. More aggressive vacuum trades bloat for contention.</li>
+</ul>
+<p>Autovacuum is a background process, not a safety net. On big tables the defaults assume your problem is small. Change the assumption before the latency does.</p>
+      </div>
+    </article>
+    <aside class="post-cta">
+      <h2>Need this done on your project?</h2>
+      <p>I help teams with testing, automation and performance engineering. Tell me what you're working on.</p>
+      <a class="btn btn-small" href="/#contact">Get in touch</a>
+      <a class="btn btn-ghost btn-small" href="/tools/">Performance calculators</a>
+    </aside>
+    <aside class="post-sub">
+      <form class="subscribe" data-endpoint="https://script.google.com/macros/s/AKfycbzvFENGzJ59oV9fx3Vc6CFzkjVpv5uFCx3Ob4zp_gfw0tNCXCI8TQYwJ9zQfkHQrARF/exec" hidden novalidate>
+        <div class="sub-text">
+          <h2>One performance deep dive a week</h2>
+          <p>Every Sunday: the week's posts and new calculators in one short email. Unsubscribe any time.</p>
+        </div>
+        <div class="sub-row">
+          <input type="email" name="email" required maxlength="200" placeholder="you@company.com" aria-label="Email address" autocomplete="email">
+          <button class="btn" type="submit">Subscribe</button>
+        </div>
+        <label class="hp" aria-hidden="true">Leave this empty<input name="company_site" tabindex="-1" autocomplete="off"></label>
+        <p class="sub-status" role="status" aria-live="polite"></p>
+      </form>
+    </aside>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Your autovacuum is losing and nobody noticed", "description": "PostgreSQL autovacuum: n_dead_tup, scale factor, cost limit and per-table tuning for big tables", "datePublished": "2026-12-26", "url": "https://pawansinha.com.au/blog/your-autovacuum-is-losing-and-nobody-noticed/", "author": {"@type": "Person", "name": "Pawan Sinha", "url": "https://pawansinha.com.au/"}}</script>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="/"><span class="logo" aria-hidden="true"></span>Pawan Sinha</a>
+        <p>Software testing and performance engineering for teams that can't afford to ship bugs. Melbourne, Australia. Remote, hybrid or on-site.</p>
+        <p><a href="mailto:hello@pawansinha.com.au">hello@pawansinha.com.au</a> · <a href="https://www.linkedin.com/in/pawan-sinha-b5a356b6/" target="_blank" rel="noopener">LinkedIn</a></p>
+      </div>
+      <div>
+        <h2>Work with me</h2>
+        <a href="/#services">Services</a>
+        <a href="/#engage">Engagements</a>
+        <a href="/#work">Case studies</a>
+        <a href="/peak-readiness/">Peak-readiness load test</a>
+        <a href="/performance-testing-australia/">Performance testing in Australia</a>
+        <a href="/#contact">Book a free call</a>
+        <a href="/hire/">For recruiters</a>
+      </div>
+      <div>
+        <h2>Free resources</h2>
+        <a href="/interview-prep/">Interview prep</a>
+        <a href="/guides/">Guides</a>
+        <a href="/tools/">Calculators</a>
+        <a href="/interview-prep/practice/">Interview practice</a>
+        <a href="/course/k6/">k6 email course</a>
+        <a href="/peak-readiness/quiz/">Peak-readiness quiz</a>
+        <a href="/jobs/">Testing jobs</a>
+        <a href="/blog/">Blog</a>
+        <a href="/blog/feed.xml">RSS feed</a>
+      </div>
+      <div>
+        <h2>Built by me</h2>
+        <a href="/#projects">Projects</a>
+        <a href="/projects/deal-finder/">Melbourne Deal Finder</a>
+        <a href="/portfolio-template/">Portfolio Website Template</a>
+        <a href="/perf-advisor/">Perf Advisor</a>
+        <a href="/interview-prep/guide/">Interview Guide</a>
+        <a href="/templates/">Test templates</a>
+        <a href="/shop/">Shop</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© 2026 Pawan Sinha · Performance Testing Consultant</p>
+      <p><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · ABN 43 627 514 346</p>
+    </div>
+  </footer>
+  <script src="/chat.js" data-mode="services" data-endpoint="https://script.google.com/macros/s/AKfycbzvFENGzJ59oV9fx3Vc6CFzkjVpv5uFCx3Ob4zp_gfw0tNCXCI8TQYwJ9zQfkHQrARF/exec" data-booking-url="https://calendly.com/pawansinha4u/30min" defer></script>
+  <script src="/subscribe.js" defer></script>
+  <script src="/glow.js" defer></script>
+  <script src="/menu.js" defer></script>
+</body>
+</html>
