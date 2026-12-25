@@ -218,5 +218,9 @@
   "your-breakpoint-test-stops-before-the-real-limit": {
     "date": "2026-12-24",
     "id": "urn:li:share:7541656830121533440"
+  },
+  "your-jvm-is-slow-for-five-minutes-tiered-compilation-explain": {
+    "date": "2026-12-25",
+    "id": "urn:li:share:7542017173129510912"
   }
 }
