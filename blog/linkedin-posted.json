@@ -222,5 +222,9 @@
   "your-jvm-is-slow-for-five-minutes-tiered-compilation-explain": {
     "date": "2026-12-25",
     "id": "urn:li:share:7542017173129510912"
+  },
+  "your-autovacuum-is-losing-and-nobody-noticed": {
+    "date": "2026-12-26",
+    "id": "urn:li:share:7542376731425329152"
   }
 }
