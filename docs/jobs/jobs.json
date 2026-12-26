@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T00:55:54+00:00",
+ "updated": "2026-12-26T00:41:42+00:00",
  "count": 150,
  "sources": {
   "himalayas": "ok",
@@ -165,19 +165,6 @@
    "region": "remote",
    "score": 48,
    "first_seen": "2026-12-13T08:55:22+00:00"
-  },
-  {
-   "title": "Senior Software Development Engineer in Test (SDET)",
-   "company": "Thinkific",
-   "location": "Canada",
-   "url": "https://jobicy.com/jobs/166947-senior-software-development-engineer-in-test-sdet-3",
-   "source": "Jobicy",
-   "id": "Jobicy:166947",
-   "posted": "2026-12-04T05:33:18+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 43,
-   "first_seen": "2026-12-04T10:27:16+00:00"
   },
   {
    "title": "Capital Management & Stress Testing Manager",
@@ -635,19 +622,6 @@
    "first_seen": "2026-12-10T09:04:50+00:00"
   },
   {
-   "title": "Digital Google Performance Analyst",
-   "company": "AMS PSR",
-   "location": "United Kingdom",
-   "url": "https://himalayas.app/companies/ams-psr/jobs/digital-google-performance-analyst?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/ams-psr/jobs/digital-google-performance-analyst",
-   "posted": "2026-12-04T05:43:36+00:00",
-   "group": "perf",
-   "region": "remote",
-   "score": 31,
-   "first_seen": "2026-12-04T10:27:16+00:00"
-  },
-  {
    "title": "Senior Aircraft Performance Engineer (all genders)",
    "company": "væridion",
    "location": "Munich HQ",
@@ -882,19 +856,6 @@
    "first_seen": "2026-12-24T00:57:24+00:00"
   },
   {
-   "title": "[Job-32907] Senior SDET",
-   "company": "CI&T",
-   "location": "Brazil",
-   "url": "https://himalayas.app/companies/ci-t/jobs/job-32907-senior-sdet?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/ci-t/jobs/job-32907-senior-sdet",
-   "posted": "2026-12-04T02:58:33+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 28,
-   "first_seen": "2026-12-04T10:27:16+00:00"
-  },
-  {
    "title": "Senior Software Test Engineer (STE)",
    "company": "Bydrec",
    "location": "Anguilla, Antigua and Barbuda, Argentina, Aruba, Bahamas, Barbados, Belize, Bermuda, Bolivia, Bonaire, Sint Eustatius and Saba, Brazil, Cayman Islands, Chile, Colombia, Costa Rica, Cuba, Dominica, Dominican Republic, Ecuador, El Salvador, Falkland Islands (Malvinas), Grenada, Guatemala, Guyana, Haiti, Honduras, Jamaica, Mexico, Montserrat, Nicaragua, Panama, Paraguay, Peru, Puerto Rico, Saint Kitts and Nevis, Saint Lucia, Saint Vincent and the Grenadines, South Georgia and the South Sandwich Islands, Suriname, Trinidad and Tobago, Turks and Caicos Islands, Uruguay, Venezuela, Virgin Islands, British, Virgin Islands, U.S.",
@@ -1010,19 +971,6 @@
    "region": "remote",
    "score": 26,
    "first_seen": "2026-12-06T01:56:38+00:00"
-  },
-  {
-   "title": "QA Automação Cypress/Playwright Sênior | [Remoto]",
-   "company": "Outsera",
-   "location": "Brazil",
-   "url": "https://himalayas.app/companies/outsera/jobs/qa-automacao-cypress-playwright-senior-remoto?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/outsera/jobs/qa-automacao-cypress-playwright-senior-remoto",
-   "posted": "2026-12-04T21:03:27+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 26,
-   "first_seen": "2026-12-05T02:42:40+00:00"
   },
   {
    "title": "Engenheiro(a) de Qualidade e Segurança de Aplicações (QA / AppSec)",
@@ -1558,19 +1506,6 @@
    "first_seen": "2026-12-11T10:40:25+00:00"
   },
   {
-   "title": "SDET (AI-Assisted)",
-   "company": "Productiv Team",
-   "location": "Poland",
-   "url": "https://himalayas.app/companies/productiv-team/jobs/sdet-ai-assisted?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/productiv-team/jobs/sdet-ai-assisted",
-   "posted": "2026-12-04T10:12:41+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 21,
-   "first_seen": "2026-12-15T15:08:44+00:00"
-  },
-  {
    "title": "Head of Quality Engineering",
    "company": "BlackCloak",
    "location": "United States",
@@ -1844,17 +1779,17 @@
    "first_seen": "2026-12-11T10:40:25+00:00"
   },
   {
-   "title": "Test Analyst SDET-Automation",
-   "company": "Sequoia Connect",
-   "location": "Mexico",
-   "url": "https://himalayas.app/companies/sequoia-connect/jobs/test-analyst-sdet-automation?utm_source=api",
+   "title": "VP, Software Quality Engineering",
+   "company": "Grant Street Group",
+   "location": "United States",
+   "url": "https://himalayas.app/companies/grant-street-group/jobs/vp-software-quality-engineering?utm_source=api",
    "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/sequoia-connect/jobs/test-analyst-sdet-automation",
-   "posted": "2026-12-04T21:42:09+00:00",
+   "id": "Himalayas:https://himalayas.app/companies/grant-street-group/jobs/vp-software-quality-engineering",
+   "posted": "2026-12-25T04:25:01+00:00",
    "group": "qa",
    "region": "remote",
-   "score": 19,
-   "first_seen": "2026-12-11T10:40:25+00:00"
+   "score": 18,
+   "first_seen": "2026-12-26T00:41:42+00:00"
   },
   {
    "title": "QA Engineer",
@@ -1959,6 +1894,71 @@
    "region": "remote",
    "score": 18,
    "first_seen": "2026-12-24T00:57:24+00:00"
+  },
+  {
+   "title": "Senior Software Development Engineer in Test",
+   "company": "Akamai Technologies",
+   "location": "Canada",
+   "url": "https://himalayas.app/companies/akamai-technologies/jobs/senior-software-development-engineer-in-test-4596123014?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/akamai-technologies/jobs/senior-software-development-engineer-in-test-4596123014",
+   "posted": "2026-12-16T04:23:33+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 18,
+   "first_seen": "2026-12-26T00:41:42+00:00"
+  },
+  {
+   "title": "Senior Quality Assurance Engineer",
+   "company": "Revenova",
+   "location": "United States",
+   "url": "https://himalayas.app/companies/revenova/jobs/senior-quality-assurance-engineer?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/revenova/jobs/senior-quality-assurance-engineer",
+   "posted": "2026-12-25T13:03:14+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 17,
+   "first_seen": "2026-12-26T00:41:42+00:00"
+  },
+  {
+   "title": "SENIOR QA ENGINEER – TEST AUTOMATION (F/M/D)",
+   "company": "CHARACTERS CONNECTION LTD",
+   "location": "Albania, Andorra, Austria, Belarus, Belgium, Bosnia and Herzegovina, Bulgaria, Croatia, Cyprus, Czechia, Denmark, Estonia, Faroe Islands, Finland, France, Germany, Gibraltar, Greece, Guernsey, Holy See (Vatican City State), Hungary, Iceland, Ireland, Isle of Man, Italy, Jersey, Kosovo, Latvia, Liechtenstein, Lithuania, Luxembourg, Malta, Moldova, Monaco, Montenegro, Netherlands, North Macedonia, Norway, Poland, Portugal, Romania, San Marino, Serbia, Slovakia, Slovenia, Spain, Svalbard and Jan Mayen, Sweden, Switzerland, Ukraine, United Kingdom, Åland Islands",
+   "url": "https://himalayas.app/companies/characters-connection-ltd/jobs/senior-qa-engineer-test-automation-f-m-d?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/characters-connection-ltd/jobs/senior-qa-engineer-test-automation-f-m-d",
+   "posted": "2026-12-24T06:30:29+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 17,
+   "first_seen": "2026-12-26T00:41:42+00:00"
+  },
+  {
+   "title": "QA Engineer",
+   "company": "Zencastr",
+   "location": "USA",
+   "url": "https://jobicy.com/jobs/170967-qa-engineer-8",
+   "source": "Jobicy",
+   "id": "Jobicy:170967",
+   "posted": "2026-12-23T22:47:32+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 17,
+   "first_seen": "2026-12-26T00:41:42+00:00"
+  },
+  {
+   "title": "QA Engineer (Mid-level) Philippines",
+   "company": "Burt Intelligence",
+   "location": "Philippines",
+   "url": "https://himalayas.app/companies/burtcorp/jobs/qa-engineer-mid-level-philippines?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/burtcorp/jobs/qa-engineer-mid-level-philippines",
+   "posted": "2026-12-23T05:28:03+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 17,
+   "first_seen": "2026-12-26T00:41:42+00:00"
   }
  ]
 }
