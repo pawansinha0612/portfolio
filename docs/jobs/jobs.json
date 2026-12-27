@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T00:41:42+00:00",
+ "updated": "2026-12-27T00:11:15+00:00",
  "count": 150,
  "sources": {
   "himalayas": "ok",
@@ -310,19 +310,6 @@
    "first_seen": "2026-12-07T02:07:30+00:00"
   },
   {
-   "title": "Plant Performance Engineer",
-   "company": "Handshake",
-   "location": "United States",
-   "url": "https://himalayas.app/companies/handshake/jobs/plant-performance-engineer?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/handshake/jobs/plant-performance-engineer",
-   "posted": "2026-12-06T00:01:47+00:00",
-   "group": "perf",
-   "region": "remote",
-   "score": 34,
-   "first_seen": "2026-12-06T01:56:38+00:00"
-  },
-  {
    "title": "Senior Manager, Test & Quality Assurance",
    "company": "Ellucian Company LLC",
    "location": "United States",
@@ -412,6 +399,19 @@
    "region": "remote",
    "score": 33,
    "first_seen": "2026-12-08T06:55:13+00:00"
+  },
+  {
+   "title": "Senior Software Engineer (Quality Engineering)",
+   "company": "Thought Machine",
+   "location": "United Kingdom, London",
+   "url": "https://www.arbeitnow.co.uk/jobs/companies/thought-machine/senior-software-engineer-quality-engineering-london-382301",
+   "source": "Arbeitnow",
+   "id": "Arbeitnow:senior-software-engineer-quality-engineering-london-382301",
+   "posted": "2026-12-26T12:40:14+00:00",
+   "group": "qa",
+   "region": "onsite",
+   "score": 32,
+   "first_seen": "2026-12-27T00:11:15+00:00"
   },
   {
    "title": "QA Principal",
@@ -804,32 +804,6 @@
    "first_seen": "2026-12-08T06:55:13+00:00"
   },
   {
-   "title": "QA Automation Engineer",
-   "company": "Whisker Labs",
-   "location": "United States",
-   "url": "https://himalayas.app/companies/whiskerlabs/jobs/qa-automation-engineer?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/whiskerlabs/jobs/qa-automation-engineer",
-   "posted": "2026-12-05T19:42:04+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 29,
-   "first_seen": "2026-12-06T01:56:38+00:00"
-  },
-  {
-   "title": "Lead QA Engineer",
-   "company": "Aker Systems",
-   "location": "UK",
-   "url": "https://jobicy.com/jobs/167506-lead-qa-engineer",
-   "source": "Jobicy",
-   "id": "Jobicy:167506",
-   "posted": "2026-12-05T10:36:58+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 29,
-   "first_seen": "2026-12-06T01:56:38+00:00"
-  },
-  {
    "title": "QA Automation Engineer (Senior)",
    "company": "Digital Forms",
    "location": "Poland",
@@ -960,19 +934,6 @@
    "first_seen": "2026-12-07T02:07:30+00:00"
   },
   {
-   "title": "Senior Test Automation Engineer (Java) (3-month contract)",
-   "company": "gravity9",
-   "location": "United Kingdom",
-   "url": "https://himalayas.app/companies/gravity9/jobs/senior-test-automation-engineer-java-3-month-contract?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/gravity9/jobs/senior-test-automation-engineer-java-3-month-contract",
-   "posted": "2026-12-05T18:54:37+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 26,
-   "first_seen": "2026-12-06T01:56:38+00:00"
-  },
-  {
    "title": "Engenheiro(a) de Qualidade e Segurança de Aplicações (QA / AppSec)",
    "company": "Aliare",
    "location": "Brazil",
@@ -1038,19 +999,6 @@
    "first_seen": "2026-12-08T06:55:13+00:00"
   },
   {
-   "title": "Senior QA Engineer",
-   "company": "Buckhill",
-   "location": "Croatia",
-   "url": "https://himalayas.app/companies/buckhill/jobs/senior-qa-engineer?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/buckhill/jobs/senior-qa-engineer",
-   "posted": "2026-12-05T21:59:12+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 25,
-   "first_seen": "2026-12-06T01:56:38+00:00"
-  },
-  {
    "title": "Senior Manager, Quality Engineering",
    "company": "Penn Mutual",
    "location": "United States",
@@ -1075,6 +1023,19 @@
    "region": "remote",
    "score": 24,
    "first_seen": "2026-12-08T06:55:13+00:00"
+  },
+  {
+   "title": "AI QA Lead",
+   "company": "Allata",
+   "location": "Argentina",
+   "url": "https://himalayas.app/companies/allata/jobs/ai-qa-lead?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/allata/jobs/ai-qa-lead",
+   "posted": "2026-12-26T07:07:55+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 23,
+   "first_seen": "2026-12-27T00:11:15+00:00"
   },
   {
    "title": "Automation QA Engineer",
@@ -1298,6 +1259,19 @@
    "first_seen": "2026-12-11T10:40:25+00:00"
   },
   {
+   "title": "Senior Software QA Tester - Contingent",
+   "company": "Aretum",
+   "location": "United States",
+   "url": "https://himalayas.app/companies/aretum/jobs/senior-software-qa-tester-contingent?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/aretum/jobs/senior-software-qa-tester-contingent",
+   "posted": "2026-12-26T20:51:57+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 21,
+   "first_seen": "2026-12-27T00:11:15+00:00"
+  },
+  {
    "title": "Manager Software Development Engineer in Test",
    "company": "Akamai Technologies",
    "location": "Poland",
@@ -1487,19 +1461,6 @@
    "source": "Jobicy",
    "id": "Jobicy:152401",
    "posted": "2026-12-06T03:10:12+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 21,
-   "first_seen": "2026-12-11T10:40:25+00:00"
-  },
-  {
-   "title": "QA Hibrido (Manual/Automation) SSR/SR",
-   "company": "Ecosistemas",
-   "location": "Argentina",
-   "url": "https://himalayas.app/companies/ecosistemas/jobs/qa-hibrido-manual-automation-ssr-sr?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/ecosistemas/jobs/qa-hibrido-manual-automation-ssr-sr",
-   "posted": "2026-12-05T22:15:01+00:00",
    "group": "qa",
    "region": "remote",
    "score": 21,
@@ -1959,6 +1920,45 @@
    "region": "remote",
    "score": 17,
    "first_seen": "2026-12-26T00:41:42+00:00"
+  },
+  {
+   "title": "Quality Engineer",
+   "company": "StackAdapt",
+   "location": "Canada",
+   "url": "https://jobicy.com/jobs/155930-quality-engineer-3",
+   "source": "Jobicy",
+   "id": "Jobicy:155930",
+   "posted": "2026-12-20T02:46:51+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 17,
+   "first_seen": "2026-12-27T00:11:15+00:00"
+  },
+  {
+   "title": "Senior QA Automation Engineer",
+   "company": "Pavebank",
+   "location": "Georgia",
+   "url": "https://himalayas.app/companies/pavebank/jobs/senior-qa-automation-engineer?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/pavebank/jobs/senior-qa-automation-engineer",
+   "posted": "2026-12-26T03:07:19+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 16,
+   "first_seen": "2026-12-27T00:11:15+00:00"
+  },
+  {
+   "title": "SDET - Automation",
+   "company": "Refold AI",
+   "location": "India",
+   "url": "https://himalayas.app/companies/refold-ai/jobs/sdet-automation?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/refold-ai/jobs/sdet-automation",
+   "posted": "2026-12-26T03:04:56+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 16,
+   "first_seen": "2026-12-27T00:11:15+00:00"
   }
  ]
 }
