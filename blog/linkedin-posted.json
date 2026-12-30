@@ -226,5 +226,9 @@
   "your-autovacuum-is-losing-and-nobody-noticed": {
     "date": "2026-12-26",
     "id": "urn:li:share:7542376731425329152"
+  },
+  "your-llm-eval-set-is-lying-to-you": {
+    "date": "2026-12-30",
+    "id": "urn:li:share:7543848067041677312"
   }
 }
