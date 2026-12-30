@@ -8,6 +8,13 @@
     <description>Deep dives on performance engineering, load testing and capacity planning.</description>
     <language>en-au</language>
     <item>
+      <title>Your LLM eval set is lying to you</title>
+      <link>https://pawansinha.com.au/blog/your-llm-eval-set-is-lying-to-you/</link>
+      <guid>https://pawansinha.com.au/blog/your-llm-eval-set-is-lying-to-you/</guid>
+      <pubDate>Wed, 30 Dec 2026 08:00:00 +1100</pubDate>
+      <description>Golden sets drift from production traffic. Learn to sample real requests, stratify by intent and risk, version evals with prompts, and report per-slice scores.</description>
+    </item>
+    <item>
       <title>Your autovacuum is losing and nobody noticed</title>
       <link>https://pawansinha.com.au/blog/your-autovacuum-is-losing-and-nobody-noticed/</link>
       <guid>https://pawansinha.com.au/blog/your-autovacuum-is-losing-and-nobody-noticed/</guid>
@@ -209,13 +216,6 @@
       <guid>https://pawansinha.com.au/blog/your-apm-agent-eats-30-cpu-and-you-don-t-know-why/</guid>
       <pubDate>Sat, 28 Nov 2026 08:00:00 +1100</pubDate>
       <description>A practical comparison of Dynatrace, Datadog, New Relic, Grafana and OpenTelemetry covering agent overhead, sampling defaults, pricing at scale and lock‑in risk.</description>
-    </item>
-    <item>
-      <title>Your RAG pipeline p99 is hiding in the reranker</title>
-      <link>https://pawansinha.com.au/blog/your-rag-pipeline-p99-is-hiding-in-the-reranker/</link>
-      <guid>https://pawansinha.com.au/blog/your-rag-pipeline-p99-is-hiding-in-the-reranker/</guid>
-      <pubDate>Fri, 27 Nov 2026 08:00:00 +1100</pubDate>
-      <description>RAG latency budgets break down when embedding, vector search, reranking and LLM calls share one load test. Here is how to isolate each hop and find the real bottleneck.</description>
     </item>
   </channel>
 </rss>
