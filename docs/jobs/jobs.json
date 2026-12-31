@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T01:42:49+00:00",
+ "updated": "2026-12-31T01:23:01+00:00",
  "count": 150,
  "sources": {
   "himalayas": "ok",
@@ -10,19 +10,6 @@
   "weworkremotely": "ok"
  },
  "jobs": [
-  {
-   "title": "Automation Engineer QA",
-   "company": "Trideca",
-   "location": "Australia",
-   "url": "https://himalayas.app/companies/trideca/jobs/automation-engineer-qa?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/trideca/jobs/automation-engineer-qa",
-   "posted": "2026-12-09T09:31:00+00:00",
-   "group": "qa",
-   "region": "australia",
-   "score": 35,
-   "first_seen": "2026-12-10T09:04:50+00:00"
-  },
   {
    "title": "Ubuntu Linux Kernel Test Engineer",
    "company": "Canonical",
@@ -206,6 +193,19 @@
    "first_seen": "2026-12-14T09:12:41+00:00"
   },
   {
+   "title": "ChatGPT Performance Engineer",
+   "company": "OpenAI",
+   "location": "USA",
+   "url": "https://jobicy.com/jobs/173324-chatgpt-performance-engineer-2",
+   "source": "Jobicy",
+   "id": "Jobicy:173324",
+   "posted": "2026-12-30T03:15:50+00:00",
+   "group": "perf",
+   "region": "remote",
+   "score": 37,
+   "first_seen": "2026-12-31T01:23:01+00:00"
+  },
+  {
    "title": "Senior QA Engineer",
    "company": "fastn, Inc.",
    "location": "Pakistan",
@@ -336,17 +336,17 @@
    "first_seen": "2026-12-11T10:40:25+00:00"
   },
   {
-   "title": "Quality Assurance Engineer - Automation",
-   "company": "SpinQuest",
-   "location": "United States",
-   "url": "https://himalayas.app/companies/spinquest/jobs/quality-assurance-engineer-automation?utm_source=api",
+   "title": "Senior QA Engineer, Automation - Remote - LATAM",
+   "company": "Avantpage",
+   "location": "Anguilla, Antigua and Barbuda, Argentina, Aruba, Bahamas, Barbados, Belize, Bolivia, Bonaire, Sint Eustatius and Saba, Brazil, Cayman Islands, Chile, Colombia, Costa Rica, Cuba, Curaçao, Dominica, Dominican Republic, Ecuador, El Salvador, Falkland Islands (Malvinas), French Guiana, Grenada, Guadeloupe, Guatemala, Guyana, Haiti, Honduras, Jamaica, Martinique, Mexico, Montserrat, Nicaragua, Panama, Paraguay, Peru, Puerto Rico, Saint Barthélemy, Saint Kitts and Nevis, Saint Lucia, Saint Martin (French part), Saint Vincent and the Grenadines, Sint Maarten (Dutch part), Suriname, Trinidad and Tobago, Turks and Caicos Islands, Uruguay, Venezuela, Virgin Islands, British, Virgin Islands, U.S.",
+   "url": "https://himalayas.app/companies/avantpage/jobs/senior-qa-engineer-automation-remote-latam?utm_source=api",
    "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/spinquest/jobs/quality-assurance-engineer-automation",
-   "posted": "2026-12-09T22:36:03+00:00",
+   "id": "Himalayas:https://himalayas.app/companies/avantpage/jobs/senior-qa-engineer-automation-remote-latam",
+   "posted": "2026-12-30T23:15:55+00:00",
    "group": "qa",
    "region": "remote",
-   "score": 33,
-   "first_seen": "2026-12-10T09:04:50+00:00"
+   "score": 32,
+   "first_seen": "2026-12-31T01:23:01+00:00"
   },
   {
    "title": "Senior Software Engineer (Quality Engineering)",
@@ -752,19 +752,6 @@
    "first_seen": "2026-12-23T00:50:07+00:00"
   },
   {
-   "title": "QA Automation Engineer",
-   "company": "Altia",
-   "location": "Spain",
-   "url": "https://himalayas.app/companies/altia/jobs/qa-automation-engineer?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/altia/jobs/qa-automation-engineer",
-   "posted": "2026-12-09T23:53:29+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 26,
-   "first_seen": "2026-12-10T09:04:50+00:00"
-  },
-  {
    "title": "Software QA / Test Automation Engineer - 2 positions - 100% remote",
    "company": "System One",
    "location": "USA Only",
@@ -811,19 +798,6 @@
    "source": "Himalayas",
    "id": "Himalayas:https://himalayas.app/companies/experience-it/jobs/qa-engineer-con-ia-generativa-y-cloud",
    "posted": "2026-12-10T06:00:35+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 25,
-   "first_seen": "2026-12-10T09:04:50+00:00"
-  },
-  {
-   "title": "Quality Assurance Engineer (Forward Deployed / Agentic AI) US/CAN REMOTE",
-   "company": "Sutherland",
-   "location": "Canada, United States",
-   "url": "https://himalayas.app/companies/sutherland/jobs/quality-assurance-engineer-forward-deployed-agentic-ai-us-can-remote?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/sutherland/jobs/quality-assurance-engineer-forward-deployed-agentic-ai-us-can-remote",
-   "posted": "2026-12-09T14:23:58+00:00",
    "group": "qa",
    "region": "remote",
    "score": 25,
@@ -960,19 +934,6 @@
    "first_seen": "2026-12-12T10:46:56+00:00"
   },
   {
-   "title": "SDET II",
-   "company": "Netomi",
-   "location": "India",
-   "url": "https://himalayas.app/companies/netomi/jobs/sdet-ii?utm_source=api",
-   "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/netomi/jobs/sdet-ii",
-   "posted": "2026-12-10T01:02:44+00:00",
-   "group": "qa",
-   "region": "remote",
-   "score": 23,
-   "first_seen": "2026-12-10T09:04:50+00:00"
-  },
-  {
    "title": "Distributed Systems Testing Software Engineer, Python / Go",
    "company": "Canonical",
    "location": "Anywhere",
@@ -1062,6 +1023,19 @@
    "region": "remote",
    "score": 22,
    "first_seen": "2026-12-12T10:46:56+00:00"
+  },
+  {
+   "title": "Quality Assurance Automation Engineer Lead",
+   "company": "Point C",
+   "location": "United States",
+   "url": "https://himalayas.app/companies/point-c/jobs/quality-assurance-automation-engineer-lead?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/point-c/jobs/quality-assurance-automation-engineer-lead",
+   "posted": "2026-12-31T00:03:04+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 21,
+   "first_seen": "2026-12-31T01:23:01+00:00"
   },
   {
    "title": "Senior Software QA Tester - Contingent",
@@ -1376,17 +1350,30 @@
    "first_seen": "2026-12-12T10:46:56+00:00"
   },
   {
-   "title": "QA Engineer",
-   "company": "LAUDE",
-   "location": "Spain",
-   "url": "https://himalayas.app/companies/laude/jobs/qa-engineer?utm_source=api",
+   "title": "Sr. Functional & Automation Tester",
+   "company": "Tier One Technologies",
+   "location": "United States",
+   "url": "https://himalayas.app/companies/tier-one-technologies/jobs/sr-functional-automation-tester?utm_source=api",
    "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/laude/jobs/qa-engineer",
-   "posted": "2026-12-10T01:00:37+00:00",
+   "id": "Himalayas:https://himalayas.app/companies/tier-one-technologies/jobs/sr-functional-automation-tester",
+   "posted": "2026-12-30T16:40:52+00:00",
    "group": "qa",
    "region": "remote",
-   "score": 20,
-   "first_seen": "2026-12-11T10:40:25+00:00"
+   "score": 19,
+   "first_seen": "2026-12-31T01:23:01+00:00"
+  },
+  {
+   "title": "(1651) Senior QA Engineer",
+   "company": "Nortal",
+   "location": "Anguilla, Antigua and Barbuda, Argentina, Aruba, Bahamas, Barbados, Belize, Bermuda, Bolivia, Bonaire, Sint Eustatius and Saba, Brazil, Cayman Islands, Chile, Colombia, Costa Rica, Cuba, Dominica, Dominican Republic, Ecuador, El Salvador, Falkland Islands (Malvinas), Grenada, Guatemala, Guyana, Haiti, Honduras, Jamaica, Mexico, Montserrat, Nicaragua, Panama, Paraguay, Peru, Puerto Rico, Saint Kitts and Nevis, Saint Lucia, Saint Vincent and the Grenadines, South Georgia and the South Sandwich Islands, Suriname, Trinidad and Tobago, Turks and Caicos Islands, Uruguay, Venezuela, Virgin Islands, British, Virgin Islands, U.S.",
+   "url": "https://himalayas.app/companies/nortal/jobs/1651-senior-qa-engineer?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/nortal/jobs/1651-senior-qa-engineer",
+   "posted": "2026-12-30T08:12:45+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 19,
+   "first_seen": "2026-12-31T01:23:01+00:00"
   },
   {
    "title": "QA Analyst Lead",
@@ -1480,17 +1467,17 @@
    "first_seen": "2026-12-13T08:55:22+00:00"
   },
   {
-   "title": "Release and Quality Engineer",
-   "company": "TensorPass",
-   "location": "Remote (worldwide)",
-   "url": "https://himalayas.app/companies/tensorpass/jobs/release-and-quality-engineer?utm_source=api",
+   "title": "QA Engineer- Manual & Automation Testing",
+   "company": "MKS PAMP GROUP",
+   "location": "India",
+   "url": "https://himalayas.app/companies/mks-pamp-group/jobs/qa-engineer-manual-automation-testing?utm_source=api",
    "source": "Himalayas",
-   "id": "Himalayas:https://himalayas.app/companies/tensorpass/jobs/release-and-quality-engineer",
-   "posted": "2026-12-09T23:11:26+00:00",
+   "id": "Himalayas:https://himalayas.app/companies/mks-pamp-group/jobs/qa-engineer-manual-automation-testing",
+   "posted": "2026-12-30T19:47:29+00:00",
    "group": "qa",
    "region": "remote",
-   "score": 19,
-   "first_seen": "2026-12-11T10:40:25+00:00"
+   "score": 18,
+   "first_seen": "2026-12-31T01:23:01+00:00"
   },
   {
    "title": "VP, Software Quality Engineering",
@@ -1740,6 +1727,19 @@
    "first_seen": "2026-12-27T00:11:15+00:00"
   },
   {
+   "title": "Platform Quality Engineer (all genders)",
+   "company": "JustPlay GmbH",
+   "location": "Berlin (Hybrid)",
+   "url": "https://www.arbeitnow.com/jobs/companies/justplay-gmbh/platform-quality-engineer-all-genders-berlin-87899",
+   "source": "Arbeitnow",
+   "id": "Arbeitnow:platform-quality-engineer-all-genders-berlin-87899",
+   "posted": "2026-12-31T00:40:13+00:00",
+   "group": "qa",
+   "region": "onsite",
+   "score": 16,
+   "first_seen": "2026-12-31T01:23:01+00:00"
+  },
+  {
    "title": "QA/Test Engineer",
    "company": "Oddball",
    "location": "USA",
@@ -1829,6 +1829,19 @@
    "region": "remote",
    "score": 16,
    "first_seen": "2026-12-28T00:20:44+00:00"
+  },
+  {
+   "title": "Senior Quality Assurance Analyst/Automation",
+   "company": "Zallpy Software LTDA",
+   "location": "Brazil",
+   "url": "https://himalayas.app/companies/zallpy-software-ltda/jobs/senior-quality-assurance-analyst-automation?utm_source=api",
+   "source": "Himalayas",
+   "id": "Himalayas:https://himalayas.app/companies/zallpy-software-ltda/jobs/senior-quality-assurance-analyst-automation",
+   "posted": "2026-12-30T19:46:10+00:00",
+   "group": "qa",
+   "region": "remote",
+   "score": 15,
+   "first_seen": "2026-12-31T01:23:01+00:00"
   },
   {
    "title": "Software Engineer in Test (f/m/d)",
@@ -1946,19 +1959,6 @@
    "region": "remote",
    "score": 15,
    "first_seen": "2026-12-28T00:20:44+00:00"
-  },
-  {
-   "title": "Electronics Test Engineer (m/f/d)",
-   "company": "Agilerobotsse",
-   "location": "Munich, Bavaria",
-   "url": "https://www.arbeitnow.com/jobs/companies/agilerobotsse/electronics-test-engineer-munich-bavaria-253787",
-   "source": "Arbeitnow",
-   "id": "Arbeitnow:electronics-test-engineer-munich-bavaria-253787",
-   "posted": "2026-12-29T18:55:32+00:00",
-   "group": "qa",
-   "region": "onsite",
-   "score": 13,
-   "first_seen": "2026-12-30T01:42:49+00:00"
   }
  ]
 }
